@@ -3,9 +3,8 @@
    quiere admite varios, separados por coma: privacidad, guardado, aire, comer, otro. */
 document.querySelectorAll('[data-mc=cotizador]:not([data-listo])').forEach(caja=>{
 caja.dataset.listo='';
-const solo=caja.dataset.solo.trim().toLowerCase();if(solo&&!decodeURIComponent(location.pathname).toLowerCase().includes(solo)){caja.hidden=true;return}
-if(!self.mcDibujo)return;
-const {TIPOS,PERSONA}=mcDibujo,U=q=>caja.querySelector(q),H=document.querySelector('h1')?'h2':'h1',titulo=document.title;
+if(caja.hidden||!self.mcDibujo)return;
+const {TIPOS,PERSONA}=mcDibujo,U=q=>caja.querySelector(q),H=[...document.querySelectorAll('h1')].some(e=>e.offsetParent)?'h2':'h1',titulo=document.title;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),wa=t=>'https://wa.me/'+caja.dataset.tel.replace(/\D/g,'')+'?text='+encodeURIComponent(t);
 const ESP=['Balcón','Terraza','Patio','Otro'],QUI={privacidad:'Que no me vean',guardado:'Dónde guardar',aire:'Tapar el aire',comer:'Comer afuera',otro:'Otra cosa'};
 const cero=()=>({espacio:'',quiere:[],ancho:'',largo:'',techo:'',nose:false,zona:'',nombre:'',obra:''});let r=cero();

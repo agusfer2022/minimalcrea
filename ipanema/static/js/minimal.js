@@ -45,7 +45,15 @@ const HACER={
     if(!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('scroll',()=>{if(!mano)pon(scrollY>70)},{passive:true})},
   divisor(p){const r=p.querySelector('input'),o=p.querySelector('output'),z=p.querySelector('.mc-z');
     const pinta=()=>{o.textContent=r.value+' cm';z.innerHTML=mcDibujo({tipo:'divisor',ancho:+r.value,alto:240,nombre:'Divisor'},{persona:true,cotas:true,lienzo:+r.max})};r.addEventListener('input',pinta);pinta()},
-  puerta(p){const r=p.querySelector('input'),c=p.querySelector('.mc-c');r.addEventListener('input',()=>{const v=+r.value;c.style.setProperty('--p',v+'%');r.setAttribute('aria-valuetext',v<15?'Cerrada':v>85?'Abierta':'A medio abrir')})}};
+  puerta(p){const r=p.querySelector('input'),c=p.querySelector('.mc-c');r.addEventListener('input',()=>{const v=+r.value;c.style.setProperty('--p',v+'%');r.setAttribute('aria-valuetext',v<15?'Cerrada':v>85?'Abierta':'A medio abrir')})},
+  /* Cada proyecto se muestra con su #enlace, por CSS. Acá se suman la puerta, el foco y el título */
+  proyectos(p){const titulo=document.title;
+    T('.mc-obra',p).forEach(o=>{const f=o.querySelector('.mc-foto'),b=f.querySelector('button');b.hidden=false;b.addEventListener('click',()=>{const v=f.classList.toggle('mc-op');b.textContent=v?'Cerrar':'Abrir';b.setAttribute('aria-pressed',v)})});
+    const ruta=foco=>{const h=location.hash.slice(1),o=T('.mc-obra',p).find(e=>e.id===h);T('.mc-pro',p).forEach(a=>a.hidden=!!o&&a.hash==='#'+h);document.title=o?o.querySelector('h1').textContent+' '+titulo:titulo;if(!foco)return;
+      if(o)o.querySelector('h1').focus({preventScroll:true})};
+    addEventListener('hashchange',()=>ruta(true));ruta(false);
+    /* En el teléfono no hay mouse: cada proyecto se abre al pasar por el medio */
+    if(matchMedia('(hover:none) and (prefers-reduced-motion:no-preference)').matches){const o=new IntersectionObserver(L=>L.forEach(x=>x.target.classList.toggle('mc-op',x.isIntersecting)),{rootMargin:'-45% 0px -45% 0px'});T('.mc-pro',p).forEach(a=>o.observe(a))}}};
 T('[data-mc]').forEach(p=>HACER[p.dataset.mc]?.(p));
 /* Videos: el reproductor de TikTok se carga recién al tocar una tapa */
 document.addEventListener('click',e=>{const a=e.target.closest('.mc-vid');if(!a||!/^\d+$/.test(a.dataset.id)||e.metaKey||e.ctrlKey||e.shiftKey||!self.HTMLDialogElement)return;e.preventDefault();
