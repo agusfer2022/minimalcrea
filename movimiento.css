@@ -1,0 +1,15 @@
+/* Movimiento. Solo transform y opacity. Qué comunica cada uno: MOTION.md */
+.listones{position:absolute;inset:0;display:grid;grid-auto-rows:minmax(0,1fr);pointer-events:none;z-index:1}
+.listones i{background:var(--madera);transform-origin:50% 0;border-bottom:2px solid var(--tinta);animation:liston var(--puerta) var(--curva) calc(var(--n)*var(--entre) + var(--espera,0ms)) both paused}
+.listones.va i{animation-play-state:running}
+@keyframes liston{to{transform:scaleY(0)}}
+.panel:not([hidden]){animation:baja var(--rapido) var(--curva)}@keyframes baja{from{opacity:0;transform:translateY(-8px)}}
+.nueva{animation:sube var(--viaje) var(--curva)}@keyframes sube{from{opacity:0;transform:translateY(24px)}}
+/* Solo viaja la foto. La página cambia al instante: si se fundiera entera, no se podría tocar nada mientras dura */
+:root{view-transition-name:none}
+::view-transition{pointer-events:none}
+::view-transition-group(foto){animation-duration:var(--viaje);animation-timing-function:var(--curva)}
+::view-transition-old(foto){display:none}::view-transition-new(foto){height:100%;object-fit:cover;animation:none}
+/* Lista simple: aparece sola si JavaScript no llegó a reemplazarla */
+.base{padding:var(--e8) var(--margen);opacity:0;visibility:hidden;animation:aparece 1ms 3s forwards}@keyframes aparece{to{opacity:1;visibility:visible}}
+.base ul{list-style:none;padding:0;margin:var(--e6) 0;max-width:720px}.base li a{display:flex;justify-content:space-between;gap:var(--e4);align-items:center;min-height:var(--toque);padding:var(--e2) 0;border-bottom:1px solid var(--junta);color:inherit}

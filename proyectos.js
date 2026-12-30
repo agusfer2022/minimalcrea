@@ -20,8 +20,8 @@ const obra=o=>{document.title=o.nombre+', Minimalcrea';main.innerHTML=`<article>
 /* ---------- Cotizador ---------- */
 const ESP=['Balcón','Terraza','Patio','Otro'],QUI={privacidad:'Que no me vean',guardado:'Dónde guardar',aire:'Tapar el aire',comer:'Comer afuera',otro:'Otra cosa'};
 /* Boceto: suma una pieza por cada cosa que la persona quiere resolver */
-const boceto=()=>{const pz=[];if(r.quiere.includes('privacidad'))pz.push([90,240,TIPOS.divisor(90,240)]);if(r.quiere.includes('guardado'))pz.push([80,190,TIPOS.guardado(80,190)]);if(r.quiere.includes('aire'))pz.push([95,70,TIPOS.baulera(95,70)]);if(r.quiere.includes('comer'))pz.push([100,108,`<g transform="translate(0 8)">${TIPOS.set(100,100)}</g>`]);
-  let x=70;const g=pz.map(([w,h,s])=>{const t=`<g transform="translate(${x} ${270-h})">${s}</g>`;x+=w+16;return t}).join(''),W=Math.max(420,x+10),a=!r.nose&&+r.ancho;
+const boceto=(nuevo='')=>{const pz=[],suma=(k,...a)=>{if(r.quiere.includes(k))pz.push([...a,k])};suma('privacidad',90,240,TIPOS.divisor(90,240));suma('guardado',80,190,TIPOS.guardado(80,190));suma('aire',95,70,TIPOS.baulera(95,70));suma('comer',100,108,`<g transform="translate(0 8)">${TIPOS.set(100,100)}</g>`);
+  let x=70;const g=pz.map(([w,h,s,k])=>{const t=`<g transform="translate(${x} ${270-h})"><g${k===nuevo?' class="nueva"':''}>${s}</g></g>`;x+=w+16;return t}).join(''),W=Math.max(420,x+10),a=!r.nose&&+r.ancho;
   return`<svg viewBox="0 0 ${W} 270" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Boceto con una persona de 1,70 m${pz.length?' y '+pz.length+(pz.length===1?' mueble':' muebles'):''}"><g transform="translate(8 100)">${PERSONA}</g>${g}${a?`<path class="cota" d="M8 18h${W-16}M8 11v14M${W-8} 11v14"/><rect x="${W/2-58}" y="2" width="116" height="32" fill="#ecebe7"/><text x="${W/2}" y="26" text-anchor="middle">${a} cm</text>`:''}</svg>`};
 const mensaje=()=>{const o=O.find(x=>x.id===r.obra),m=r.nose?'no las sé todavía':[r.ancho&&r.ancho+' cm de ancho',r.largo&&r.largo+' cm de largo',r.techo&&'techo a '+r.techo+' cm'].filter(Boolean).join(', ');
   return[`Hola, soy ${r.nombre}. Quiero cotizar ${{Balcón:'mi balcón',Terraza:'mi terraza',Patio:'mi patio'}[r.espacio]||'un espacio'}.`,`Necesito: ${r.quiere.map(q=>QUI[q].toLowerCase()).join(', ')}.`,`Medidas: ${m}.`,`Zona: ${r.zona}.`,o&&`Vi este proyecto: ${o.nombre}.`,'Ahora te mando las fotos.'].filter(Boolean).join('\n')};
@@ -40,7 +40,7 @@ const paso=n=>{const primero=PASOS.findIndex(p=>p.v());if(primero>=0&&n>primero+
     if(k){if(['ancho','largo','techo'].includes(k))t.value=t.value.replace(/\D/g,'');r[k]=t.value}
     else if(t.name==='espacio')r.espacio=t.value;else if(t.name==='quiere')r.quiere=[...f.querySelectorAll('[name=quiere]:checked')].map(i=>i.value);
     else if(t.id==='q-nose'){r.nose=t.checked;f.querySelectorAll('.tres input').forEach(i=>i.disabled=r.nose)}
-    guarda();$('avi').hidden=true;$('esc').querySelector('svg').outerHTML=boceto()});
+    guarda();$('avi').hidden=true;$('esc').querySelector('svg').outerHTML=boceto(t.name==='quiere'&&t.checked?t.value:'')});
   f.addEventListener('submit',x=>{x.preventDefault();const m=p.v();if(m){$('avi').textContent=m;$('avi').hidden=false;(f.querySelector('input:checked')||f.querySelector('input')).focus();return}location.hash='cotizar-'+(n+1)})};
 const resumen=()=>{document.title='Tu mensaje, Minimalcrea';const m=mensaje(),L=m.split('\n');
   main.innerHTML=`<div class="cot-p"><div class="fin-c"><div class="av" style="--w:100%"><i></i></div><p class="paso">Listo, ${esc(r.nombre)}</p><h1 id="ti" tabindex="-1">Así le llega a Mau</h1><p class="men" id="me">${esc(m)}</p>
@@ -56,12 +56,13 @@ const estudio=()=>{document.title='Estudio, Minimalcrea';main.innerHTML=`<div cl
 const hola=()=>{document.title='Minimalcrea';const o=O[0];main.innerHTML=`<div class="hola">${puerta(o,'<img class="lo" src="logo.png" alt="Minimal">')}<div class="tt"><h1>Cada centímetro del balcón, resuelto</h1><a class="boton" href="#cotizar">Cotizar mi balcón</a><a class="otro" href="#${o.id}">Este proyecto<small>${esc(o.nombre)}</small></a><a class="otro" href="${TIENDA}#tienda">Tienda<small>17 productos</small></a><a class="otro" href="${wa('Hola, los vi en Instagram y tengo una consulta.')}">WhatsApp<small>11 5858-0495</small></a></div></div>`;abre()};
 
 /* ---------- Rutas ---------- */
-const ruta=foco=>{const h=location.hash.slice(1),c=h.match(/^cotizar(?:-(.+))?$/),o=O.find(x=>x.id===h);document.body.classList.toggle('bio',h==='hola');
+document.querySelector('.salta').addEventListener('click',x=>{x.preventDefault();main.focus()});
+const ruta=(foco,y=0)=>{const h=location.hash.slice(1),c=h.match(/^cotizar(?:-(.+))?$/),o=O.find(x=>x.id===h);document.body.classList.toggle('bio',h==='hola');
   if(c){const ob=O.find(x=>x.id===c[1]);if(ob){r.obra=ob.id;r.quiere=[...new Set([...r.quiere,...ob.resuelve])];r.espacio||='Balcón';guarda();paso(1)}else paso(Math.max(1,Math.min(6,+c[1]||1)))}
   else if(o)obra(o);else if(h==='estudio')estudio();else if(h==='hola')hola();else proyectos();
-  if(foco){scrollTo(0,0);($('ti')||main).focus({preventScroll:true})}};
+  if(foco){scrollTo(0,y);($('ti')||main).focus({preventScroll:true})}};
 document.querySelectorAll('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa));
 const arranca=d=>{if(d?.r)r=Object.assign(cero(),d.r);window.claude?.hot?.snapshot?.(()=>({r}));
-  Promise.all(['obras.json','productos.json'].map(u=>fetch(u).then(x=>{if(!x.ok)throw 0;return x.json()}))).then(([a,b])=>{O=a;P=b.productos;if(r.obra&&!O.some(o=>o.id===r.obra))r.obra='';addEventListener('hashchange',()=>ruta(true));ruta(false)}).catch(x=>{console.error(x);main.innerHTML=`<div class="vacio x"><h1 style="font-size:var(--t-titulo)">No pudimos cargar la página</h1><p>Recargala o escribinos.</p><a class="boton" href="${wa('Hola, quiero cotizar mi balcón.')}">Escribir por WhatsApp</a></div>`})};
+  Promise.all(['obras.json','productos.json'].map(u=>fetch(u).then(x=>{if(!x.ok)throw 0;return x.json()}))).then(([a,b])=>{O=a;P=b.productos;if(r.obra&&!O.some(o=>o.id===r.obra))r.obra='';self.Mov?Mov.rutas(y=>ruta(true,y)):addEventListener('hashchange',()=>ruta(true));ruta(false);self.Mov?.fotos()}).catch(x=>{console.error(x);main.innerHTML=`<div class="vacio x"><h1 style="font-size:var(--t-titulo)">No pudimos cargar la página</h1><p>Recargala o escribinos.</p><a class="boton" href="${wa('Hola, quiero cotizar mi balcón.')}">Escribir por WhatsApp</a></div>`})};
 window.claude?.hot?.ready?window.claude.hot.ready(arranca):arranca();
 }
