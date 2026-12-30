@@ -1,5 +1,5 @@
 {
-self.Mov?.listones();self.Mov?.fotos();
+if(self.Videos)document.getElementById('vi').innerHTML=Videos('proyectos');self.Mov?.listones();self.Mov?.fotos();
 const $=i=>document.getElementById(i),pesos=v=>'$'+Math.round(v).toLocaleString('es-AR');
 /* Portada: abre el dibujo y la foto a la vez */
 $('abrir').addEventListener('click',e=>{const o=$('port').classList.toggle('op');e.target.textContent=o?'Cerrar el mueble':'Abrir el mueble';e.target.setAttribute('aria-pressed',o)});

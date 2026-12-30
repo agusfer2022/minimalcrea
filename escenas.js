@@ -70,6 +70,7 @@ self.Esc=(()=>{let ctx,ojos=[];
 
   const comun=()=>{const h=T('main h2').filter(e=>!e.closest('.est,.obra,.fin-c,.mat,.base')&&e.offsetParent);gsap.set(h,{visibility:'hidden'});entra(h,v=>v.forEach(e=>titulo(e)),'0px 0px -8% 0px');
     const t=T('main .tarjeta');gsap.set(t,{visibility:'hidden'});entra(t,v=>tarjetas(v),'0px 0px -6% 0px');
+    const vi=T('.vids');if(vi.length){const L=T('.vid');gsap.set(L,{clipPath:'inset(100% 0% 0% 0%)'});entra(vi,()=>gsap.to(L,{clipPath:'inset(0% 0% 0% 0%)',duration:1,ease:'power4.out',stagger:.09,clearProps:'clipPath'}))}
     const p=T('.preg details');if(p.length){gsap.set(p,{opacity:0,y:24});entra(p,v=>gsap.to(v,{opacity:1,y:0,stagger:.06,duration:.6,clearProps:'transform'}))}};
   const limpia=()=>{ojos.forEach(o=>o.disconnect());ojos=[];ctx?.revert();ctx=null};
   const Esc=volver=>{limpia();if(volver)return;ctx=gsap.context(()=>{});ctx.add(()=>{inicio();resto();comun()});document.documentElement.classList.remove('mov')};
