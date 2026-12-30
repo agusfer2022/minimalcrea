@@ -49,7 +49,7 @@ self.Esc=(()=>{let ctx,ojos=[];
     /* Los cuatro pasos */
     const L=T('.pasos li');entra(L,v=>v.forEach((li,i)=>{gsap.from(li,{yPercent:18,opacity:0,delay:i*.12,clearProps:'transform,opacity'});const tl=PASO[L.indexOf(li)]?.(U('.ilu',li));if(!tl)return;tl.delay(.35+i*.18);li.addEventListener('pointerenter',()=>{if(!tl.isActive())tl.restart()})}));
     /* Quién lo hace: la frase se enciende al leerla */
-    const fr=U('.est h2');if(self.SplitText){const s=SplitText.create(fr,{type:'words'});gsap.fromTo(s.words,{opacity:.22},{opacity:1,ease:'none',stagger:.1,scrollTrigger:{trigger:fr,start:'top 80%',end:'bottom 62%',scrub:.3}})}};
+    const fr=U('.est h2');if(self.SplitText){const s=SplitText.create(fr,{type:'words'});gsap.fromTo(s.words,{opacity:.5},{opacity:1,ease:'none',stagger:.1,scrollTrigger:{trigger:fr,start:'top 80%',end:'bottom 62%',scrub:.3}})}};
   /* Ilustraciones de los pasos */
   const D=(tl,e,o={},en)=>self.DrawSVGPlugin?tl.from(e,{drawSVG:0,duration:.7,ease:'power2.inOut',...o},en):tl;
   const PASO=[
