@@ -1,0 +1,22 @@
+/* Minimalcrea sobre Ipanema. Todo cuelga de .mc para no tocar el resto de la tienda. */
+@import url("https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&display=swap");
+.mc{--papel:#fff;--cemento:#ecebe7;--tinta:#17181a;--naranja:#f39201;--margen:clamp(1.125rem,2.8vw,2.5rem);--curva:cubic-bezier(.7,0,.2,1);
+  background:var(--papel);color:var(--tinta);font:400 17px/1.5 "Familjen Grotesk",Helvetica,Arial,sans-serif;text-align:left}
+.mc,.mc *{box-sizing:border-box;min-width:0}
+.mc :focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.mc h1{font:500 clamp(56px,6.5vw,104px)/.98 "Familjen Grotesk",Helvetica,Arial,sans-serif;letter-spacing:-.045em;margin:0;color:inherit;text-transform:none;text-wrap:balance}
+.mc-boton{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border:0;border-radius:0;background:var(--naranja);color:var(--tinta);font:600 17px/1.2 "Familjen Grotesk",Helvetica,Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background .18s,color .18s}
+.mc-boton[hidden]{display:none}.mc-segundo{background:var(--cemento)}
+@media(hover:hover){.mc-boton:hover{background:var(--tinta);color:var(--papel)}}
+/* Portada */
+.mc-portada{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) minmax(0,1fr);min-height:min(calc(100svh - 88px),900px);align-items:end;border-bottom:3px solid var(--tinta);overflow:clip}
+.mc-txt{padding:24px 0 40px var(--margen)}.mc-txt p{font-size:19px;max-width:36ch;margin:24px 0}.mc-txt .mc-boton{margin:0 6px 8px 0}
+.mc-dib{padding:0 12px 0 28px;line-height:0}.mc-dib svg{display:block;width:100%;height:auto;overflow:visible}
+.mc-dib .ln{fill:none;stroke:var(--tinta);stroke-width:1}.mc-dib .co{fill:none;stroke:var(--naranja);stroke-width:1.3}.mc-dib text{font:500 9.5px "Familjen Grotesk",Helvetica,Arial,sans-serif;fill:var(--tinta)}
+.mc-dib .hoja{transform-origin:100px 0;transition:transform .75s var(--curva)}.mc-op .hoja{transform:scaleX(.16)}
+.mc-foto{position:relative;align-self:stretch;min-height:420px;overflow:hidden;background:var(--cemento)}
+.mc-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mc-ce,.mc-ab{position:absolute;inset:0}.mc-ab{clip-path:inset(0 100% 0 0);transition:clip-path .75s var(--curva)}.mc-op .mc-ab{clip-path:inset(0)}
+.mc-foto .mc-boton{position:absolute;left:0;bottom:0}
+@media(max-width:860px){.mc-portada{grid-template-columns:repeat(2,minmax(0,1fr));min-height:0}.mc-txt{grid-column:1/-1;padding:32px var(--margen)}.mc-foto{min-height:300px}.mc-foto .mc-boton{width:100%;padding:0 12px}.mc-foto:nth-child(2){grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.mc *{transition:none!important}}
