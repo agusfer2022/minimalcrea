@@ -11,7 +11,7 @@ self.Esc=(()=>{let ctx,ojos=[];
   const entra=(els,hacer,m='0px 0px -12% 0px')=>{if(!els.length)return;const o=new IntersectionObserver(L=>{const v=L.filter(x=>x.isIntersecting).map(x=>x.target);if(!v.length)return;v.forEach(e=>o.unobserve(e));ctx.add(()=>hacer(v))},{rootMargin:m});els.forEach(e=>o.observe(e));ojos.push(o)};
 
   /* Título: cada renglón sube desde su línea de piso */
-  const titulo=(e,delay=0)=>{if(!self.SplitText||!e.offsetParent)return gsap.set(e,{visibility:'visible'});gsap.set(e,{visibility:'visible'});
+  const titulo=(e,delay=0)=>{if(!self.SplitText||!e.offsetParent)return gsap.set(e,{visibility:'visible',opacity:1});gsap.set(e,{visibility:'visible',opacity:1});
     let s=SplitText.create(e,{type:'lines',mask:'lines',linesClass:'ren'});return gsap.from(s.lines,{yPercent:112,duration:1.4,ease:'expo.out',stagger:.12,delay,onComplete:()=>s.revert()})};
   const cuenta=(t,tl,en)=>{const m=t.textContent.match(/^(\d+) cm$/);if(!m)return;const o={v:0};tl.to(o,{v:+m[1],duration:.9,ease:'power2.out',onUpdate:()=>t.textContent=Math.round(o.v)+' cm'},en)};
   /* Dibujo: primero la persona, después el hierro, los listones de a uno y al final las cotas */
@@ -24,14 +24,14 @@ self.Esc=(()=>{let ctx,ojos=[];
     x.forEach(t=>{tl.from(t,{opacity:0,duration:.3},rapido?.4:.9);cuenta(t,tl,rapido?.4:.9)});if(den)tl.set(den,{autoAlpha:1});return tl};
 
   /* Tarjetas: la foto se destapa desde el piso y el plano se dibuja encima */
-  const tarjetas=(els,delay=0)=>{if(!els.length)return;const f=els.map(e=>U('.foto',e)).filter(Boolean),im=els.flatMap(e=>T('.foto>img',e)),tx=els.flatMap(e=>T('.tx,:scope>b',e));gsap.set(els,{visibility:'visible'});
+  const tarjetas=(els,delay=0)=>{if(!els.length)return;const f=els.map(e=>U('.foto',e)).filter(Boolean),im=els.flatMap(e=>T('.foto>img',e)),tx=els.flatMap(e=>T('.tx,:scope>b',e));gsap.set(els,{visibility:'visible',opacity:1});
     gsap.from(f,{y:60,opacity:0,duration:1.1,stagger:.08,delay,clearProps:'transform,opacity'});
     gsap.from(im,{scale:1.22,duration:1.9,stagger:.08/Math.max(1,im.length/els.length),delay,clearProps:'transform'});gsap.from(tx,{y:34,opacity:0,duration:1.2,stagger:.09,delay:delay+.25,clearProps:'all'});};
 
   /* ---------- Inicio ---------- */
   const inicio=()=>{const port=U('#port');if(!port)return;const mm=gsap.matchMedia();
     /* Portada: entra el texto y, al bajar, la portada se achica como una tarjeta */
-    const h=U('h1',port);gsap.set(h,{visibility:'visible'});gsap.from(T('h1>span[aria-hidden]',port),{y:70,opacity:0,stagger:.09,delay:.1,clearProps:'transform,opacity'});gsap.from(T('.hb>*',port),{y:36,opacity:0,stagger:.1,delay:.45,clearProps:'transform,opacity'});
+    const h=U('h1',port);gsap.set(h,{visibility:'visible',opacity:1});gsap.from(T('h1>span[aria-hidden]',port),{y:70,opacity:0,stagger:.09,delay:.1,clearProps:'transform,opacity'});gsap.from(T('.hb>*',port),{y:36,opacity:0,stagger:.1,delay:.45,clearProps:'transform,opacity'});
     gsap.fromTo(port,{clipPath:'inset(0% 0% 0% 0% round 0px)'},{clipPath:'inset(0% 3% 4% 3% round 34px)',ease:'none',scrollTrigger:{trigger:port,start:'top top+=90',end:'bottom 25%',scrub:true}});
     /* La cinta corre sola. Al deslizar acelera, y vuelve a su ritmo */
     const ci=U('.cinta p'),an=ci.getAnimations?.()[0];if(an){const v={r:1};ScrollTrigger.create({trigger:'.cinta',start:'top bottom',end:'bottom top',onUpdate:s=>{gsap.killTweensOf(v);v.r=Math.min(5,1+Math.abs(s.getVelocity())/500);an.updatePlaybackRate(v.r);gsap.to(v,{r:1,duration:1.2,ease:'power2.out',onUpdate:()=>an.updatePlaybackRate(v.r)})}})}
@@ -46,7 +46,7 @@ self.Esc=(()=>{let ctx,ojos=[];
     entra([U('#z')],()=>{const o={v:30};crece=gsap.to(o,{v:120,duration:1.6,ease:'power2.inOut',onUpdate:()=>mide(o.v)})},'0px 0px -20% 0px');
     const rs=T('.rs-t');gsap.set(rs,{y:70,opacity:0});entra([U('.res-l')],()=>gsap.to(rs,{y:0,opacity:1,duration:1.1,stagger:.1,clearProps:'transform,opacity'}),'0px 0px 5% 0px');
     /* Quién lo hace: la frase se enciende al leerla */
-    const fr=U('.est h2');if(self.SplitText){const s=SplitText.create(fr,{type:'words'});gsap.fromTo(s.words,{opacity:.55},{opacity:1,ease:'none',stagger:.1,scrollTrigger:{trigger:fr,start:'top 85%',end:'bottom 60%',scrub:1}})}};
+    const fr=U('.est h2');if(self.SplitText){const s=SplitText.create(fr,{type:'words'});gsap.fromTo(s.words,{opacity:.72},{opacity:1,ease:'none',stagger:.1,scrollTrigger:{trigger:fr,start:'top 85%',end:'bottom 60%',scrub:1}})}};
   /* ---------- Tienda, ficha, proyectos ---------- */
   const resto=()=>{if(U('#port'))return;const m=U('main'),h1=U('h1',m);if(h1)titulo(h1);
     const sub=T('.cab p,.barra>*,.dat>:not(h1):not([hidden]),.obra .tt>:not(h1),.est-c>div:first-child>:not(h1),.gra label,.hola .tt>:not(h1),.men,.rs li',m).filter(e=>e.offsetParent&&e.getBoundingClientRect().top<innerHeight);
@@ -66,15 +66,15 @@ self.Esc=(()=>{let ctx,ojos=[];
   const comun=()=>{const m=document.querySelector('main');
     const ab=T('.abani img',m);if(ab.length){gsap.set(ab,{x:i=>[160,0,-160][i],rotation:i=>[14,0,-14][i],opacity:0});entra([U('.abani',m)],()=>gsap.to(ab,{x:0,rotation:0,opacity:1,duration:1.4,stagger:.08,clearProps:'transform,opacity'}))}
     const zs=T('.zz .sello',m);if(zs.length){gsap.set(zs,{scale:0,rotation:-90});entra([U('.zz',m)],()=>gsap.to(zs,{scale:1,rotation:0,duration:.8,delay:.5,stagger:.2,ease:'back.out(1.8)',clearProps:'transform'}),'0px 0px -20% 0px')}
-    const h=T('main h2').filter(e=>!e.closest('.est,.pila,.obra,.fin-c,.base')&&e.offsetParent);gsap.set(h,{visibility:'hidden'});entra(h,v=>v.forEach(e=>titulo(e)),'0px 0px 2% 0px');
+    const h=T('main h2').filter(e=>!e.closest('.est,.pila,.obra,.fin-c,.base')&&e.offsetParent);gsap.set(h,{opacity:0});entra(h,v=>v.forEach(e=>titulo(e)),'0px 0px 2% 0px');
     const ri=T('main .riel').filter(r=>r.children.length&&!r.closest('.obr')&&!U('.base',r));ri.forEach(r=>{gsap.set(r.children,{opacity:0,x:90});entra([r],()=>gsap.to(r.children,{opacity:1,x:0,duration:1.2,stagger:.08,clearProps:'transform,opacity'}),'0px 0px 8% 0px')});
-    const t=T('main .tarjeta').filter(x=>!x.closest('.riel'));gsap.set(t,{visibility:'hidden'});entra(t,v=>tarjetas(v),'0px 0px 12% 0px');
+    const t=T('main .tarjeta').filter(x=>!x.closest('.riel'));gsap.set(t,{opacity:0});entra(t,v=>tarjetas(v),'0px 0px 12% 0px');
     const vi=T('.vids');if(vi.length){const L=T('.vid');gsap.set(L,{y:60,opacity:0});entra(vi,()=>gsap.to(L,{y:0,opacity:1,duration:1.1,stagger:.08,clearProps:'transform,opacity'}),'0px 0px 15% 0px')}
     const p=T('.preg details');if(p.length){gsap.set(p,{opacity:0,y:50,scale:.96});entra(p,v=>gsap.to(v,{opacity:1,y:0,scale:1,stagger:.07,duration:.9,clearProps:'transform,opacity'}),'0px 0px 4% 0px')}};
   const limpia=()=>{document.documentElement.classList.remove('mueve');ojos.forEach(o=>o.disconnect());ojos=[];ctx?.revert();ctx=null};
   const Esc=volver=>{limpia();if(volver)return;ctx=gsap.context(()=>{});ctx.add(()=>{inicio();resto();comun()});document.documentElement.classList.remove('mov')};
   /* Productos que llegan después de cargar la página */
-  Esc.tarjetas=raiz=>{if(!ctx)return;ctx.add(()=>{const t=T('.tarjeta',raiz);gsap.set(t,{visibility:'hidden'});entra(t,v=>tarjetas(v),'0px 0px 12% 0px')});ScrollTrigger.refresh()};
+  Esc.tarjetas=raiz=>{if(!ctx)return;ctx.add(()=>{const t=T('.tarjeta',raiz);gsap.set(t,{opacity:0});entra(t,v=>tarjetas(v),'0px 0px 12% 0px')});ScrollTrigger.refresh()};
   /* Telón: los listones cierran la página que dejás y se abren en la que llegás */
   const telon=()=>{const t=document.createElement('div');t.className='telon';t.setAttribute('aria-hidden','true');t.innerHTML='<i></i>';document.body.append(t);return t};
   const cierra=t=>gsap.fromTo(t.children,{yPercent:110},{yPercent:0,duration:.6,ease:'expo.inOut'});

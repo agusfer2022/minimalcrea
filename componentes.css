@@ -94,3 +94,9 @@ input[type=range]:not(.corre)::-webkit-slider-thumb{-webkit-appearance:none;widt
 /* Fotos en abanico */
 .abani{position:relative;display:grid;place-items:center;grid-template-rows:100%;height:clamp(300px,36vw,520px)}.abani img{grid-area:1/1;height:82%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--radio);border:8px solid var(--papel);rotate:-11deg;translate:-52% 3%}.abani img:nth-child(2){rotate:2deg;translate:0 -3%;z-index:1}.abani img:nth-child(3){rotate:12deg;translate:52% 4%}
 @media(max-width:860px){.abani{height:320px}.abani img{height:74%;translate:-40% 3%}.abani img:nth-child(3){translate:40% 4%}}
+
+.calma{margin-left:auto;min-height:var(--toque);border:1.5px solid currentColor;border-radius:99px;background:none;color:inherit;padding:0 18px;font:600 var(--t-dato) var(--fuente);cursor:pointer;transition:background-color .25s,color .25s}.calma:hover{background:var(--papel);color:var(--tinta)}.pf p:not(.pn)+.calma{margin-left:0}
+@media(max-width:860px){.pf .calma{margin-left:0}}
+@media(max-width:400px){.p3.p3 a{white-space:normal;overflow-wrap:anywhere}.pie nav a{white-space:normal}}
+@media(max-width:400px){h1,h2,h3{overflow-wrap:anywhere}.hecho.hecho{grid-template-columns:minmax(0,1fr)}.hecho li{min-width:0;overflow-wrap:anywhere}.boton{max-width:100%;white-space:normal;text-align:center}}
+.hecho,.reels{overflow-x:clip}

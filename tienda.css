@@ -56,3 +56,5 @@ main:focus{outline:0}
 html:has(body.f){scroll-padding-bottom:110px}}
 @keyframes sheet{from{transform:translateY(60%);opacity:0}}@media(prefers-reduced-motion:reduce){.filtro[open]{animation:none}}
 @media(min-width:861px){.gal{position:sticky;top:96px}}
+
+.gri.n2{grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:861px){.gri.n2 .foto{aspect-ratio:4/3}}.chip:not(:has(img)){padding-left:20px}

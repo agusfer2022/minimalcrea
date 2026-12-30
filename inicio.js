@@ -1,15 +1,15 @@
 {
 if(self.Videos)document.getElementById('vi').innerHTML=Videos('proyectos');self.Mov?.listones();self.Mov?.fotos();
 const $=i=>document.getElementById(i),pesos=v=>'$'+Math.round(v).toLocaleString('es-AR');
-/* Portada: pasan los trabajos de fondo y la palabra acompaña. Sin controles. Se detiene fuera de pantalla, con el menú abierto o con "reducir movimiento" */
-{const H=$('port'),P=[...$('pans').children],W=[...$('rota').children],n=P.length,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,G=!quieto&&self.gsap;let k=0,pos={v:0},ve=true;
-const pone=()=>{const c=innerWidth>860?3:1;P.forEach((e,i)=>{let d=((i-pos.v)%n+n)%n;if(d>n-1)d-=n;const v=d>-1&&d<c;e.style.visibility=v?'visible':'hidden';if(v){e.style.transform=`translate3d(${d*100}%,0,0)`;e.firstElementChild.style.transform=`translate3d(${-d*(c>1?4:9)}%,0,0)`}})};
-const va=j=>{const antes=k;k=(j%n+n)%n;if(k===antes)return;const paso=((k-antes)%n+n)%n,d=paso>n/2?paso-n:paso;
-  if(G){gsap.killTweensOf(pos);gsap.to(pos,{v:Math.round(pos.v)+d,duration:1.3,ease:'expo.inOut',onUpdate:pone});
-    W.forEach((w,i)=>{gsap.killTweensOf(w);if(i===antes)gsap.to(w,{yPercent:-110,duration:.7,ease:'expo.in',onComplete:()=>w.classList.remove('on')});else if(i!==k)w.classList.remove('on')});W[k].classList.add('on');gsap.fromTo(W[k],{yPercent:110},{yPercent:0,duration:.9,ease:'expo.out',delay:.6})}
-  else{pos.v=k;pone();W.forEach((w,i)=>w.classList.toggle('on',i===k))}};
-let t;const estado=()=>{clearInterval(t);if(G&&ve&&!document.documentElement.classList.contains('menu'))t=setInterval(()=>document.hidden||va(k+1),4200)};
-new IntersectionObserver(e=>{ve=e[0].isIntersecting;estado()}).observe(H);{let m=false;new MutationObserver(()=>{const x=document.documentElement.classList.contains('menu');if(x!==m){m=x;estado()}}).observe(document.documentElement,{attributeFilter:['class']})}addEventListener('resize',pone);pone();estado()}
+/* Portada: una foto por vez a todo el ancho, y la palabra acompaña. Sin controles. Se detiene fuera de pantalla, con el menú abierto o con "reducir movimiento" */
+{const H=$('port'),P=[...$('pans').children],W=[...$('rota').children],n=P.length,G=!matchMedia('(prefers-reduced-motion:reduce)').matches&&self.gsap;let k=0,ve=true,t;
+const im=i=>P[i].querySelector('img');
+const va=()=>{const j=(k+1)%n,f=im(j);if(!f.complete||!f.naturalWidth){f.loading='eager';return}const a=k;k=j;P.forEach((p,i)=>p.style.zIndex=i===j?2:i===a?1:0);
+  gsap.killTweensOf([P[j],f]);gsap.fromTo(P[j],{clipPath:'inset(0% 0% 0% 100%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1.3,ease:'expo.inOut'});gsap.fromTo(f,{scale:1.22},{scale:1.1,duration:1.3,ease:'expo.inOut'});gsap.to(f,{scale:1,duration:5.500,delay:1.3,ease:'none'});
+  gsap.to(W[a],{yPercent:-110,duration:.7,ease:'expo.in',onComplete:()=>W[a].classList.remove('on')});W[j].classList.add('on');gsap.fromTo(W[j],{yPercent:110},{yPercent:0,duration:.9,ease:'expo.out',delay:.6})};
+const estado=()=>{clearInterval(t);if(G&&ve&&!document.documentElement.classList.contains('menu'))t=setInterval(()=>document.hidden||va(),5200)};
+P[0].style.zIndex=1;if(G)gsap.fromTo(im(0),{scale:1.1},{scale:1,duration:6,ease:'none'});
+new IntersectionObserver(e=>{ve=e[0].isIntersecting;estado()}).observe(H);{let m=false;new MutationObserver(()=>{const x=document.documentElement.classList.contains('menu');if(x!==m){m=x;estado()}}).observe(document.documentElement,{attributeFilter:['class']})}estado()}
 matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.add('anima');
 /* Ilustraciones: se arman al entrar y se pausan fuera de pantalla */
 {const o=new IntersectionObserver(L=>L.forEach(x=>{x.target.classList.toggle('quieta',!x.isIntersecting);if(x.isIntersecting)x.target.classList.add('va')}),{threshold:.25});document.querySelectorAll('[data-iso]').forEach(e=>{e.innerHTML=Iso[e.dataset.iso]();o.observe(e)})}
