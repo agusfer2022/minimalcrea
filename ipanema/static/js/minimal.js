@@ -38,11 +38,12 @@ const planta=({ancho,profundidad,nombre='Mueble'})=>`<svg class="dibujo" viewBox
 return Object.assign(dibujo,{TIPOS,PERSONA})})();
 const T=(q,r=document)=>[...r.querySelectorAll(q)];
 const HACER={
-  /* El botón abre el dibujo y la foto a la vez. Al bajar se abre sola, salvo que la persona ya lo haya usado */
-  portada(p){const b=p.querySelector('[data-abrir]');let mano=false;
-    const pon=v=>{p.classList.toggle('mc-op',v);b.textContent=v?b.dataset.cerrar:b.dataset.abrir;b.setAttribute('aria-pressed',v)};
-    b.hidden=false;b.addEventListener('click',()=>{mano=true;pon(!p.classList.contains('mc-op'))});
-    if(!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('scroll',()=>{if(!mano)pon(scrollY>70)},{passive:true})},
+  /* El balcón que mirás se agranda. En el teléfono, el que queda adelante */
+  portada(p){const B=p.querySelector('.mc-bals'),L=[...B.children],pon=l=>L.forEach(x=>x.classList.toggle('mc-on',x===l));if(!L.length)return;pon(L[0]);
+    L.forEach(l=>{l.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')pon(l)});l.addEventListener('focusin',()=>pon(l))});
+    B.addEventListener('scroll',()=>{const d=l=>Math.abs(l.getBoundingClientRect().left-B.getBoundingClientRect().left-20);pon(L.reduce((a,l)=>d(l)<d(a)?l:a))},{passive:true})},
+  ofertas(p){const R=p.querySelector('.mc-riel'),F=T('[data-ir]',p),ve=()=>{const n=R.scrollWidth>R.clientWidth+8;F.forEach(b=>b.hidden=!n);F[0].disabled=R.scrollLeft<8;F[1].disabled=R.scrollLeft>R.scrollWidth-R.clientWidth-8};if(!R.firstElementChild)return;
+    F.forEach(b=>b.addEventListener('click',()=>R.scrollBy({left:b.dataset.ir*(R.firstElementChild.offsetWidth+3)*2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})));R.addEventListener('scroll',ve,{passive:true});addEventListener('resize',ve);ve()},
   divisor(p){const r=p.querySelector('input'),o=p.querySelector('output'),z=p.querySelector('.mc-z');
     const pinta=()=>{o.textContent=r.value+' cm';z.innerHTML=mcDibujo({tipo:'divisor',ancho:+r.value,alto:240,nombre:'Divisor'},{persona:true,cotas:true,lienzo:+r.max})};r.addEventListener('input',pinta);pinta()},
   puerta(p){const r=p.querySelector('input'),c=p.querySelector('.mc-c');r.addEventListener('input',()=>{const v=+r.value;c.style.setProperty('--p',v+'%');r.setAttribute('aria-valuetext',v<15?'Cerrada':v>85?'Abierta':'A medio abrir')})},
@@ -54,6 +55,8 @@ const HACER={
     addEventListener('hashchange',()=>ruta(true));ruta(false);
     /* En el teléfono no hay mouse: cada proyecto se abre al pasar por el medio */
     if(matchMedia('(hover:none) and (prefers-reduced-motion:no-preference)').matches){const o=new IntersectionObserver(L=>L.forEach(x=>x.target.classList.toggle('mc-op',x.isIntersecting)),{rootMargin:'-45% 0px -45% 0px'});T('.mc-pro',p).forEach(a=>o.observe(a))}}};
+/* Alto del encabezado de la tienda, para que nada quede tapado */
+const cab=()=>{const h=document.querySelector('.js-header,header');if(h)document.documentElement.style.setProperty('--mc-cab',Math.min(150,h.offsetHeight)+'px')};cab();addEventListener('resize',cab);addEventListener('load',cab);
 T('[data-mc]').forEach(p=>HACER[p.dataset.mc]?.(p));
 /* Videos: el reproductor de TikTok se carga recién al tocar una tapa */
 document.addEventListener('click',e=>{const a=e.target.closest('.mc-vid');if(!a||!/^\d+$/.test(a.dataset.id)||e.metaKey||e.ctrlKey||e.shiftKey||!self.HTMLDialogElement)return;e.preventDefault();

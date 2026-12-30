@@ -1,24 +1,43 @@
-<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Minimalcrea para Ipanema</title><style>body{margin:0}.aviso{font:17px/1.5 Helvetica,Arial,sans-serif;margin:0 clamp(18px,2.8vw,40px) 84px;padding:32px 24px;border:2px dashed #5b5d61;color:#17181a}</style></head><body><main>
+<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Minimalcrea para Ipanema</title><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../menu.css"><style>*{box-sizing:border-box}body{margin:0;overflow-x:clip;color:#17181a;font:400 17px/1.5 "Familjen Grotesk",Helvetica,Arial,sans-serif}.x{padding-inline:var(--margen)}.panel .boton{display:flex;align-items:center;justify-content:center;min-height:54px;background:#f39201;font-weight:600}/* Pie */
+.pie{background:var(--cemento);display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:var(--e8);padding-block:var(--e16) var(--e8)}.pie img{height:64px;width:auto}.pie b{display:block;font-weight:600;margin-bottom:var(--e1)}.pie a{display:flex;align-items:center;min-height:36px;width:fit-content;color:inherit;text-decoration:none}.pie a:hover{text-decoration:underline;text-underline-offset:4px}.pie p{margin:0}.pie a{white-space:nowrap}.pie .leg{grid-column:1/-1;font-size:var(--t-dato);color:var(--tinta-suave);padding-top:var(--e6)}
+@media(min-width:861px) and (max-width:1100px){.div .dibujo text{font-size:15px}}
+@media(max-width:860px){.pie{grid-template-columns:repeat(2,minmax(0,1fr))!important}.pie>div:first-child{grid-column:1/-1}}</style></head><body><aside class="aviso x" aria-label="Promociones"><p>3 cuotas sin interés en toda la tienda</p><a href="index.html#ofertas">Mesas, sillas y estanterías de hierro con 10% menos</a><p>Envío e instalación gratis en CABA en divisores y muebles de guardado</p></aside>
+<header class="enc"><a class="marca" href="index.html" aria-label="Minimalcrea, inicio"><img class="logo" src="../logo.png" alt="" width="60" height="60"></a><nav aria-label="Principal"><button class="d" type="button" aria-expanded="false" aria-controls="panel">Soluciones</button><a class="d" href="index.html#ofertas">Ofertas</a><a class="d" href="../tienda.html#tienda" data-tienda>Tienda</a><a class="d" href="proyectos.html">Proyectos</a><a class="d" href="cotizar.html">A medida</a><a class="d" href="estudio.html">Estudio</a><a class="ico" href="../tienda.html#tienda" aria-label="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500L21 21"/></svg></a><a class="ico" href="https://minimalcrea.mitiendanube.com/comprar/" aria-label="Carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h3l2.500 11h11L21 7H6"/><circle cx="9" cy="19.500" r="1.500"/><circle cx="17" cy="19.500" r="1.500"/></svg></a><a class="cot d" href="cotizar.html">Cotizar</a><button class="abre" type="button" aria-expanded="false" aria-controls="panel">Menú</button></nav>
+<div class="panel" id="panel" hidden><a href="../tienda.html#privacidad"><img src="../img/jardin-960.webp" srcset="../img/jardin-480.webp 480w, ../img/jardin-960.webp 960w" sizes="(max-width:860px) 104px, 25vw" alt="" loading=lazy><b>Que no me vean</b><small>Divisores y cerramientos</small></a><a href="../tienda.html#guardado"><img src="../img/abierto-960.webp" srcset="../img/abierto-480.webp 480w, ../img/abierto-960.webp 960w" sizes="(max-width:860px) 104px, 25vw" alt="" loading=lazy><b>Dónde guardar</b><small>Muebles, bancos y puertas</small></a><a href="../tienda.html#tapar-el-aire"><img src="../img/aire-960.webp" srcset="../img/aire-480.webp 480w, ../img/aire-960.webp 960w" sizes="(max-width:860px) 104px, 25vw" alt="" loading=lazy><b>Tapar el aire</b><small>Banco Kondi y a medida</small></a><a href="../tienda.html#comer-afuera"><img src="../img/comer-960.webp" srcset="../img/comer-480.webp 480w, ../img/comer-960.webp 960w" sizes="(max-width:860px) 104px, 25vw" alt="" loading=lazy><b>Comer afuera</b><small>Barras, banquetas y mesas</small></a><div class="resto"><a href="index.html#ofertas">Ofertas</a><a href="../tienda.html#tienda">Tienda</a><a href="proyectos.html">Proyectos</a><a href="cotizar.html">A medida</a><a href="estudio.html">Estudio</a><a href="index.html#preguntas">Preguntas</a><a class="boton" href="cotizar.html">Cotizar mi balcón</a></div></div></header><main>
 <section class="section section-minimal">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="static/css/minimal.css">
 <script>matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.add('mc-mov')</script>
 <script defer src="static/js/minimal.js" data-mc-js="static/js/minimal-gsap.min.js|static/js/minimal-escenas.js"></script>
-<div class="mc mc-portada" data-mc="portada" data-section-id="minimal_portada">
-  <div class="mc-txt">
-    <h1>Cada centímetro del balcón, resuelto</h1>
-    <p>Diseñamos y fabricamos a medida, en hierro y madera. Para que tu balcón guarde, tape y se use.</p>    <a class="mc-boton" href="#soluciones">Ver soluciones</a>    <a class="mc-boton mc-segundo" href="cotizar.html">Cotizar mi balcón</a>  </div>
-  <div class="mc-dib"><svg viewBox="-8 -24 218 224" role="img" aria-label="Mueble de guardado de 102 por 190 centímetros junto a una persona de 1,70 metros">
-<path class="ln" d="M34 30a10 11 0 1 0 .1 0zM29 51v5q-15 2-16 16l-2 40 6 2 5-32v36l-2 80h11l4-68 4 68h11l-2-80V82l5 32 6-2-2-40q-1-14-16-16v-5"/>
-<g class="den"><rect x="100" y="10" width="102" height="190" fill="#17181a"/><rect x="104" y="14" width="94" height="180" fill="#ecebe7"/><path class="ln" d="M104 52h94M104 88h48M152 52v142M104 126h48"/><path class="ln" d="M172 62v104M166 166h12l3 24h-18zM112 126v-16h14v16M132 126v-24h10v24M112 52v-14h22v14M112 194v-26h28v26"/></g>
-<g class="hoja"><rect x="100" y="10" width="88" height="190" fill="#17181a"/><rect x="100.0" y="10" width="8.6" height="190" fill="#c98a4e"/><rect x="109.8" y="10" width="8.6" height="190" fill="#c98a4e"/><rect x="119.6" y="10" width="8.6" height="190" fill="#c98a4e"/><rect x="129.4" y="10" width="8.6" height="190" fill="#c98a4e"/><rect x="139.2" y="10" width="8.6" height="190" fill="#c98a4e"/><rect x="149.0" y="10" width="8.6" height="190" fill="#c98a4e"/><rect x="158.8" y="10" width="8.6" height="190" fill="#c98a4e"/><rect x="168.6" y="10" width="8.6" height="190" fill="#c98a4e"/><rect x="178.4" y="10" width="8.6" height="190" fill="#c98a4e"/></g><rect x="188" y="10" width="14" height="190" fill="#17181a"/>
-<path class="co" d="M100-8h102M100-13v10M202-13v10M86 10v190M81 10h10"/><text x="151" y="-13" text-anchor="middle">102 cm</text><text transform="translate(80 105) rotate(-90)" text-anchor="middle">190 cm</text><text x="34" y="22" text-anchor="middle">1,70 m</text></svg></div>  <div class="mc-foto">
-    <div class="mc-ce">
-<img src="static/img/minimal-cerrado-960.webp" srcset="static/img/minimal-cerrado-480.webp 480w, static/img/minimal-cerrado-960.webp 960w" sizes="(max-width:860px) 50vw, 33vw" alt="Mueble de guardado cerrado, en un balcón"></div>
-    <div class="mc-ab">
-<img src="static/img/minimal-abierto-960.webp" srcset="static/img/minimal-abierto-480.webp 480w, static/img/minimal-abierto-960.webp 960w" sizes="(max-width:860px) 50vw, 33vw" alt="El mismo mueble abierto, con artículos de limpieza"></div>
-    <button class="mc-boton" type="button" aria-pressed="false" data-abrir="Abrir el mueble" data-cerrar="Cerrar el mueble" hidden>Abrir el mueble</button>
-  </div>
+<div class="mc mc-portada mc-hero" data-mc="portada" data-section-id="minimal_portada">
+<div class="mc-ht mc-x"><h1>Cada centímetro del balcón, resuelto</h1><div class="mc-hb"><p>Muebles de hierro y madera, diseñados por un arquitecto. Comprá online o pedilo a tu medida.</p><a class="mc-boton" href="../tienda.html#tienda">Ver la tienda</a><a class="mc-boton mc-claro" href="cotizar.html">Cotizar mi balcón</a></div></div>
+<ul class="mc-bals" aria-label="Destacados"><li data-block-id="balcon_1"><a class="mc-bal" href="../tienda.html#mueble-de-guardado"><span class="mc-bfo"><span>
+<img src="static/img/minimal-cerrado-960.webp" srcset="static/img/minimal-cerrado-480.webp 480w, static/img/minimal-cerrado-960.webp 960w" sizes="(max-width:860px) 76vw, 40vw" alt="Mueble de listones cerrado en un balcón"></span><span class="mc-b2">
+<img src="static/img/minimal-abierto-960.webp" srcset="static/img/minimal-abierto-480.webp 480w, static/img/minimal-abierto-960.webp 960w" sizes="(max-width:860px) 76vw, 40vw" alt="" loading="lazy"></span></span>
+<span class="mc-et"><b>Mueble de guardado</b><span class="mc-bpr">
+$970.000</span></span></a></li>
+
+<li data-block-id="balcon_2"><a class="mc-bal" href="../tienda.html#set-barra-y-banquetas"><span class="mc-bfo"><span>
+<img src="static/img/minimal-comer-960.webp" srcset="static/img/minimal-comer-480.webp 480w, static/img/minimal-comer-960.webp 960w" sizes="(max-width:860px) 76vw, 40vw" alt="Barra colgada de la baranda con dos banquetas"></span></span>
+<span class="mc-et"><b>Set de barra y 2 banquetas</b><span class="mc-bpr">
+desde $655.000</span></span></a></li>
+
+<li data-block-id="balcon_3"><a class="mc-bal" href="../tienda.html#divisor-de-balcones-jardin-vertical"><span class="mc-bfo"><span>
+<img src="static/img/minimal-jardin-960.webp" srcset="static/img/minimal-jardin-480.webp 480w, static/img/minimal-jardin-960.webp 960w" sizes="(max-width:860px) 76vw, 40vw" alt="Divisor de listones con plantas colgantes"></span></span>
+<span class="mc-et"><b>Divisor y jardín vertical</b><span class="mc-bpr">
+$690.000</span></span></a></li>
+
+<li data-block-id="balcon_4"><a class="mc-bal" href="../tienda.html#mesa-plegable"><span class="mc-bfo"><span>
+<img src="static/img/minimal-mesa-plegable-960.webp" srcset="static/img/minimal-mesa-plegable-480.webp 480w, static/img/minimal-mesa-plegable-960.webp 960w" sizes="(max-width:860px) 76vw, 40vw" alt="Mesa redonda de hierro negro"></span></span>
+<span class="mc-et"><b>Mesa plegable</b><span class="mc-bpr">
+$169.000 <s><span class="mc-oculto">antes </span>$188.000</s></span></span></a></li>
+
+<li data-block-id="balcon_5"><a class="mc-bal" href="proyectos.html"><span class="mc-bfo"><span>
+<img src="static/img/minimal-puerta-cerrada-960.webp" srcset="static/img/minimal-puerta-cerrada-480.webp 480w, static/img/minimal-puerta-cerrada-960.webp 960w" sizes="(max-width:860px) 76vw, 40vw" alt="Puerta de listones negros que cierra un nicho"></span><span class="mc-b2">
+<img src="static/img/minimal-puerta-abierta-960.webp" srcset="static/img/minimal-puerta-abierta-480.webp 480w, static/img/minimal-puerta-abierta-960.webp 960w" sizes="(max-width:860px) 76vw, 40vw" alt="" loading="lazy"></span></span>
+<span class="mc-et"><b>Puertas a medida</b><span class="mc-bpr">A cotizar</span></span></a></li>
+
+</ul>
 </div>
 
 </section>
@@ -27,21 +46,106 @@
 <link rel="stylesheet" href="static/css/minimal.css">
 <script>matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.add('mc-mov')</script>
 <script defer src="static/js/minimal.js" data-mc-js="static/js/minimal-gsap.min.js|static/js/minimal-escenas.js"></script>
-<div class="mc mc-necesidades" data-mc="necesidades" data-section-id="minimal_necesidades">
-  <h2 class="mc-x" id="soluciones">¿Qué te falta en el balcón?</h2>
-  <div class="mc-tira"><a class="mc-nec" href="../tienda.html" data-block-id="necesidad_1"><div>
-<img src="static/img/minimal-jardin-960.webp" srcset="static/img/minimal-jardin-480.webp 480w, static/img/minimal-jardin-960.webp 960w" sizes="(max-width:860px) 50vw, 33vw" alt="Divisor de listones con plantas colgantes" loading="lazy"></div><b>Que no me vean</b><small>Divisores y cerramientos</small></a>
-
-<a class="mc-nec" href="../tienda.html" data-block-id="necesidad_2"><div>
-<img src="static/img/minimal-abierto-960.webp" srcset="static/img/minimal-abierto-480.webp 480w, static/img/minimal-abierto-960.webp 960w" sizes="(max-width:860px) 50vw, 33vw" alt="Mueble de guardado abierto" loading="lazy"></div><b>Dónde guardar</b><small>Muebles, bancos y puertas</small></a>
-
-<a class="mc-nec" href="../tienda.html" data-block-id="necesidad_3"><div>
-<img src="static/img/minimal-aire-960.webp" srcset="static/img/minimal-aire-480.webp 480w, static/img/minimal-aire-960.webp 960w" sizes="(max-width:860px) 50vw, 33vw" alt="Mueble que cubre el equipo de aire" loading="lazy"></div><b>Tapar el aire</b><small>Banco Kondi y a medida</small></a>
-
-<a class="mc-nec" href="../tienda.html" data-block-id="necesidad_4"><div>
-<img src="static/img/minimal-comer-960.webp" srcset="static/img/minimal-comer-480.webp 480w, static/img/minimal-comer-960.webp 960w" sizes="(max-width:860px) 50vw, 33vw" alt="Barra colgada de la baranda con dos banquetas" loading="lazy"></div><b>Comer afuera</b><small>Barras, banquetas y mesas</small></a>
-
+<div class="mc mc-cinta" data-mc="cinta" aria-hidden="true" data-section-id="minimal_cinta">
+<p><span>Hierro y madera</span><i></i><span>3 cuotas sin interés</span><i></i><span>A tu medida</span><i></i><span>Diseño de arquitecto</span><i></i><span>Hierro y madera</span><i></i><span>3 cuotas sin interés</span><i></i><span>A tu medida</span><i></i><span>Diseño de arquitecto</span><i></i><span>Hierro y madera</span><i></i><span>3 cuotas sin interés</span><i></i><span>A tu medida</span><i></i><span>Diseño de arquitecto</span><i></i></p>
 </div>
+
+</section>
+<section class="section section-minimal">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="static/css/minimal.css">
+<script>matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.add('mc-mov')</script>
+<script defer src="static/js/minimal.js" data-mc-js="static/js/minimal-gsap.min.js|static/js/minimal-escenas.js"></script>
+<div class="mc mc-ofertas mc-conprod" data-mc="ofertas" data-section-id="minimal_ofertas">
+<div class="mc-tit mc-x"><div><h2 id="ofertas">Nuevo, y en oferta</h2><p>Mesas, sillas y estanterías de hierro. En negro o en blanco.</p></div><div class="mc-fle"><a class="mc-boton mc-segundo" href="../tienda.html#ofertas">Ver todas</a><button type="button" data-ir="-1" aria-label="Anteriores" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button><button type="button" data-ir="1" aria-label="Siguientes" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button></div></div>
+<div class="mc-riel" tabindex="0" role="group" aria-label="Nuevo, y en oferta"><div class="mc-of">
+<a class="mc-tar" href="../tienda.html#mesa-plegable"><div class="mc-tf"><span class="mc-promo">10% menos</span><img src="../f/mesa-plegable-1.webp" alt="Mesa plegable negra abierta" loading="lazy"><img class="mc-seg" src="../f/mesa-plegable-3.webp" alt="" loading="lazy"></div>
+<div class="mc-tx"><b>Mesa plegable</b><span class="mc-precio">
+$169.000 <s><span class="mc-oculto">antes </span>$188.000</s></span><span class="mc-cuo">3 cuotas sin interés de $56.333</span></div></a>
+</div><div class="mc-of">
+<a class="mc-tar" href="../tienda.html#silla-nn"><div class="mc-tf"><span class="mc-promo">10% menos</span><img src="../f/silla-nn-1.webp" alt="Silla NN negra" loading="lazy"><img class="mc-seg" src="../f/silla-nn-2.webp" alt="" loading="lazy"></div>
+<div class="mc-tx"><b>Silla NN</b><span class="mc-precio">
+$149.000 <s><span class="mc-oculto">antes </span>$166.000</s></span><span class="mc-cuo">3 cuotas sin interés de $49.667</span></div></a>
+</div><div class="mc-of">
+<a class="mc-tar" href="../tienda.html#mesa-nido"><div class="mc-tf"><span class="mc-promo">10% menos</span><img src="../f/mesa-nido-1.webp" alt="Mesas nido negras" loading="lazy"><img class="mc-seg" src="../f/mesa-nido-2.webp" alt="" loading="lazy"></div>
+<div class="mc-tx"><b>Mesas nido</b><span class="mc-precio">
+$169.000 <s><span class="mc-oculto">antes </span>$188.000</s></span><span class="mc-cuo">3 cuotas sin interés de $56.333</span></div></a>
+</div><div class="mc-of">
+<a class="mc-tar" href="../tienda.html#mesa-ratona"><div class="mc-tf"><span class="mc-promo">10% menos</span><img src="../f/mesa-ratona-1.webp" alt="Mesa ratona negra" loading="lazy"><img class="mc-seg" src="../f/mesa-ratona-2.webp" alt="" loading="lazy"></div>
+<div class="mc-tx"><b>Mesa ratona</b><span class="mc-precio">
+$179.000 <s><span class="mc-oculto">antes </span>$199.000</s></span><span class="mc-cuo">3 cuotas sin interés de $59.667</span></div></a>
+</div><div class="mc-of">
+<a class="mc-tar" href="../tienda.html#mesa-de-arrime"><div class="mc-tf"><span class="mc-promo">10% menos</span><img src="../f/mesa-de-arrime-1.webp" alt="Mesa de arrime negra" loading="lazy"><img class="mc-seg" src="../f/mesa-de-arrime-2.webp" alt="" loading="lazy"></div>
+<div class="mc-tx"><b>Mesa de arrime</b><span class="mc-precio">
+$89.000 <s><span class="mc-oculto">antes </span>$99.000</s></span><span class="mc-cuo">3 cuotas sin interés de $29.667</span></div></a>
+</div><div class="mc-of">
+<a class="mc-tar" href="../tienda.html#estanteria-macetero"><div class="mc-tf"><span class="mc-promo">10% menos</span><img src="../f/estanteria-macetero-1.webp" alt="Estantería macetero negra" loading="lazy"><img class="mc-seg" src="../f/estanteria-macetero-2.webp" alt="" loading="lazy"></div>
+<div class="mc-tx"><b>Estantería macetero</b><span class="mc-precio">
+$119.000 <s><span class="mc-oculto">antes </span>$132.500</s></span><span class="mc-cuo">3 cuotas sin interés de $39.667</span></div></a>
+</div></div>
+</div>
+
+</section>
+<section class="section section-minimal">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="static/css/minimal.css">
+<script>matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.add('mc-mov')</script>
+<script defer src="static/js/minimal.js" data-mc-js="static/js/minimal-gsap.min.js|static/js/minimal-escenas.js"></script>
+<div class="mc mc-vendidos mc-conprod" data-mc="vendidos" data-section-id="minimal_vendidos">
+<div class="mc-tit"><h2>Lo que más se vende</h2><a class="mc-boton mc-segundo" href="../tienda.html#tienda">Ver toda la tienda</a></div>
+<div class="mc-bento">
+<a class="mc-tar" href="../tienda.html#barra-minimal"><div class="mc-tf"><img src="../f/barra-minimal-1.webp" alt="Barra de pino abierta sobre una baranda, con una copa" loading="lazy"></div>
+<div class="mc-tx"><b>Barra Minimal</b><span class="mc-precio">
+desde $175.000</span><span class="mc-cuo">3 cuotas sin interés de $58.333</span></div></a>
+
+<a class="mc-tar" href="../tienda.html#divisor-de-balcones-jardin-vertical"><div class="mc-tf"><img src="../f/divisor-de-balcones-jardin-vertical-1.webp" alt="Divisor con plantas colgantes en un balcón" loading="lazy"></div>
+<div class="mc-tx"><b>Divisor de balcón</b><span class="mc-precio">
+$690.000</span><span class="mc-cuo">3 cuotas sin interés de $230.000</span></div></a>
+
+<a class="mc-tar" href="../tienda.html#banqueta-minimal"><div class="mc-tf"><img src="../f/banqueta-minimal-1.webp" alt="Dos banquetas de pino sin respaldo" loading="lazy"></div>
+<div class="mc-tx"><b>Banqueta Minimal</b><span class="mc-precio">
+desde $240.000</span><span class="mc-cuo">3 cuotas sin interés de $80.000</span></div></a>
+
+<a class="mc-tar" href="../tienda.html#set-barra-y-banquetas"><div class="mc-tf"><img src="../f/set-barra-y-banquetas-1.webp" alt="Barra de pino plegada con dos banquetas sin respaldo" loading="lazy"></div>
+<div class="mc-tx"><b>Set de barra y 2 banquetas</b><span class="mc-precio">
+desde $655.000</span><span class="mc-cuo">3 cuotas sin interés de $218.333</span></div></a>
+
+<a class="mc-tar" href="../tienda.html#banco-kondi"><div class="mc-tf"><img src="../f/banco-kondi-1.webp" alt="Banco Kondi abierto sobre un equipo de aire" loading="lazy"></div>
+<div class="mc-tx"><b>Banco Kondi, tapa el aire acondicionado</b><span class="mc-precio">
+desde $690.000</span><span class="mc-cuo">3 cuotas sin interés de $230.000</span></div></a>
+</div>
+</div>
+
+</section>
+<section class="section section-minimal">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="static/css/minimal.css">
+<script>matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.add('mc-mov')</script>
+<script defer src="static/js/minimal.js" data-mc-js="static/js/minimal-gsap.min.js|static/js/minimal-escenas.js"></script>
+<div class="mc mc-puerta" data-mc="puerta" data-section-id="minimal_puerta">
+  <div class="mc-tt"><h2>Cerrado, ni se nota</h2><p>Un nicho con estantes, escalera y todo lo que no querés ver. Deslizá para abrir la puerta.</p><a class="mc-boton mc-blanco" href="cotizar.html?obra=El%20hueco%20bajo%20el%20aire&quiere=guardado">Quiero algo así</a></div>
+  <div class="mc-c"><div>
+<img src="static/img/minimal-puerta-abierta-960.webp" srcset="static/img/minimal-puerta-abierta-480.webp 480w, static/img/minimal-puerta-abierta-960.webp 960w" sizes="(max-width:860px) 50vw, 33vw" alt="Nicho abierto con estantes y una escalera" loading="lazy"></div><div class="mc-cer">
+<img src="static/img/minimal-puerta-cerrada-960.webp" srcset="static/img/minimal-puerta-cerrada-480.webp 480w, static/img/minimal-puerta-cerrada-960.webp 960w" sizes="(max-width:860px) 50vw, 33vw" alt="El mismo nicho con la puerta de listones cerrada" loading="lazy"></div><input type="range" min="0" max="100" value="50" aria-label="Abrir o cerrar la puerta" aria-valuetext="A medio abrir"><i></i></div>
+</div>
+
+</section>
+<section class="section section-minimal">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="static/css/minimal.css">
+<script>matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.add('mc-mov')</script>
+<script defer src="static/js/minimal.js" data-mc-js="static/js/minimal-gsap.min.js|static/js/minimal-escenas.js"></script>
+<div class="mc mc-pasos mc-proc" data-mc="pasos" data-section-id="minimal_pasos">
+<div class="mc-tit mc-x"><h2>De tu foto a tu balcón</h2><a class="mc-boton" href="cotizar.html">Empezar ahora</a></div>
+<ol class="mc-pila"><li data-block-id="paso_1"><div class="mc-hoj"><div><span class="mc-nu" aria-hidden="true">1</span><h3>Nos mandás fotos</h3><p>Dos fotos y las medidas de tu balcón, por WhatsApp.</p></div><svg class="ilu" data-ilu="foto" viewBox="0 0 120 90" aria-hidden="true"><rect class="a" x="38" y="3" width="44" height="84"/><path class="a" d="M44 60h32M44 46h32M47 46v14M53.500 46v14M60 46v14M66.500 46v14M73 46v14"/><circle class="sol" cx="68" cy="28" r="5"/><path class="mira" d="M44 22v-8h8M76 22v-8h-8M44 34v8h8M76 34v8h-8"/><circle class="ob" cx="60" cy="74" r="6"/><rect class="fl" x="40" y="5" width="40" height="80"/></svg></div></li>
+
+<li data-block-id="paso_2"><div class="mc-hoj"><div><span class="mc-nu" aria-hidden="true">2</span><h3>Te proponemos</h3><p>Mueble, madera, color y precio. Recién ahí decidís.</p></div><svg class="ilu" data-ilu="plano" viewBox="0 0 120 90" aria-hidden="true"><rect class="hoja" x="20" y="4" width="80" height="82"/><path class="a" d="M42 72V28h36v44z"/><path class="b" d="M51 28v44"/><path class="b" d="M60 28v44"/><path class="b" d="M69 28v44"/><path class="n" d="M42 18h36M42 14v8M78 14v8"/><g class="lapiz" transform="translate(82 20)"><path d="M0 0l3-9L20-26l6 6L9-3z"/></g></svg></div></li>
+
+<li data-block-id="paso_3"><div class="mc-hoj"><div><span class="mc-nu" aria-hidden="true">3</span><h3>Lo fabricamos</h3><p>Hierro pintado al horno y madera maciza, tratada para exterior.</p></div><svg class="ilu" data-ilu="taller" viewBox="0 0 120 90" aria-hidden="true"><rect class="madera" x="32" y="8" width="8" height="77"/><rect class="madera" x="41.5" y="8" width="8" height="77"/><rect class="madera" x="51" y="8" width="8" height="77"/><rect class="madera" x="60.5" y="8" width="8" height="77"/><rect class="madera" x="70" y="8" width="8" height="77"/><rect class="madera" x="79.5" y="8" width="8" height="77"/><path class="a" d="M30 87V6h60v81z"/><path class="chispa" d="M94 4l8-6M96 10h10M92 0l3-9"/><path class="chispa" d="M26 4l-8-6M24 10H14M28 0l-3-9"/></svg></div></li>
+
+<li data-block-id="paso_4"><div class="mc-hoj"><div><span class="mc-nu" aria-hidden="true">4</span><h3>Lo instalamos</h3><p>El divisor y el mueble de guardado, sin cargo en CABA. Para el resto, lo coordinamos con vos.</p></div><svg class="ilu" data-ilu="instalado" viewBox="0 0 120 90" aria-hidden="true"><path class="a" d="M10 3h100"/><path class="a" d="M10 87h100"/><g class="pieza"><rect x="36" y="5" width="48" height="80" fill="#17181a"/><rect class="madera" x="38" y="7" width="7.500" height="76"/><rect class="madera" x="47" y="7" width="7.500" height="76"/><rect class="madera" x="56" y="7" width="7.500" height="76"/><rect class="madera" x="65" y="7" width="7.500" height="76"/><rect class="madera" x="74" y="7" width="7.500" height="76"/></g><path class="ok" d="M48 46l9 10 17-22"/></svg></div></li>
+
+</ol>
 </div>
 
 </section>
@@ -72,19 +176,6 @@
 <link rel="stylesheet" href="static/css/minimal.css">
 <script>matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.add('mc-mov')</script>
 <script defer src="static/js/minimal.js" data-mc-js="static/js/minimal-gsap.min.js|static/js/minimal-escenas.js"></script>
-<div class="mc mc-puerta" data-mc="puerta" data-section-id="minimal_puerta">
-  <div class="mc-tt"><h2>Cerrado, ni se nota</h2><p>Un nicho con estantes, escalera y todo lo que no querés ver. Deslizá para abrir la puerta.</p><a class="mc-boton mc-blanco" href="cotizar.html?obra=El%20hueco%20bajo%20el%20aire&quiere=guardado">Quiero algo así</a></div>
-  <div class="mc-c"><div>
-<img src="static/img/minimal-puerta-abierta-960.webp" srcset="static/img/minimal-puerta-abierta-480.webp 480w, static/img/minimal-puerta-abierta-960.webp 960w" sizes="(max-width:860px) 50vw, 33vw" alt="Nicho abierto con estantes y una escalera" loading="lazy"></div><div class="mc-cer">
-<img src="static/img/minimal-puerta-cerrada-960.webp" srcset="static/img/minimal-puerta-cerrada-480.webp 480w, static/img/minimal-puerta-cerrada-960.webp 960w" sizes="(max-width:860px) 50vw, 33vw" alt="El mismo nicho con la puerta de listones cerrada" loading="lazy"></div><input type="range" min="0" max="100" value="50" aria-label="Abrir o cerrar la puerta" aria-valuetext="A medio abrir"><i></i></div>
-</div>
-
-</section>
-<section class="section section-minimal">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="static/css/minimal.css">
-<script>matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.add('mc-mov')</script>
-<script defer src="static/js/minimal.js" data-mc-js="static/js/minimal-gsap.min.js|static/js/minimal-escenas.js"></script>
 <div class="mc mc-videos" data-mc="videos" data-solo="" data-section-id="minimal_videos">
   <h2>Miralos en video</h2>
   <div class="mc-vids" tabindex="0" role="group" aria-label="Miralos en video"><a class="mc-vid" href="https://www.tiktok.com/@minimalcrea/video/7703715370976202004" data-id="7703715370976202004" data-t="Antes y después" data-block-id="video_1"><img src="static/img/minimal-video-7703715370976202004.webp" alt="" loading="lazy" width="432" height="768"><i aria-hidden="true"></i><b>Antes y después</b></a>
@@ -98,32 +189,13 @@
 <script>(s=>{const p=s.dataset.solo.trim().toLowerCase();if(p&&!decodeURIComponent(location.pathname).toLowerCase().includes(p))s.hidden=true})(document.currentScript.previousElementSibling)</script>
 
 </section>
-<div class="aviso">Acá va la lista de productos de Tiendanube, con precio y stock reales.</div><section class="section section-minimal">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="static/css/minimal.css">
-<script>matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.add('mc-mov')</script>
-<script defer src="static/js/minimal.js" data-mc-js="static/js/minimal-gsap.min.js|static/js/minimal-escenas.js"></script>
-<div class="mc mc-pasos" data-mc="pasos" data-section-id="minimal_pasos">
-  <h2>De tu foto a tu balcón</h2>
-  <ol><li data-block-id="paso_1"><svg class="ilu" data-ilu="foto" viewBox="0 0 120 90" aria-hidden="true"><rect class="a" x="38" y="3" width="44" height="84"/><path class="a" d="M44 60h32M44 46h32M47 46v14M53.500 46v14M60 46v14M66.500 46v14M73 46v14"/><circle class="sol" cx="68" cy="28" r="5"/><path class="mira" d="M44 22v-8h8M76 22v-8h-8M44 34v8h8M76 34v8h-8"/><circle class="ob" cx="60" cy="74" r="6"/><rect class="fl" x="40" y="5" width="40" height="80"/></svg><h3>Nos mandás fotos</h3><p>Dos fotos y las medidas, por WhatsApp.</p></li>
-
-<li data-block-id="paso_2"><svg class="ilu" data-ilu="plano" viewBox="0 0 120 90" aria-hidden="true"><rect class="hoja" x="20" y="4" width="80" height="82"/><path class="a" d="M42 72V28h36v44z"/><path class="b" d="M51 28v44"/><path class="b" d="M60 28v44"/><path class="b" d="M69 28v44"/><path class="n" d="M42 18h36M42 14v8M78 14v8"/><g class="lapiz" transform="translate(82 20)"><path d="M0 0l3-9L20-26l6 6L9-3z"/></g></svg><h3>Te proponemos</h3><p>Mueble, madera, color y precio.</p></li>
-
-<li data-block-id="paso_3"><svg class="ilu" data-ilu="taller" viewBox="0 0 120 90" aria-hidden="true"><rect class="madera" x="32" y="8" width="8" height="77"/><rect class="madera" x="41.5" y="8" width="8" height="77"/><rect class="madera" x="51" y="8" width="8" height="77"/><rect class="madera" x="60.5" y="8" width="8" height="77"/><rect class="madera" x="70" y="8" width="8" height="77"/><rect class="madera" x="79.5" y="8" width="8" height="77"/><path class="a" d="M30 87V6h60v81z"/><path class="chispa" d="M94 4l8-6M96 10h10M92 0l3-9"/><path class="chispa" d="M26 4l-8-6M24 10H14M28 0l-3-9"/></svg><h3>Lo fabricamos</h3><p>Hierro pintado al horno y madera maciza tratada para exterior.</p></li>
-
-<li data-block-id="paso_4"><svg class="ilu" data-ilu="instalado" viewBox="0 0 120 90" aria-hidden="true"><path class="a" d="M10 3h100"/><path class="a" d="M10 87h100"/><g class="pieza"><rect x="36" y="5" width="48" height="80" fill="#17181a"/><rect class="madera" x="38" y="7" width="7.500" height="76"/><rect class="madera" x="47" y="7" width="7.500" height="76"/><rect class="madera" x="56" y="7" width="7.500" height="76"/><rect class="madera" x="65" y="7" width="7.500" height="76"/><rect class="madera" x="74" y="7" width="7.500" height="76"/></g><path class="ok" d="M48 46l9 10 17-22"/></svg><h3>Lo instalamos</h3><p>El divisor y el mueble de guardado, en CABA.</p></li>
-
-</ol>
-</div>
-
-</section>
 <section class="section section-minimal">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="static/css/minimal.css">
 <script>matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.add('mc-mov')</script>
 <script defer src="static/js/minimal.js" data-mc-js="static/js/minimal-gsap.min.js|static/js/minimal-escenas.js"></script>
 <div class="mc mc-estudio" data-mc="estudio" data-section-id="minimal_estudio">
-  <div><h2>Lo piensa un arquitecto y lo hace un taller</h2><p>Mau diseña cada mueble para el balcón donde va a vivir. Por eso entra, ventila y se puede usar.</p><a class="mc-boton" href="https://www.instagram.com/minimalcrea/">Ver obras en Instagram</a></div>
+  <div><h2>Lo piensa un arquitecto y lo hace un taller</h2><p>Mau diseña cada mueble para el balcón donde va a vivir. Por eso entra, ventila y se puede usar.</p><a class="mc-boton" href="estudio.html">Conocer el estudio</a></div>
   </div>
 
 </section>
@@ -133,16 +205,16 @@
 <script>matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.add('mc-mov')</script>
 <script defer src="static/js/minimal.js" data-mc-js="static/js/minimal-gsap.min.js|static/js/minimal-escenas.js"></script>
 <div class="mc mc-preguntas" data-mc="preguntas" data-section-id="minimal_preguntas">
-  <h2>Antes de escribirnos</h2>
+  <h2 id="preguntas">Antes de escribirnos</h2>
   <div><details open data-block-id="pregunta_1"><summary>¿Hay que perforar?</summary><p>No, si es el divisor o el mueble de guardado: se fijan a presión entre el piso y el techo. El banco baulera, el Banco Kondi y el escobero se apoyan y se pueden mover.</p></details>
 
 <details data-block-id="pregunta_2"><summary>¿Y si alquilo?</summary><p>El divisor se desmonta y no deja agujeros. Conviene revisar antes el reglamento del edificio.</p></details>
 
 <details data-block-id="pregunta_3"><summary>¿Tienen que venir a medir?</summary><p>Para el divisor, no. Te pedimos dos fotos y el ancho de tu balcón por WhatsApp, y te avisamos si falta algo.</p></details>
 
-<details data-block-id="pregunta_4"><summary>¿Llegan a mi zona?</summary><p>El divisor y el mueble de guardado hoy tienen envío e instalación gratis en CABA.</p></details>
+<details data-block-id="pregunta_4"><summary>¿Llegan a mi zona?</summary><p>El divisor y el mueble de guardado hoy tienen envío e instalación gratis en CABA. Si estás en otra zona, escribinos y te pasamos el costo antes de comprar.</p></details>
 
-<details data-block-id="pregunta_5"><summary>¿Cuánto tarda?</summary><p>El divisor se entrega en 25 días corridos.</p></details>
+<details data-block-id="pregunta_5"><summary>¿Cuánto tarda?</summary><p>El divisor se entrega en 25 días corridos. Para el resto, te confirmamos el plazo antes de comprar.</p></details>
 
 <details data-block-id="pregunta_6"><summary>¿Soporta las plantas?</summary><p>Sí. El divisor también funciona como jardín vertical.</p></details>
 
@@ -152,4 +224,11 @@
 </div>
 
 </section>
-</main></body></html>
+</main><footer class="pie x"><div><img src="../logo.png" alt="Minimal" width="64" height="64" loading="lazy"></div><div><b>Hablemos</b><a href="https://wa.me/541158580495?text=Hola%2C%20quiero%20cotizar%20mi%20balc%C3%B3n.%20Ahora%20te%20mando%20fotos%20y%20las%20medidas.">WhatsApp 11 5858-0495</a><a href="mailto:minimalcrea@gmail.com">minimalcrea@gmail.com</a><a href="https://www.instagram.com/minimalcrea/">Instagram</a></div><div><b>Dónde estamos</b><p>Malabia 1049<br>Villa Crespo, CABA</p></div><div><b>Cómo pagás</b><p>Tarjetas de crédito y débito, Pago Fácil y Rapipago</p></div><div class="leg"><a href="https://minimalcrea.mitiendanube.com/">Botón de arrepentimiento</a><a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario">Defensa de las y los consumidores</a><p style="margin-top:12px">Prototipo: la compra se hace en Tiendanube. Precios de las fichas públicas al 30/12/2026.</p></div></footer><script>{const enc=document.querySelector('.enc'),pan=enc.querySelector('.panel'),bs=[...enc.querySelectorAll('[aria-controls=panel]')];
+const pon=v=>{pan.hidden=!v;bs.forEach(b=>b.setAttribute('aria-expanded',v));const m=enc.querySelector('.abre');m.textContent=v?'Cerrar':'Menú'};
+bs.forEach(b=>b.addEventListener('click',()=>pon(pan.hidden)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!pan.hidden){pon(false);bs.find(b=>b.offsetParent)?.focus()}});
+document.addEventListener('click',e=>{if(!enc.contains(e.target)||e.target.closest('.panel a'))pon(false)});
+enc.addEventListener('focusout',e=>{if(e.relatedTarget&&!enc.contains(e.relatedTarget))pon(false)})}
+
+</script></body></html>
