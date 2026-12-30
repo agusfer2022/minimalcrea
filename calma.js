@@ -1,4 +1,4 @@
-/* Pausar animaciones: la persona lo elige en el pie o con el teclado, y queda guardado. Hace que todo el sitio se comporte como con "reducir movimiento" */
+/* Pausar animaciones: atajo que aparece solo al navegar con Tab, y queda guardado. Hace que todo el sitio se comporte como con "reducir movimiento" */
 {let v=false;try{v=localStorage.getItem('calma')==='1'}catch{}
 if(v){const m=matchMedia.bind(window);window.matchMedia=q=>m(/prefers-reduced-motion/.test(q)?'all':q);
   for(const s of document.styleSheets)try{for(const r of s.cssRules)if(r.media&&/prefers-reduced-motion/.test(r.media.mediaText))r.media.mediaText='all'}catch{}}
