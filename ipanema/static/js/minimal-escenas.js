@@ -30,7 +30,7 @@ const mc=gsap.context(()=>{},document);
     const p=S('portada');if(p){const tarde=performance.now()>1500;p.querySelectorAll('h1,.mc-dib').forEach(e=>e.style.animation='none');
       if(!tarde){titulo(U('h1',p),.05);const s=U('.mc-dib svg',p);if(s)construye(s).delay(.15)}}
     /* Títulos: solo los que están más abajo */
-    T('.mc h2').filter(e=>e.getBoundingClientRect().top>innerHeight&&!e.closest('.mc-estudio')).forEach(e=>{gsap.set(e,{visibility:'hidden'});entra([e],()=>titulo(e))});
+    T('.mc:not(.mc-cotizador) h2').filter(e=>e.getBoundingClientRect().top>innerHeight&&!e.closest('.mc-estudio')).forEach(e=>{gsap.set(e,{visibility:'hidden'});entra([e],()=>titulo(e))});
     const n=S('necesidades');if(n){const a=T('.mc-nec',n).filter(e=>e.getBoundingClientRect().top>innerHeight*.9);gsap.set(a.map(e=>U('div',e)),{clipPath:'inset(100% 0% 0% 0%)'});
       entra(a,v=>{gsap.to(v.map(e=>U('div',e)),{clipPath:'inset(0% 0% 0% 0%)',duration:1,ease:'power4.out',stagger:.1});gsap.from(v.flatMap(e=>T('b,small',e)),{...E,y:20,opacity:0,stagger:.05,delay:.3,clearProps:'all'})});profundidad(T('.mc-nec img',n))}
     /* El divisor crece hasta su medida, con el mismo control que usa la persona */

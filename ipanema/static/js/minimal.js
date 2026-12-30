@@ -35,7 +35,7 @@ function dibujo({tipo,ancho,alto,nombre='Mueble'},{persona=false,cotas=false,lie
 }
 /* Vista desde arriba: ancho por profundidad */
 const planta=({ancho,profundidad,nombre='Mueble'})=>`<svg class="dibujo" viewBox="0 0 ${ancho+34} ${profundidad+26}" role="img" aria-label="${nombre} visto desde arriba: ${ancho} cm de ancho por ${profundidad} de profundidad"><rect class="madera" x="26" y="24" width="${ancho}" height="${profundidad}"/><path class="cota" d="M26 15h${ancho}M26 10v10M${26+ancho} 10v10M16 24v${profundidad}M11 24h10M11 ${24+profundidad}h10"/><text x="${26+ancho/2}" y="9" text-anchor="middle">${ancho} cm</text><text transform="translate(11 ${24+profundidad/2}) rotate(-90)" text-anchor="middle">${profundidad} cm</text></svg>`;
-return dibujo})();
+return Object.assign(dibujo,{TIPOS,PERSONA})})();
 const T=(q,r=document)=>[...r.querySelectorAll(q)];
 const HACER={
   /* El botón abre el dibujo y la foto a la vez. Al bajar se abre sola, salvo que la persona ya lo haya usado */
