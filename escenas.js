@@ -4,7 +4,7 @@ if(self.gsap&&self.ScrollTrigger&&!matchMedia('(prefers-reduced-motion:reduce)')
 gsap.registerPlugin(ScrollTrigger,...[self.SplitText,self.DrawSVGPlugin].filter(Boolean));
 ScrollTrigger.config({ignoreMobileResize:true});gsap.defaults({ease:'expo.out',duration:1.2});
 /* Desplazamiento suave con mouse. En el teléfono manda el del sistema, que ya es suave */
-if(self.Lenis&&matchMedia('(hover:hover)').matches){const l=self.Suave=new Lenis({lerp:.1,anchors:{offset:-88}});l.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>l.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+if(self.Lenis&&matchMedia('(hover:hover)').matches){const l=self.Suave=new Lenis({lerp:.1,virtualScroll:({event:e})=>!(e.type==='wheel'&&(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))),anchors:{offset:-88}});l.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>l.raf(t*1000));gsap.ticker.lagSmoothing(0)}
 self.Esc=(()=>{let ctx,ojos=[];
   const T=(q,r=document)=>[...r.querySelectorAll(q)],U=(q,r=document)=>r.querySelector(q);
   /* Entradas con IntersectionObserver: no se desacomodan cuando un filtro cambia el alto de la página */
@@ -39,8 +39,8 @@ self.Esc=(()=>{let ctx,ojos=[];
     /* La puerta se abre y vuelve a la mitad una sola vez, para mostrar que se puede mover. Si la persona la toca, manda ella */
     const cr=U('#cr'),pon=v=>{cr.value=v;cr.dispatchEvent(new Event('input'))};let gesto;['pointerdown','keydown'].forEach(n=>cr.addEventListener(n,()=>gesto?.kill()));
     pon(0);entra([U('#c')],()=>{const o={v:0};gesto=gsap.timeline({onUpdate:()=>pon(o.v)}).to(o,{v:92,duration:1.5,ease:'power3.inOut'},.2).to(o,{v:50,duration:1.1,ease:'power3.inOut'},'+=.35')},'0px 0px -30% 0px');
-    /* Proceso: cada hoja tapa a la anterior, que se aleja */
-    const H=T('.pila li');H.forEach((li,i)=>{if(H[i+1])gsap.to(U('.hoj',li),{scale:.92,ease:'none',scrollTrigger:{trigger:H[i+1],start:'top 90%',end:'top 88px',scrub:true}})});
+    /* Proceso: las hojas entran de costado, una atrás de otra */
+    const H=T('.pila li');gsap.set(H,{x:140,opacity:0});entra([U('.pila')],()=>gsap.to(H,{x:0,opacity:1,duration:1.2,stagger:.1,clearProps:'transform,opacity'}),'0px 0px -8% 0px');
     /* El divisor crece hasta su medida, con el mismo control que usa la persona */
     const ra=U('#ra'),mide=v=>{const n=Math.round(v/5)*5;if(+ra.value===n)return;ra.value=n;ra.dispatchEvent(new Event('input',{bubbles:true}))};let crece;['pointerdown','keydown'].forEach(n=>ra.addEventListener(n,()=>crece?.kill()));mide(30);
     entra([U('#z')],()=>{const o={v:30};crece=gsap.to(o,{v:120,duration:1.6,ease:'power2.inOut',onUpdate:()=>mide(o.v)})},'0px 0px -20% 0px');
@@ -49,7 +49,7 @@ self.Esc=(()=>{let ctx,ojos=[];
     const fr=U('.est h2');if(self.SplitText){const s=SplitText.create(fr,{type:'words'});gsap.fromTo(s.words,{opacity:.72},{opacity:1,ease:'none',stagger:.1,scrollTrigger:{trigger:fr,start:'top 85%',end:'bottom 60%',scrub:1}})}};
   /* ---------- Tienda, ficha, proyectos ---------- */
   const resto=()=>{if(U('#port'))return;const m=U('main'),h1=U('h1',m);if(h1)titulo(h1);
-    const sub=T('.cab p,.barra>*,.dat>:not(h1):not([hidden]),.obra .tt>:not(h1),.est-c>div:first-child>:not(h1),.gra label,.hola .tt>:not(h1),.men,.rs li',m).filter(e=>e.offsetParent&&e.getBoundingClientRect().top<innerHeight);
+    const sub=T('.cab p,.barra>*,.dat>:not(h1):not([hidden]),.obra .tt>:not(h1),.est-c>div:first-child>:not(h1),.gra label,.men,.rs li',m).filter(e=>e.offsetParent&&e.getBoundingClientRect().top<innerHeight);
     if(sub.length)gsap.from(sub,{y:22,opacity:0,duration:.6,stagger:{amount:Math.min(.4,sub.length*.05)},delay:.1,clearProps:'transform,opacity'});
     const z=U('.med .z svg.dibujo',m);if(z){gsap.set(z,{opacity:0});entra([U('.med .z')],()=>{gsap.set(z,{opacity:1});construye(z)},'0px 0px -25% 0px')}
     const ma=T('.ma',m);if(ma.length){gsap.set(ma.map(d=>U('img',d)),{clipPath:'inset(100% 0% 0% 0%)'});entra(ma,v=>{gsap.to(v.map(d=>U('img',d)),{clipPath:'inset(0% 0% 0% 0%)',duration:1,ease:'power4.out',stagger:.12});gsap.from(v.flatMap(d=>T('h3,p',d)),{y:20,opacity:0,stagger:.06,delay:.3})})}
@@ -60,13 +60,13 @@ self.Esc=(()=>{let ctx,ojos=[];
     const tel=U('.tel',m);if(tel){const p=U('.tel-p',tel),s=T('.tel h1 span',m),se=T('.sello',tel);document.documentElement.classList.add('mueve');const an=innerWidth>860?.012:0;
       gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:tel,start:'top 88px',end:'bottom bottom',scrub:.6}}).fromTo(p,{'--p':'0%'},{'--p':'100%',duration:.62},.06).fromTo(p,{scale:.86},{scale:1,duration:.7},0).fromTo(s[0],{x:0},{x:-innerWidth*an,duration:.7},0).fromTo(s[1],{x:0},{x:innerWidth*an,duration:.7},0)
         .fromTo(se,{scale:0,rotation:-90},{scale:1,rotation:0,duration:.16,stagger:.13,ease:'back.out(1.8)'},.4)}
-    T('.pj .comp,.obra .comp,.hola .comp',m).forEach(c=>{const i=U('input',c),pon=v=>{i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}))};let g;['pointerdown','keydown'].forEach(n=>i.addEventListener(n,()=>g?.kill()));pon(0);entra([c],()=>{const o={v:0};g=gsap.timeline({onUpdate:()=>pon(o.v)}).to(o,{v:94,duration:1.5,ease:'power3.inOut'},.25).to(o,{v:56,duration:1.1,ease:'power3.inOut'},'+=.5')},'0px 0px -30% 0px')});
-    const pj=T('.pj>div:last-child>p,.pj>div:last-child>a',m);if(pj.length){gsap.set(pj,{opacity:0,y:30});entra(pj,v=>gsap.to(v,{opacity:1,y:0,stagger:.08,clearProps:'transform,opacity'}))}};
+    T('.obra .comp',m).forEach(c=>{const i=U('input',c),pon=v=>{i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}))};let g;['pointerdown','keydown'].forEach(n=>i.addEventListener(n,()=>g?.kill()));pon(0);entra([c],()=>{const o={v:0};g=gsap.timeline({onUpdate:()=>pon(o.v)}).to(o,{v:94,duration:1.5,ease:'power3.inOut'},.25).to(o,{v:56,duration:1.1,ease:'power3.inOut'},'+=.5')},'0px 0px -30% 0px')});
+    const pj=T('.pj',m);if(pj.length){gsap.set(pj,{opacity:0,x:120});entra([U('.pjs')],()=>gsap.to(pj,{opacity:1,x:0,duration:1.2,stagger:.1,clearProps:'transform,opacity'}))}};
 
   const comun=()=>{const m=document.querySelector('main');
     const ab=T('.abani img',m);if(ab.length){gsap.set(ab,{x:i=>[160,0,-160][i],rotation:i=>[14,0,-14][i],opacity:0});entra([U('.abani',m)],()=>gsap.to(ab,{x:0,rotation:0,opacity:1,duration:1.4,stagger:.08,clearProps:'transform,opacity'}))}
     const zs=T('.zz .sello',m);if(zs.length){gsap.set(zs,{scale:0,rotation:-90});entra([U('.zz',m)],()=>gsap.to(zs,{scale:1,rotation:0,duration:.8,delay:.5,stagger:.2,ease:'back.out(1.8)',clearProps:'transform'}),'0px 0px -20% 0px')}
-    const h=T('main h2').filter(e=>!e.closest('.est,.pila,.obra,.fin-c,.base')&&e.offsetParent);gsap.set(h,{opacity:0});entra(h,v=>v.forEach(e=>titulo(e)),'0px 0px 2% 0px');
+    const h=T('main h2').filter(e=>!e.closest('.est,.pila,.pj,.obra,.fin-c,.base')&&e.offsetParent);gsap.set(h,{opacity:0});entra(h,v=>v.forEach(e=>titulo(e)),'0px 0px 2% 0px');
     const ri=T('main .riel').filter(r=>r.children.length&&!r.closest('.obr')&&!U('.base',r));ri.forEach(r=>{gsap.set(r.children,{opacity:0,x:90});entra([r],()=>gsap.to(r.children,{opacity:1,x:0,duration:1.2,stagger:.08,clearProps:'transform,opacity'}),'0px 0px 8% 0px')});
     const t=T('main .tarjeta').filter(x=>!x.closest('.riel'));gsap.set(t,{opacity:0});entra(t,v=>tarjetas(v),'0px 0px 12% 0px');
     const vi=T('.vids');if(vi.length){const L=T('.vid');gsap.set(L,{y:60,opacity:0});entra(vi,()=>gsap.to(L,{y:0,opacity:1,duration:1.1,stagger:.08,clearProps:'transform,opacity'}),'0px 0px 15% 0px')}
@@ -85,6 +85,6 @@ self.Esc=(()=>{let ctx,ojos=[];
     const u=new URL(a.href);if(u.origin!==location.origin||u.pathname===location.pathname||!/(\/|\.html)$/.test(u.pathname))return;
     e.preventDefault();try{sessionStorage.setItem('telon','1')}catch{}const va=()=>{location.href=a.href};const s=setTimeout(va,900);cierra(telon()).then(()=>{clearTimeout(s);va()})});
   /* Al volver con el botón del navegador la página puede venir guardada con el telón cerrado */
-  addEventListener('pageshow',e=>{if(e.persisted)document.querySelectorAll('.telon').forEach(t=>t.remove())});
+  addEventListener('pageshow',e=>{if(e.persisted){document.querySelectorAll('.telon').forEach(t=>t.remove());ScrollTrigger.refresh()}});
   addEventListener('load',()=>ScrollTrigger.refresh());return Esc})();
 }

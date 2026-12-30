@@ -28,8 +28,9 @@ Promise.all(['productos.json','fichas.json'].map(u=>fetch(u).then(r=>{if(!r.ok)t
   $('prods').innerHTML=VEN.map(de).map(p=>{const f=F[p.id].fotos[0];return`<a class="tarjeta" href="${URL_T}${p.id}"><div class="foto"><img src="${f.src}" alt="${f.alt}" loading="lazy"></div><div class="tx"><b>${p.nombre}</b><span class="precio">${precio(p)}</span>${cuotas(p)}</div></a>`}).join('');
   self.Mov?.fotos();self.Esc?.tarjetas($('prods'));
   /* Quien llega con #preguntas u otra sección baja recién cuando la página tiene su alto final */
-  const va=()=>setTimeout(()=>{const d=location.hash.length>1&&$(location.hash.slice(1));if(!d||scrollY>4)return;self.ScrollTrigger?.refresh();const y=d.getBoundingClientRect().top+scrollY-88;self.Suave?Suave.scrollTo(y,{immediate:true,force:true}):scrollTo({top:y,behavior:'instant'})},60);
+  const va=()=>setTimeout(()=>{const d=location.hash.length>1&&$(location.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true;if(!d||scrollY>4)return;self.ScrollTrigger?.refresh();const y=d.getBoundingClientRect().top+scrollY-88;self.Suave?Suave.scrollTo(y,{immediate:true,force:true}):scrollTo({top:y,behavior:'instant'})},60);
   document.readyState==='complete'?va():addEventListener('load',va,{once:true});
 }).catch(x=>{console.error(x);$('prods').innerHTML='<p>No pudimos cargar los productos. <a href="">Probar de nuevo</a></p>'});
+addEventListener('hashchange',()=>{const d=$(location.hash.slice(1));if(d?.tagName==='DETAILS'){d.open=true;d.querySelector('summary').focus({preventScroll:true})}});
 self.Esc?.();
 }

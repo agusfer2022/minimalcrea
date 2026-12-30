@@ -28,6 +28,9 @@ main.addEventListener('click',x=>{const b=x.target.closest('.colo button');if(!b
 /* ---------- Lista ---------- */
 /* Sin filtros, la tienda se recorre por grupos. Con filtros, es una sola lista */
 const tipo=p=>Object.keys(TIPO).find(k=>TIPO[k][2].includes(p.id));
+/* Cómo se ven los productos. En el teléfono: deslizar, de a dos o de a uno. En la computadora: chicos o grandes */
+let vista='';try{vista=localStorage.getItem('vista')||''}catch{}
+const VISTA=[['des','Deslizar','<rect x="7" y="4" width="10" height="16" rx="2"/><path d="M3 7v10M21 7v10"/>'],['ch','Fotos chicas','<rect x="4" y="4" width="6.500" height="16" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="16" rx="1.500"/>'],['gr','Fotos grandes','<rect x="4" y="4" width="16" height="16" rx="2"/>']];
 const GRUPOS=Object.entries(TIPO).filter(([k])=>k!=='mesas-y-sillas');
 const CARA={'barras-y-banquetas':'barra-minimal','mesas-y-sillas':'mesa-ratona',divisores:'divisor-de-balcones-jardin-vertical','muebles-de-guardado':'mueble-de-guardado','a-medida':'puertas-a-medida',};
 const X='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
@@ -35,19 +38,22 @@ function lista(sol){
   const [t,b]=SOL[sol]||['Productos','Muebles de hierro y madera, hechos en Villa Crespo.'];document.title=t+', Minimalcrea';
   main.innerHTML=`<div class="cab x"><h1>${t}</h1><p>${b}</p></div>
 <div class="barra x"><nav class="solu" aria-label="Tipo de producto">${[['tienda','Todo'],['ofertas','Ofertas'],...Object.entries(TIPO).map(([k,v])=>[k,v[0]])].map(([k,n])=>`<a class="chip" href="#${k}"${(SOL[sol]?sol:'tienda')===k?' aria-current="page"':''}>${CARA[k]?`<img src="${F[CARA[k]].fotos[0].src}" alt="" width="40" height="40">`:''}${n}</a>`).join('')}</nav><button class="filtra" id="fa" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg><span>Filtrar</span><b id="fn" hidden></b></button></div>
-<div class="acti x" id="ac"></div><p class="oculto" id="cu" role="status"></p><div id="gr"></div>
+<div class="acti x" id="ac"></div><div class="vista x"><p id="cu" role="status"></p><div role="group" aria-label="Cómo ver los productos" id="vi">${VISTA.map(([k,n,d])=>`<button type="button" data-v="${k}" aria-label="${n}" title="${n}"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg></button>`).join('')}</div></div><div id="gr"></div>
 <section class="fin x"><h2>¿No encontrás lo que buscás?</h2><p>Mandanos una foto del lugar y lo diseñamos.</p><a class="boton" href="#muebles-a-medida">Ver muebles a medida</a></section>
 <dialog class="filtro" id="fd" aria-labelledby="ft"><div class="ft"><h2 id="ft">Filtrar</h2><button class="cerrar" type="button" aria-label="Cerrar">${X}</button></div>
 <div class="ran"><label for="an"><span>Ancho que tenés</span><output id="ao"></output></label><input type="range" id="an" min="20" max="200" step="10" value="${e.ancho||20}"></div>
 <fieldset class="opciones"><legend>Precio</legend>${PRECIO.map(([v,n],i)=>`<label><input type="radio" name="precio" id="p${i}" value="${v}"${v===e.precio?' checked':''}><span>${n}</span></label>`).join('')}</fieldset>
 <div class="fp"><button class="txt-b" id="li" type="button">Borrar</button><button class="boton" id="ve" type="button"></button></div></dialog>`;
-  const D=$('fd'),pinta=()=>{
+  const mira=()=>{const todo=!SOL[sol]&&!e.precio&&!e.ancho,v=todo?vista||'des':vista==='gr'?'gr':'ch',gr=$('gr');gr.dataset.v=v;$('vi').classList.toggle('todo',todo);
+    $('vi').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v||v==='des'&&b.dataset.v==='ch'&&innerWidth>860));gr.querySelectorAll('.gri').forEach(g=>{g.scrollLeft=0})};
+  $('vi').onclick=x=>{const b=x.target.closest('button');if(!b)return;vista=b.dataset.v;try{localStorage.setItem('vista',vista)}catch{}const f=()=>{mira();self.ScrollTrigger?.refresh()};document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches?document.startViewTransition(f):f()};
+  const D=$('fd'),pinta=()=>{pone();mira()},pone=()=>{
     const n=(e.precio?1:0)+(e.ancho?1:0);$('ao').textContent=e.ancho?e.ancho+' cm':'Cualquiera';$('li').hidden=!n;$('fn').hidden=!n;$('fn').textContent=n;$('an').setAttribute('aria-valuetext',e.ancho?e.ancho+' centímetros':'Cualquiera');
     $('ac').innerHTML=(e.ancho?`<button type="button" data-q="ancho"><span class="oculto">Quitar: </span>Entra en ${e.ancho} cm ${X}</button>`:'')+(e.precio?`<button type="button" data-q="precio"><span class="oculto">Quitar: </span>${PRECIO.find(x=>x[0]===e.precio)[1]} ${X}</button>`:'');
     const [a,z]=e.precio.split('-').map(Number),base=P.filter(p=>(!SOL[sol]||(sol==='ofertas'?p.antes:TIPO[sol]?TIPO[sol][2].includes(p.id):p.soluciones.includes(sol)))&&(!e.precio||(e.precio==='c'?!p.variantes.length:p.variantes.some(v=>v.precio>a&&v.precio<=z||a===0&&v.precio<=z))));
     const libre=p=>p.camino==='proyecto',si=base.filter(p=>!e.ancho||libre(p)||F[p.id].anchoMin&&F[p.id].anchoMin<=e.ancho),duda=e.ancho?base.filter(p=>!libre(p)&&!F[p.id].anchoMin):[];
     $('cu').textContent=(si.length===1?'1 producto':si.length+' productos')+(e.ancho?(si.length===1?' entra':' entran')+` en ${e.ancho} cm`:'');$('ve').textContent=si.length?`Ver ${si.length===1?'1 producto':si.length+' productos'}`:'Sin resultados';
-    if(!n&&!SOL[sol]){$('gr').innerHTML=`<section class="gof"><div class="tit x"><h2>Mesas y sillas, con 10% menos</h2><a class="boton segundo" href="#ofertas">Ver las ${P.filter(p=>p.antes).length} ofertas</a></div><div class="riel" data-carrusel tabindex="0" role="group" aria-label="Productos en oferta">${P.filter(p=>p.antes).map(oferta).join('')}</div></section>${GRUPOS.map(([,[g,,c]])=>{const L=P.filter(p=>c.includes(p.id));return`<section class="grupo x"><h2>${g}</h2><div class="gri n${L.length}">${L.map(tarjeta).join('')}</div></section>`}).join('')}`;return}
+    if(!n&&!SOL[sol]){$('gr').innerHTML=`<section class="gof"><div class="tit x"><h2>Mesas y sillas, con 10% menos</h2><a class="boton segundo" href="#ofertas">Ver las ${P.filter(p=>p.antes).length} ofertas</a></div><div class="riel" data-carrusel tabindex="0" role="group" aria-label="Productos en oferta">${P.filter(p=>p.antes).map(oferta).join('')}</div></section>${GRUPOS.map(([,[g,,c]])=>{const L=P.filter(p=>c.includes(p.id));return`<section class="grupo x"><h2>${g}</h2><div class="gri n${L.length}" data-carrusel>${L.map(tarjeta).join('')}</div></section>`}).join('')}`;return}
     $('gr').innerHTML=`<div class="x plana">${si.length?`<div class="gri">${sol==='ofertas'?si.map(oferta).join(''):si.map(tarjeta).join('')}</div>`:`<div class="vacio"><p>No hay nada con esos filtros. Probá con otro precio o más ancho, o pedilo a medida.</p><a class="boton" href="${wa(`Hola, busco algo para mi balcón${SOL[sol]?` (${SOL[sol][0].toLowerCase()})`:''}${e.ancho?` y tengo ${e.ancho} cm de ancho`:''}.`)}">Consultar por WhatsApp</a></div>`}${duda.length?`<h2>Preguntanos si entran</h2><div class="gri">${duda.map(tarjeta).join('')}</div>`:''}</div>`};
   const suelta=k=>{if(k!=='precio'){e.ancho=0;$('an').value=20;$('an').style.setProperty('--v','0%')}if(k!=='ancho'){e.precio='';$('p0').checked=true}pinta()};
   $('fa').onclick=()=>{D.showModal();document.documentElement.classList.add('trabada');self.Suave?.stop()};
@@ -63,7 +69,7 @@ function lista(sol){
 /* ---------- Ficha ---------- */
 function ficha(p){
   const f=F[p.id],G=[...new Set(p.variantes.flatMap(v=>Object.keys(v.opciones)))],esDiv=p.id.startsWith('divisor'),esCer=p.id.startsWith('cerramientos'),W=n=>n[0].toUpperCase()+n.slice(1);
-  const sel=e.op[p.id]??={...(p.variantes.find(v=>v.opciones.color==='Negro')||p.variantes[0])?.opciones};document.title=p.nombre+', Minimalcrea';
+  try{const x=JSON.parse(sessionStorage.getItem('elige'));if(x&&x.id===p.id){if(p.variantes.some(v=>Object.keys(v.opciones).every(k=>v.opciones[k]===x.op[k])))e.op[p.id]={...x.op};sessionStorage.removeItem('elige')}}catch{}const sel=e.op[p.id]??={...(p.variantes.find(v=>v.opciones.color==='Negro')||p.variantes[0])?.opciones};document.title=p.nombre+', Minimalcrea';
   const vals=g=>[...new Set(p.variantes.map(v=>v.opciones[g]))],busca=o=>p.variantes.find(v=>G.every(g=>v.opciones[g]===o[g]));
   const m=p.medidasCm,obras=f.obras;
   main.innerHTML=`<article><div class="fic"><div class="gal" id="gal"><div class="tir" id="tir" tabindex="0" role="group" aria-label="Fotos, usá las flechas"></div><button class="lupita" id="amp" type="button" aria-label="Ver las fotos en grande"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="min" id="min"></div></div>
@@ -77,7 +83,7 @@ ${p.camino==='comprar'?'':`<section class="sigue"><h2 class="x">${p.camino==='pr
 ${self.Videos?.(p.id)?`<section class="x mira"><h2>Miralo en video</h2>${Videos(p.id)}</section>`:''}
 ${obras.length?`<section class="obr"><h2 class="x">En balcones reales</h2><div class="riel" data-carrusel tabindex="0" role="group" aria-label="Fotos de obras">${obras.map(o=>`<img src="${o.src}" alt="${esc(o.alt)}" loading="lazy">`).join('')}</div></section>`:''}
 ${f.preguntas.length?`<section class="com x"><h2>Antes de comprar</h2><div class="preg">${f.preguntas.map(([q,a],i)=>`<details${i?'':' open class="abierta"'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>`:''}
-<section class="combi x"><h2>Va bien con</h2><div class="gri">${f.combina.map(c=>tarjeta(P.find(x=>x.id===c))).join('')}</div></section></article>`;
+<section class="combi x"><h2>Va bien con</h2><div class="gri des" data-carrusel>${f.combina.map(c=>tarjeta(P.find(x=>x.id===c))).join('')}</div></section></article>`;
 
   /* Galería: las fotos siguen a la variante elegida */
   let clave='';const fotos=()=>{const L=f.fotos.filter(x=>Object.entries(x.si||{}).every(([k,v])=>sel[k]===v)),k=L.map(x=>x.src).join();if(k===clave)return;clave=k;const t=$('tir');
