@@ -27,3 +27,11 @@ self.Mov=(()=>{
       t.ready.catch(()=>{});t.finished.catch(()=>{}).then(()=>{if(entra)entra.style.viewTransitionName='';listo()})})};
   return{fotos,listones,rutas};
 })();
+
+/* Preguntas: se abren y cierran con alto animado. Sin movimiento o sin JavaScript, abren al instante */
+document.addEventListener('click',e=>{const s=e.target.closest('.preg summary');if(!s)return;const d=s.parentNode;if(matchMedia('(prefers-reduced-motion:reduce)').matches||!d.animate)return;e.preventDefault();
+  const mueve=(d,abre)=>{const y=d.offsetHeight;d._a?.cancel();d.classList.toggle('abierta',abre);d.open=true;const h=abre?d.scrollHeight:d.firstElementChild.offsetHeight;const a=d._a=d.animate({height:[y+'px',h+'px']},{duration:480,easing:'cubic-bezier(.3,.9,.2,1)'});if(abre)d.lastElementChild.animate({opacity:[0,1],transform:['translateY(18px)','none']},{duration:520,delay:90,fill:'backwards',easing:'cubic-bezier(.2,.9,.2,1)'});a.onfinish=()=>{d._a=null;if(!abre)d.open=false;self.ScrollTrigger?.refresh()}};
+  const abre=!d.classList.contains('abierta');if(abre)d.parentNode.querySelectorAll('.abierta').forEach(o=>o!==d&&mueve(o,false));mueve(d,abre)});
+document.addEventListener('toggle',e=>{if(e.target.matches?.('.preg details')&&!e.target._a)e.target.classList.toggle('abierta',e.target.open)},true);
+/* Pinta de naranja lo recorrido en las barras */
+{const p=i=>i.style.setProperty('--v',(i.value-i.min)/(i.max-i.min)*100+'%'),R='input[type=range]:not(#cr)';document.addEventListener('input',e=>e.target.matches(R)&&p(e.target));const t=()=>document.querySelectorAll(R).forEach(p);addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.preg details[open]').forEach(d=>d.classList.add('abierta'));t();new MutationObserver(t).observe(document.querySelector('main'),{childList:true,subtree:true})})}

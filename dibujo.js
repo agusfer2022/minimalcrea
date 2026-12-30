@@ -19,7 +19,7 @@ const TIPOS={
   nido:(a,h)=>TIPOS.mesa(a,h)+`<g transform="translate(5 ${h-40})">${TIPOS.mesa(40,40)}</g>`,
   cerramiento:(a,h)=>horizontales(a,h)+Array.from({length:Math.ceil(a/150)+1},(_,i,n=Math.ceil(a/150))=>hierro(i*(a-4)/n,0,4,h)).join('')
 };
-const PERSONA='<path class="linea" d="M23 1a10 11 0 1 0 .1 0zM18 22v5Q3 29 2 43L0 83l6 2 5-32v36l-2 81h11l3-68 3 68h11l-2-81V53l5 32 6-2-2-40q-1-14-16-16v-5"/>';
+const PERSONA='<g class="persona"><circle cx="23" cy="12" r="11.500"/><path d="M13 28H33Q46 28 46 41V84a4.500 4.500 0 0 1-9 0V50h-.5V163a6 6 0 0 1-12 0V102h-3v61a6 6 0 0 1-12 0V50H9V84a4.500 4.500 0 0 1-9 0V41Q0 28 13 28z"/></g>';
 function dibujo({tipo,ancho,alto,nombre='Mueble'},{persona=false,cotas=false,lienzo=ancho,cotaAlto=true,espacio=0}={}){
   if(!TIPOS[tipo])throw new Error('Tipo de dibujo desconocido: '+tipo);
   const px=persona?74:0,izq=cotas&&!persona?26:0,arr=cotas?26:0,techo=Math.max(alto,persona?170:0);

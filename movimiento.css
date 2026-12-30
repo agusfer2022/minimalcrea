@@ -3,7 +3,7 @@
 .listones i{background:var(--madera);transform-origin:50% 0;border-bottom:2px solid var(--tinta);animation:liston var(--puerta) var(--curva) calc(var(--n)*var(--entre) + var(--espera,0ms)) both paused}
 .listones.va i{animation-play-state:running}
 @keyframes liston{to{transform:scaleY(0)}}
-.panel:not([hidden]){animation:baja var(--rapido) var(--curva)}@keyframes baja{from{opacity:0;transform:translateY(-8px)}}
+.panel:not([hidden]){animation:cortina .6s cubic-bezier(.7,0,.15,1)}@keyframes cortina{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 .nueva{animation:sube var(--viaje) var(--curva)}@keyframes sube{from{opacity:0;transform:translateY(24px)}}
 /* Solo viaja la foto. La página cambia al instante: si se fundiera entera, no se podría tocar nada mientras dura */
 :root{view-transition-name:none}
@@ -16,18 +16,18 @@
 /* ---------- Escenas con GSAP (escenas.js) ---------- */
 .ren-mask{padding-bottom:.2em;margin-bottom:-.2em}.par{transition:none!important}
 /* Evita el parpadeo de la portada antes de animarse. A los 1,5 s se muestra igual */
-.mov .hero h1,.mov .hero .hb>*,.mov .bals li{animation:mostrar 1ms 1.5s both}@keyframes mostrar{from{visibility:hidden}to{visibility:visible}}
+.mov .hero h1,.mov .hero .hb>*{animation:mostrar 1ms 1.5s both}@keyframes mostrar{from{visibility:hidden}to{visibility:visible}}
 /* Abrir es correr una puerta, no fundir dos fotos */
 .port .foto .ab,.pu img+img:not(.lo),.pre-l .foto img+img{opacity:1;clip-path:inset(0 100% 0 0);transition:clip-path .75s cubic-bezier(.7,0,.2,1)}
 .op .foto .ab,.pu.op img+img:not(.lo),.pre-l .abre .foto img+img,.pre-l .tarjeta:focus-visible img+img{clip-path:inset(0)}@media(hover:hover){.pre-l .tarjeta:hover img+img{clip-path:inset(0)}}
-.panel:not([hidden])>*{animation:sube .45s var(--curva) both}.panel>:nth-child(2){animation-delay:.05s!important}.panel>:nth-child(3){animation-delay:.1s!important}.panel>:nth-child(4){animation-delay:.15s!important}.panel>:nth-child(5){animation-delay:.2s!important}
-/* Ilustraciones de los pasos */
-.ilu{display:block;width:min(100%,168px);height:auto;margin:0 0 auto;overflow:visible}.pasos li{gap:var(--e3)}.ilu path,.ilu rect,.ilu circle{vector-effect:non-scaling-stroke}
-.ilu .a,.ilu .b{fill:none;stroke:var(--tinta);stroke-width:3}.ilu .b{stroke-width:2}.ilu .n,.ilu .mira,.ilu .chispa{fill:none;stroke:var(--naranja);stroke-width:3}.ilu .madera{fill:var(--madera)}.ilu .hoja,.ilu .fl{fill:var(--papel)}.ilu .fl{opacity:0}.ilu .sol,.ilu .ob,.ilu .lapiz path{fill:var(--naranja)}.ilu .ok{fill:none;stroke:var(--papel);stroke-width:5}
-@media(max-width:860px){.pasos li{padding-block:var(--e6)}.ilu{width:140px;margin-bottom:var(--e4)}}
-/* La puerta ocupa la pantalla mientras se abre */
-@media(min-width:861px) and (min-height:560px){.cmp.sec{padding-block:0}.cmp .c{aspect-ratio:auto;height:calc(100svh - 88px);max-height:none}}
-@media(prefers-reduced-motion:reduce){.panel:not([hidden])>*{animation:none}.port .foto .ab,.pu img+img:not(.lo),.pre-l .foto img+img{transition:none}}
+.panel:not([hidden])>*{animation:sube .7s cubic-bezier(.2,.9,.2,1) .22s both}.panel>:nth-child(2){animation-delay:.28s!important}.panel>:nth-child(3){animation-delay:.34s!important}.panel>:nth-child(4){animation-delay:.4s!important}@media(max-width:860px){.panel:not([hidden])>.resto{animation:none}.panel:not([hidden]) .resto a{animation:sube .65s cubic-bezier(.2,.9,.2,1) both}.panel .resto a:nth-child(1){animation-delay:.14s!important}.panel .resto a:nth-child(2){animation-delay:.18s!important}.panel .resto a:nth-child(3){animation-delay:.22s!important}.panel .resto a:nth-child(4){animation-delay:.26s!important}.panel .resto a:nth-child(5){animation-delay:.3s!important}.panel .resto a:nth-child(n+6){animation-delay:.34s!important}}
+/* Ilustraciones: cada pieza cae en su lugar cuando la escena entra en pantalla */
+.anima [data-iso] .iz,.anima [data-iso] .il,.anima [data-iso] .ic{opacity:0;transform:translateY(-34px)}.anima [data-iso] .il{transform:translateY(-14px)}
+.anima .va .iz,.anima .va .il,.anima .va .ic{opacity:1;transform:none;transition:transform .9s cubic-bezier(.2,1.25,.4,1) calc(var(--n,3)*85ms),opacity .35s calc(var(--n,3)*85ms)}.anima .va .il{transition-delay:calc(420ms + var(--k)*38ms)}.anima .va .fant .iz,.anima .va .fant .il{transition-duration:.6s}
+.anima .va .flota{animation:flota 5s ease-in-out 1.4s infinite}@keyframes flota{50%{transform:translateY(-6px)}}.anima .va .flash{animation:flash 5s 1.6s infinite}@keyframes flash{0%,3%{opacity:0}4%{opacity:.95}12%,100%{opacity:0}}.anima .va .disparo{transform-box:fill-box;transform-origin:center;animation:toca 5s 1.5s infinite}@keyframes toca{0%,6%,100%{transform:none}3%{transform:scale(.6)}}
+.anima .va .sepa{animation:sepa 5s cubic-bezier(.6,0,.2,1) calc(1.4s + var(--k)*90ms) infinite}@keyframes sepa{0%,100%{transform:none}35%,65%{transform:translate(10.4px,-6px)}}.anima .va .chis path{animation:chis 1.25s 1.5s steps(2,jump-none) infinite}@keyframes chis{50%{opacity:0}}
+.anima .va .elige{animation:elige 6s 1.4s cubic-bezier(.7,0,.2,1) infinite}@keyframes elige{0%,25%,100%{transform:none}33%,58%{transform:translateX(22px)}66%,92%{transform:translateX(44px)}}.anima .va .hojas{transform-box:fill-box;transform-origin:50% 100%;animation:viento 4.5s ease-in-out infinite}@keyframes viento{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}.anima .va .luces circle{animation:luz 2.4s ease-in-out calc(var(--k)*.3s) infinite}@keyframes luz{50%{opacity:.35}}
+.quieta *{animation-play-state:paused!important}
 /* Telón entre páginas. Al llegar se abre solo, con CSS, aunque falle JavaScript */
 .telon{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}.telon i{position:absolute;inset:-12vh -10vw;background:var(--naranja);border-radius:50%/12vh}.telon.llega i{animation:sale .85s cubic-bezier(.8,0,.15,1) .08s both}@keyframes sale{to{transform:translateY(-110%)}}
 @media(prefers-reduced-motion:reduce){.telon{display:none}}
