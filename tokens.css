@@ -51,10 +51,8 @@
   --entre:30ms;
   --curva:cubic-bezier(.3,.8,.3,1);
 }
-/* Propuestas de color. "tinta" es el color de la marca oscuro; "cemento" el claro; "vivo" el que da energía */
-:root,[data-color=jardin]{--tinta:#12382b;--tinta-suave:#46604f;--cemento:#e9f0dc;--vivo:#cbe58e;--calido:#f6d3bb;--junta:#bccbb2}
-[data-color=cielo]{--tinta:#17265c;--tinta-suave:#4d5a83;--cemento:#e6eefb;--vivo:#a9cdfb;--calido:#ffd9b0;--junta:#bccae4}
-[data-color=terraza]{--tinta:#4b1a2c;--tinta-suave:#7a4c57;--cemento:#fbebe1;--vivo:#f7b7a0;--calido:#f3dc8f;--junta:#e2c5b9}
+/* Color elegido el 30/12/2026: Jardín. "tinta" es el color de la marca oscuro; "cemento" el claro; "vivo" el que da energía */
+:root{--tinta:#12382b;--tinta-suave:#46604f;--cemento:#e9f0dc;--vivo:#cbe58e;--calido:#f6d3bb;--junta:#bccbb2}
 /* Ilustraciones */
 :root{--i-piso:#e9dfcf;--i-pared:#fbf6ec;--i-marco:#fff;--i-vidrio:#bfe0ea;--i-hierro:#24272b;--i-madera:#d08a45;--i-aire:#fff;--i-maceta:#c65f3a;--i-acento:var(--naranja);--i-caja:#b9b2a5;--i-caja2:#8f897d;--i-papel:#fff}
 @media (prefers-reduced-motion:reduce){:root{--rapido:0ms;--viaje:0ms;--puerta:0ms;--entre:0ms}}
