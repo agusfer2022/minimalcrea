@@ -266,7 +266,8 @@
    "reemplazaA": [
     "/productos/mesa-de-arrime-vkj23/"
    ],
-   "foto": null
+   "foto": null,
+   "antes": 99000
   },
   {
    "id": "mesa-nido",
@@ -304,7 +305,8 @@
    "reemplazaA": [
     "/productos/mesa-de-arrime-copia-50k2t/"
    ],
-   "foto": null
+   "foto": null,
+   "antes": 188000
   },
   {
    "id": "mesa-ratona",
@@ -347,7 +349,8 @@
    "reemplazaA": [
     "/productos/mesa-ratona-5igmj/"
    ],
-   "foto": null
+   "foto": null,
+   "antes": 199000
   },
   {
    "id": "mesa-plegable",
@@ -384,7 +387,8 @@
    "reemplazaA": [
     "/productos/mesa-plegable-12w8s/"
    ],
-   "foto": "mesa"
+   "foto": "mesa",
+   "antes": 188000
   },
   {
    "id": "silla-nn",
@@ -421,7 +425,8 @@
    "reemplazaA": [
     "/productos/silla-nn-120cp/"
    ],
-   "foto": null
+   "foto": null,
+   "antes": 166000
   },
   {
    "id": "estanteria-macetero",
@@ -456,7 +461,8 @@
    "reemplazaA": [
     "/productos/estanteria-macetero-1uxtg/"
    ],
-   "foto": null
+   "foto": null,
+   "antes": 132500
   },
   {
    "id": "divisor-de-balcones-jardin-vertical",

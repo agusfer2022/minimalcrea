@@ -16,7 +16,7 @@
 /* ---------- Escenas con GSAP (escenas.js) ---------- */
 .ren-mask{padding-bottom:.2em;margin-bottom:-.2em}.par{transition:none!important}
 /* Evita el parpadeo de la portada antes de animarse. A los 1,5 s se muestra igual */
-.mov .port .txt>*,.mov .port .dib{animation:mostrar 1ms 1.5s both}@keyframes mostrar{from{visibility:hidden}to{visibility:visible}}
+.mov .hero h1,.mov .hero .hb>*,.mov .bals li{animation:mostrar 1ms 1.5s both}@keyframes mostrar{from{visibility:hidden}to{visibility:visible}}
 /* Abrir es correr una puerta, no fundir dos fotos */
 .port .foto .ab,.pu img+img:not(.lo),.pre-l .foto img+img{opacity:1;clip-path:inset(0 100% 0 0);transition:clip-path .75s cubic-bezier(.7,0,.2,1)}
 .op .foto .ab,.pu.op img+img:not(.lo),.pre-l .abre .foto img+img,.pre-l .tarjeta:focus-visible img+img{clip-path:inset(0)}@media(hover:hover){.pre-l .tarjeta:hover img+img{clip-path:inset(0)}}
@@ -29,7 +29,7 @@
 @media(min-width:861px) and (min-height:560px){.cmp.sec{padding-block:0}.cmp .c{aspect-ratio:auto;height:calc(100svh - 88px);max-height:none}}
 @media(prefers-reduced-motion:reduce){.panel:not([hidden])>*{animation:none}.port .foto .ab,.pu img+img:not(.lo),.pre-l .foto img+img{transition:none}}
 /* Telón entre páginas. Al llegar se abre solo, con CSS, aunque falle JavaScript */
-.telon{position:fixed;inset:0;z-index:50;display:grid;grid-template-columns:repeat(9,1fr);pointer-events:none}.telon i{background:var(--madera);border-right:2px solid var(--tinta);margin-right:-1px;transform-origin:50% 0}
-.telon.llega i{animation:liston .6s cubic-bezier(.3,.8,.3,1) both}.telon.llega i:nth-child(1){animation-delay:120ms}.telon.llega i:nth-child(2){animation-delay:148ms}.telon.llega i:nth-child(3){animation-delay:176ms}.telon.llega i:nth-child(4){animation-delay:204ms}.telon.llega i:nth-child(5){animation-delay:232ms}.telon.llega i:nth-child(6){animation-delay:260ms}.telon.llega i:nth-child(7){animation-delay:288ms}.telon.llega i:nth-child(8){animation-delay:316ms}.telon.llega i:nth-child(9){animation-delay:344ms}
-@media(max-width:860px){.telon{grid-template-columns:repeat(5,1fr)}.telon i:nth-child(n+6){display:none}}
+.telon{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}.telon i{position:absolute;inset:-12vh -10vw;background:var(--naranja);border-radius:50%/12vh}.telon.llega i{animation:sale .85s cubic-bezier(.8,0,.15,1) .08s both}@keyframes sale{to{transform:translateY(-110%)}}
 @media(prefers-reduced-motion:reduce){.telon{display:none}}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:clip}.lenis.lenis-smooth iframe{pointer-events:auto}
+.listones i{animation-duration:.9s;animation-timing-function:cubic-bezier(.2,.9,.2,1)}

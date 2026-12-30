@@ -5,3 +5,14 @@ bs.forEach(b=>b.addEventListener('click',()=>pon(pan.hidden)));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!pan.hidden){pon(false);bs.find(b=>b.offsetParent)?.focus()}});
 document.addEventListener('click',e=>{if(!enc.contains(e.target)||e.target.closest('.panel a'))pon(false)});
 enc.addEventListener('focusout',e=>{if(e.relatedTarget&&!enc.contains(e.relatedTarget))pon(false)})}
+
+/* Buscador: nombre, línea, materiales y necesidad. Los datos salen de productos.json */
+{const $=i=>document.getElementById(i),D=$('busca'),q=$('bq'),base=document.querySelector('[data-tienda]').href.split('#')[0],pl=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const ES={privacidad:'privacidad vecinos plantas jardin vertical',guardado:'guardar guardado orden','tapar-el-aire':'tapar aire acondicionado','comer-afuera':'comer afuera balcon'};let L;
+const carga=()=>L??=Promise.all(['productos.json','fichas.json'].map(u=>fetch(u).then(r=>r.json()))).then(([a,F])=>a.productos.map(p=>({p,f:F[p.id].fotos[0].src,t:pl([p.nombre,p.linea,p.material,...p.soluciones.map(s=>ES[s]),p.antes?'oferta promo nuevo descuento':'',...p.variantes.flatMap(v=>Object.values(v.opciones))].join(' '))})));
+const pesos=v=>'$'+v.toLocaleString('es-AR');
+const ve=()=>carga().then(T=>{const w=pl(q.value).split(/\s+/).filter(Boolean),r=T.filter(x=>w.every(y=>x.t.includes(y)||y.length>4&&x.t.includes(y.replace(/e?s$/,''))));$('bn').textContent=!w.length?'Todos los productos':r.length?r.length+(r.length===1?' producto':' productos'):'No encontramos nada con eso. Probá con otra palabra, o pedilo a medida.';
+  $('bl').innerHTML=r.map(({p,f})=>{const m=Math.min(...p.variantes.map(v=>v.precio)),d=new Set(p.variantes.map(v=>v.precio)).size>1;return`<li><a href="${base}#${p.id}"><img src="${f}" alt="" loading="lazy"><span><b>${p.nombre}</b>${p.variantes.length?(d?'desde ':'')+pesos(m)+(p.antes?` <s><span class="oculto">antes </span>${pesos(p.antes)}</s>`:''):'A cotizar'}</span></a></li>`}).join('')}).catch(()=>{L=null;$('bn').textContent='No pudimos cargar los productos. Probá de nuevo.'});
+$('lupa').addEventListener('click',()=>{D.showModal();q.focus();ve();self.Suave?.stop()});D.addEventListener('close',()=>self.Suave?.start());q.addEventListener('input',ve);
+q.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();D.close();return}if(e.key==='Enter'){e.preventDefault();if(q.value.trim())D.querySelector('li a')?.click()}});
+D.addEventListener('click',e=>{if(e.target===D||e.target.closest('li a'))D.close()})}
