@@ -1,0 +1,696 @@
+{
+ "fuente": "Fichas públicas de minimalcrea.mitiendanube.com",
+ "fecha": "2026-12-30",
+ "moneda": "ARS",
+ "productos": [
+  {
+   "id": "barra-minimal",
+   "url": "/productos/barra-minimal/",
+   "nombre": "Barra Minimal",
+   "linea": "Se cuelga de la baranda y se pliega",
+   "camino": "comprar",
+   "soluciones": [
+    "comer-afuera"
+   ],
+   "categoria": "barras-y-banquetas",
+   "medidasCm": null,
+   "dibujo": null,
+   "material": "Madera maciza y hierro",
+   "envio": null,
+   "variantes": [
+    {
+     "opciones": {
+      "madera": "Pino",
+      "largo": "90 × 30 cm"
+     },
+     "precio": 175000,
+     "origen": "/productos/barra-minimal-madera-pino/"
+    },
+    {
+     "opciones": {
+      "madera": "Pino",
+      "largo": "120 × 35 cm"
+     },
+     "precio": 195000,
+     "origen": "/productos/barra-minimal-madera-pino/"
+    },
+    {
+     "opciones": {
+      "madera": "Eucalipto",
+      "largo": "90 × 30 cm"
+     },
+     "precio": 250000,
+     "origen": "/productos/barra-minimal-madera-paraiso1/"
+    },
+    {
+     "opciones": {
+      "madera": "Eucalipto",
+      "largo": "120 × 35 cm"
+     },
+     "precio": 350000,
+     "origen": "/productos/barra-minimal-madera-paraiso1/"
+    }
+   ],
+   "reemplazaA": [
+    "/productos/barra-minimal-madera-pino/",
+    "/productos/barra-minimal-madera-paraiso1/"
+   ],
+   "foto": "barra"
+  },
+  {
+   "id": "banqueta-minimal",
+   "url": "/productos/banqueta-minimal/",
+   "nombre": "Banqueta Minimal",
+   "linea": "A la altura de la barra, con o sin respaldo",
+   "camino": "comprar",
+   "soluciones": [
+    "comer-afuera"
+   ],
+   "categoria": "barras-y-banquetas",
+   "medidasCm": {
+    "alto": 75,
+    "asiento": "30 × 30 sin respaldo, 35 × 35 con respaldo"
+   },
+   "dibujo": {
+    "tipo": "banqueta",
+    "ancho": 30,
+    "alto": 75
+   },
+   "material": "Madera maciza y hierro",
+   "envio": null,
+   "variantes": [
+    {
+     "opciones": {
+      "madera": "Pino",
+      "respaldo": "Sin respaldo"
+     },
+     "precio": 240000,
+     "origen": "/productos/banqueta-pino/"
+    },
+    {
+     "opciones": {
+      "madera": "Pino",
+      "respaldo": "Con respaldo"
+     },
+     "precio": 240000,
+     "origen": "/productos/banqueta-pino1/"
+    },
+    {
+     "opciones": {
+      "madera": "Pino teñido tono roble",
+      "respaldo": "Con respaldo"
+     },
+     "precio": 240000,
+     "origen": "/productos/banqueta-roble/"
+    },
+    {
+     "opciones": {
+      "madera": "Eucalipto",
+      "respaldo": "Sin respaldo"
+     },
+     "precio": 260000,
+     "origen": "/productos/banqueta-eucalipto/"
+    },
+    {
+     "opciones": {
+      "madera": "Eucalipto",
+      "respaldo": "Con respaldo"
+     },
+     "precio": 260000,
+     "origen": "/productos/banqueta-eucalipto1/"
+    }
+   ],
+   "reemplazaA": [
+    "/productos/banqueta-pino/",
+    "/productos/banqueta-pino1/",
+    "/productos/banqueta-roble/",
+    "/productos/banqueta-eucalipto/",
+    "/productos/banqueta-eucalipto1/"
+   ],
+   "foto": null
+  },
+  {
+   "id": "set-barra-y-banquetas",
+   "url": "/productos/set-barra-y-banquetas/",
+   "nombre": "Set de barra y 2 banquetas",
+   "linea": "Todo para comer afuera, de una vez",
+   "camino": "comprar",
+   "soluciones": [
+    "comer-afuera"
+   ],
+   "categoria": "barras-y-banquetas",
+   "medidasCm": null,
+   "dibujo": null,
+   "material": "Madera maciza y hierro",
+   "envio": null,
+   "variantes": [
+    {
+     "opciones": {
+      "madera": "Pino",
+      "respaldo": "Sin respaldo",
+      "largo": "90 × 30 cm"
+     },
+     "precio": 655000,
+     "origen": "/productos/set-minimal-barra-y-banquetas-pino/"
+    },
+    {
+     "opciones": {
+      "madera": "Pino",
+      "respaldo": "Sin respaldo",
+      "largo": "120 × 35 cm"
+     },
+     "precio": 675000,
+     "origen": "/productos/set-minimal-barra-y-banquetas-pino/"
+    },
+    {
+     "opciones": {
+      "madera": "Pino",
+      "respaldo": "Con respaldo",
+      "largo": "90 × 30 cm"
+     },
+     "precio": 655000,
+     "origen": "/productos/set-minimal-barra-y-banquetas-pino1/"
+    },
+    {
+     "opciones": {
+      "madera": "Pino",
+      "respaldo": "Con respaldo",
+      "largo": "120 × 35 cm"
+     },
+     "precio": 675000,
+     "origen": "/productos/set-minimal-barra-y-banquetas-pino1/"
+    },
+    {
+     "opciones": {
+      "madera": "Eucalipto",
+      "respaldo": "Sin respaldo",
+      "largo": "90 × 30 cm"
+     },
+     "precio": 770000,
+     "origen": "/productos/set-minimal-barra-y-banquetas-eucalipto1/"
+    },
+    {
+     "opciones": {
+      "madera": "Eucalipto",
+      "respaldo": "Sin respaldo",
+      "largo": "120 × 35 cm"
+     },
+     "precio": 870000,
+     "origen": "/productos/set-minimal-barra-y-banquetas-eucalipto1/"
+    },
+    {
+     "opciones": {
+      "madera": "Eucalipto",
+      "respaldo": "Con respaldo",
+      "largo": "90 × 30 cm"
+     },
+     "precio": 770000,
+     "origen": "/productos/set-minimal-barra-y-banquetas-eucalipto/"
+    },
+    {
+     "opciones": {
+      "madera": "Eucalipto",
+      "respaldo": "Con respaldo",
+      "largo": "120 × 35 cm"
+     },
+     "precio": 870000,
+     "origen": "/productos/set-minimal-barra-y-banquetas-eucalipto/"
+    }
+   ],
+   "reemplazaA": [
+    "/productos/set-minimal-barra-y-banquetas-pino/",
+    "/productos/set-minimal-barra-y-banquetas-pino1/",
+    "/productos/set-minimal-barra-y-banquetas-eucalipto/",
+    "/productos/set-minimal-barra-y-banquetas-eucalipto1/"
+   ],
+   "foto": "comer"
+  },
+  {
+   "id": "mesa-de-arrime",
+   "url": "/productos/mesa-de-arrime/",
+   "nombre": "Mesa de arrime",
+   "linea": "Se mete debajo del sillón o la cama",
+   "camino": "comprar",
+   "soluciones": [],
+   "categoria": "mesas-y-sillas",
+   "medidasCm": {
+    "ancho": 40,
+    "profundidad": 30,
+    "alto": 70
+   },
+   "dibujo": {
+    "tipo": "arrime",
+    "ancho": 40,
+    "alto": 70
+   },
+   "material": "Hierro y chapa plegada",
+   "envio": null,
+   "variantes": [
+    {
+     "opciones": {
+      "color": "Blanco"
+     },
+     "precio": 89000,
+     "origen": "/productos/mesa-de-arrime-vkj23/",
+     "precioAnterior": 99000
+    },
+    {
+     "opciones": {
+      "color": "Negro"
+     },
+     "precio": 89000,
+     "origen": "/productos/mesa-de-arrime-vkj23/",
+     "precioAnterior": 99000
+    }
+   ],
+   "reemplazaA": [
+    "/productos/mesa-de-arrime-vkj23/"
+   ],
+   "foto": null
+  },
+  {
+   "id": "mesa-nido",
+   "url": "/productos/mesa-nido/",
+   "nombre": "Mesas nido",
+   "linea": "Dos mesas que se guardan una dentro de otra",
+   "camino": "comprar",
+   "soluciones": [],
+   "categoria": "mesas-y-sillas",
+   "medidasCm": {
+    "grande": "50 × 50 × 50",
+    "chica": "40 × 40 × 40"
+   },
+   "dibujo": null,
+   "material": "Hierro y chapa plegada",
+   "envio": null,
+   "variantes": [
+    {
+     "opciones": {
+      "color": "Blanco"
+     },
+     "precio": 169000,
+     "origen": "/productos/mesa-de-arrime-copia-50k2t/",
+     "precioAnterior": 188000
+    },
+    {
+     "opciones": {
+      "color": "Negro"
+     },
+     "precio": 169000,
+     "origen": "/productos/mesa-de-arrime-copia-50k2t/",
+     "precioAnterior": 188000
+    }
+   ],
+   "reemplazaA": [
+    "/productos/mesa-de-arrime-copia-50k2t/"
+   ],
+   "foto": null
+  },
+  {
+   "id": "mesa-ratona",
+   "url": "/productos/mesa-ratona/",
+   "nombre": "Mesa ratona",
+   "linea": "Baja y liviana a la vista",
+   "camino": "comprar",
+   "soluciones": [],
+   "categoria": "mesas-y-sillas",
+   "medidasCm": {
+    "ancho": 80,
+    "profundidad": 60,
+    "alto": 40
+   },
+   "dibujo": {
+    "tipo": "mesa",
+    "ancho": 80,
+    "alto": 40
+   },
+   "material": "Hierro y chapa plegada",
+   "envio": null,
+   "variantes": [
+    {
+     "opciones": {
+      "color": "Blanco"
+     },
+     "precio": 179000,
+     "origen": "/productos/mesa-ratona-5igmj/",
+     "precioAnterior": 199000
+    },
+    {
+     "opciones": {
+      "color": "Negro"
+     },
+     "precio": 179000,
+     "origen": "/productos/mesa-ratona-5igmj/",
+     "precioAnterior": 199000
+    }
+   ],
+   "reemplazaA": [
+    "/productos/mesa-ratona-5igmj/"
+   ],
+   "foto": null
+  },
+  {
+   "id": "mesa-plegable",
+   "url": "/productos/mesa-plegable/",
+   "nombre": "Mesa plegable",
+   "linea": "Redonda, se guarda parada",
+   "camino": "comprar",
+   "soluciones": [
+    "comer-afuera"
+   ],
+   "categoria": "mesas-y-sillas",
+   "medidasCm": null,
+   "dibujo": null,
+   "material": "Hierro y chapa plegada",
+   "envio": null,
+   "variantes": [
+    {
+     "opciones": {
+      "color": "Blanco"
+     },
+     "precio": 169000,
+     "origen": "/productos/mesa-plegable-12w8s/",
+     "precioAnterior": 188000
+    },
+    {
+     "opciones": {
+      "color": "Negro"
+     },
+     "precio": 169000,
+     "origen": "/productos/mesa-plegable-12w8s/",
+     "precioAnterior": 188000
+    }
+   ],
+   "reemplazaA": [
+    "/productos/mesa-plegable-12w8s/"
+   ],
+   "foto": "mesa"
+  },
+  {
+   "id": "silla-nn",
+   "url": "/productos/silla-nn/",
+   "nombre": "Silla NN",
+   "linea": "Para adentro o para el balcón",
+   "camino": "comprar",
+   "soluciones": [
+    "comer-afuera"
+   ],
+   "categoria": "mesas-y-sillas",
+   "medidasCm": null,
+   "dibujo": null,
+   "material": "Hierro y chapa plegada",
+   "envio": null,
+   "variantes": [
+    {
+     "opciones": {
+      "color": "Blanco"
+     },
+     "precio": 149000,
+     "origen": "/productos/silla-nn-120cp/",
+     "precioAnterior": 166000
+    },
+    {
+     "opciones": {
+      "color": "Negro"
+     },
+     "precio": 149000,
+     "origen": "/productos/silla-nn-120cp/",
+     "precioAnterior": 166000
+    }
+   ],
+   "reemplazaA": [
+    "/productos/silla-nn-120cp/"
+   ],
+   "foto": null
+  },
+  {
+   "id": "estanteria-macetero",
+   "url": "/productos/estanteria-macetero/",
+   "nombre": "Estantería macetero",
+   "linea": "Dos alturas para plantas",
+   "camino": "comprar",
+   "soluciones": [],
+   "categoria": "mesas-y-sillas",
+   "medidasCm": null,
+   "dibujo": null,
+   "material": "Hierro y chapa plegada",
+   "envio": null,
+   "variantes": [
+    {
+     "opciones": {
+      "color": "Blanco"
+     },
+     "precio": 119000,
+     "origen": "/productos/estanteria-macetero-1uxtg/",
+     "precioAnterior": 132500
+    },
+    {
+     "opciones": {
+      "color": "Negro"
+     },
+     "precio": 119000,
+     "origen": "/productos/estanteria-macetero-1uxtg/",
+     "precioAnterior": 132500
+    }
+   ],
+   "reemplazaA": [
+    "/productos/estanteria-macetero-1uxtg/"
+   ],
+   "foto": null
+  },
+  {
+   "id": "divisor-de-balcones-jardin-vertical",
+   "url": "/productos/divisor-de-balcones-jardin-vertical/",
+   "nombre": "Divisor de balcón",
+   "linea": "Privacidad sin perforar. También es jardín vertical",
+   "camino": "a-tu-medida",
+   "soluciones": [
+    "privacidad"
+   ],
+   "categoria": "divisores",
+   "medidasCm": {
+    "ancho": "30 a 180",
+    "alto": 240,
+    "techo": "180 a 300"
+   },
+   "dibujo": {
+    "tipo": "divisor",
+    "ancho": 180,
+    "alto": 240
+   },
+   "material": "Pino con triple tratamiento y hierro",
+   "envio": "Gratis en CABA, con instalación, según la ficha actual",
+   "variantes": [
+    {
+     "opciones": {},
+     "precio": 690000,
+     "origen": "/productos/divisor-de-balcones-jardin-vertical/"
+    }
+   ],
+   "reemplazaA": [
+    "/productos/divisor-de-balcones-jardin-vertical/"
+   ],
+   "foto": "jardin"
+  },
+  {
+   "id": "mueble-de-guardado",
+   "url": "/productos/mueble-de-guardado/",
+   "nombre": "Mueble de guardado",
+   "linea": "Del piso al techo, sin perforar",
+   "camino": "a-tu-medida",
+   "soluciones": [
+    "guardado",
+    "tapar-el-aire"
+   ],
+   "categoria": "guardado",
+   "medidasCm": {
+    "ancho": 102,
+    "profundidad": 35,
+    "alto": 190
+   },
+   "dibujo": {
+    "tipo": "guardado",
+    "ancho": 102,
+    "alto": 190
+   },
+   "material": "Pino con triple tratamiento y hierro",
+   "envio": "Gratis en CABA, con instalación, según la ficha actual",
+   "variantes": [
+    {
+     "opciones": {},
+     "precio": 970000,
+     "origen": "/productos/mueble-de-guardado/"
+    }
+   ],
+   "reemplazaA": [
+    "/productos/mueble-de-guardado/"
+   ],
+   "foto": "cerrado"
+  },
+  {
+   "id": "banco-baulera",
+   "url": "/productos/banco-baulera/",
+   "nombre": "Banco baulera",
+   "linea": "Asiento arriba, baulera abajo",
+   "camino": "a-tu-medida",
+   "soluciones": [
+    "guardado"
+   ],
+   "categoria": "guardado",
+   "medidasCm": {
+    "ancho": 100,
+    "profundidad": 40,
+    "alto": 50
+   },
+   "dibujo": {
+    "tipo": "baulera",
+    "ancho": 100,
+    "alto": 50
+   },
+   "material": "Pino macizo y hierro con pintura epoxi",
+   "envio": null,
+   "variantes": [
+    {
+     "opciones": {},
+     "precio": 890000,
+     "origen": "/productos/banco-baulera/"
+    }
+   ],
+   "reemplazaA": [
+    "/productos/banco-baulera/"
+   ],
+   "foto": "baulera"
+  },
+  {
+   "id": "banco-kondi",
+   "url": "/productos/banco-kondi/",
+   "nombre": "Banco Kondi, tapa el aire acondicionado",
+   "linea": "El equipo sigue ventilando y gana un asiento",
+   "camino": "a-tu-medida",
+   "soluciones": [
+    "tapar-el-aire"
+   ],
+   "categoria": "guardado",
+   "medidasCm": null,
+   "dibujo": null,
+   "material": "Pino o eucalipto y hierro con pintura epoxi",
+   "envio": null,
+   "variantes": [
+    {
+     "opciones": {
+      "frente": "Abierto"
+     },
+     "precio": 690000,
+     "origen": "/productos/banco-kondi-sin-cerramiento/"
+    },
+    {
+     "opciones": {
+      "frente": "Con cerramiento"
+     },
+     "precio": 789000,
+     "origen": "/productos/banco-kondi-con-cerramiento/"
+    }
+   ],
+   "reemplazaA": [
+    "/productos/banco-kondi-sin-cerramiento/",
+    "/productos/banco-kondi-con-cerramiento/"
+   ],
+   "foto": null
+  },
+  {
+   "id": "mueble-escobero",
+   "url": "/productos/mueble-escobero/",
+   "nombre": "Mueble escobero",
+   "linea": "Angosto, para escobas y limpieza",
+   "camino": "a-tu-medida",
+   "soluciones": [
+    "guardado"
+   ],
+   "categoria": "guardado",
+   "medidasCm": {
+    "ancho": 40,
+    "profundidad": 40,
+    "alto": 190
+   },
+   "dibujo": {
+    "tipo": "guardado",
+    "ancho": 40,
+    "alto": 190
+   },
+   "material": "Pino macizo y hierro con pintura epoxi",
+   "envio": null,
+   "variantes": [
+    {
+     "opciones": {},
+     "precio": 979000,
+     "origen": "/productos/mueble-escobero/"
+    }
+   ],
+   "reemplazaA": [
+    "/productos/mueble-escobero/"
+   ],
+   "foto": null
+  },
+  {
+   "id": "cerramientos-de-balcon",
+   "url": "/productos/cerramientos-de-balcon/",
+   "nombre": "Cerramientos y medianeras",
+   "linea": "Más altura y más intimidad, a tu medida",
+   "camino": "proyecto",
+   "soluciones": [
+    "privacidad"
+   ],
+   "categoria": "proyectos",
+   "medidasCm": null,
+   "dibujo": null,
+   "material": "Madera maciza tratada para exterior",
+   "envio": null,
+   "variantes": [],
+   "reemplazaA": [
+    "/productos/cerramiento-de-balcon-l-medianeras-l-revestimientos/"
+   ],
+   "foto": "cerramiento"
+  },
+  {
+   "id": "puertas-a-medida",
+   "url": "/productos/puertas-a-medida/",
+   "nombre": "Puertas para nichos y lavaderos",
+   "linea": "Escondé el termotanque o el lavarropas",
+   "camino": "proyecto",
+   "soluciones": [
+    "guardado"
+   ],
+   "categoria": "proyectos",
+   "medidasCm": null,
+   "dibujo": null,
+   "material": "Hierro y madera",
+   "envio": null,
+   "variantes": [],
+   "reemplazaA": [
+    "/productos/puertas-1l1am/"
+   ],
+   "foto": null
+  },
+  {
+   "id": "muebles-a-medida",
+   "url": "/productos/muebles-a-medida/",
+   "nombre": "Muebles a medida",
+   "linea": "Si no existe, lo diseñamos",
+   "camino": "proyecto",
+   "soluciones": [
+    "guardado",
+    "tapar-el-aire"
+   ],
+   "categoria": "proyectos",
+   "medidasCm": null,
+   "dibujo": null,
+   "material": "Hierro y madera",
+   "envio": null,
+   "variantes": [],
+   "reemplazaA": [
+    "/productos/muebles-a-medida/"
+   ],
+   "foto": "aire"
+  }
+ ]
+}

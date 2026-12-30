@@ -1,0 +1,131 @@
+[
+ {
+  "id": "lavadero",
+  "nombre": "Un lavadero que no se ve",
+  "fotos": [
+   "f/obra-lavadero-cerrado.webp",
+   "f/obra-lavadero-abierto.webp"
+  ],
+  "alt": [
+   "Puerta de listones cerrada en un balcón",
+   "La puerta abierta: termotanque, lavarropas y estantes"
+  ],
+  "problema": "El termotanque y el lavarropas viven en el balcón, a la vista de todos.",
+  "solucion": "Una puerta de hierro y madera cierra el nicho de piso a techo. Adentro quedan estantes para los productos.",
+  "detalles": [
+   "Listones de madera con una franja negra",
+   "Marco y manija de hierro",
+   "Estantes de madera a un costado"
+  ],
+  "usa": [
+   "puertas-a-medida"
+  ],
+  "resuelve": [
+   "guardado"
+  ]
+ },
+ {
+  "id": "aire-y-estantes",
+  "nombre": "El aire, detrás de los listones",
+  "fotos": [
+   "f/obra-aire-y-estantes-cerrado.webp",
+   "f/obra-aire-y-estantes-abierto.webp"
+  ],
+  "alt": [
+   "Mueble de listones claros cerrado",
+   "El mueble abierto, con estantes arriba y el equipo de aire abajo"
+  ],
+  "problema": "El equipo de aire ocupa el piso y desperdicia todo lo que tiene arriba.",
+  "solucion": "Un solo mueble para las dos cosas: el equipo abajo y cuatro estantes arriba. Los listones dejan pasar el aire.",
+  "detalles": [
+   "Pino claro con una franja negra",
+   "Listones separados también en el fondo",
+   "Sujeto al techo"
+  ],
+  "usa": [
+   "mueble-de-guardado",
+   "muebles-a-medida"
+  ],
+  "resuelve": [
+   "aire",
+   "guardado"
+  ]
+ },
+ {
+  "id": "placard",
+  "nombre": "Un placard en el balcón",
+  "fotos": [
+   "f/obra-placard-cerrado.webp",
+   "f/obra-placard-abierto.webp"
+  ],
+  "alt": [
+   "Placard de dos puertas cerrado, en un balcón alto",
+   "El placard abierto, con estantes arriba y abajo"
+  ],
+  "problema": "Falta lugar adentro y sobra una pared afuera.",
+  "solucion": "Un placard de dos puertas contra la pared, con lugar para cosas altas en el medio.",
+  "detalles": [
+   "Dos puertas de madera y negro",
+   "Estantes arriba y abajo",
+   "Interior de madera"
+  ],
+  "usa": [
+   "muebles-a-medida",
+   "mueble-de-guardado"
+  ],
+  "resuelve": [
+   "guardado"
+  ]
+ },
+ {
+  "id": "nicho",
+  "nombre": "El hueco bajo el aire",
+  "fotos": [
+   "f/obra-nicho-cerrado.webp",
+   "f/obra-nicho-abierto.webp"
+  ],
+  "alt": [
+   "Puerta gris cerrada debajo de un equipo de aire",
+   "La puerta abierta, con estantes y una escalera"
+  ],
+  "problema": "Debajo del equipo de aire quedaba un hueco que juntaba cosas.",
+  "solucion": "Una puerta gris lo convierte en depósito: escalera de un lado y estantes del otro.",
+  "detalles": [
+   "Listones grises, a tono con la pared",
+   "Marco de hierro negro",
+   "El equipo queda arriba y libre"
+  ],
+  "usa": [
+   "puertas-a-medida"
+  ],
+  "resuelve": [
+   "guardado"
+  ]
+ },
+ {
+  "id": "mueble-bajo",
+  "nombre": "Un mueble bajo con cesto",
+  "fotos": [
+   "f/obra-mueble-bajo-cerrado.webp",
+   "f/obra-mueble-bajo-abierto.webp"
+  ],
+  "alt": [
+   "Mueble bajo gris cerrado contra la baranda",
+   "El mueble abierto, con estantes y un cesto de tela"
+  ],
+  "problema": "La ropa y las cosas de limpieza quedaban a la vista.",
+  "solucion": "Un mueble bajo, con estantes de un lado y un cesto de tela del otro. No tapa la vista.",
+  "detalles": [
+   "Listones grises y hierro negro",
+   "Cesto de tela incorporado",
+   "Queda a la altura de la baranda"
+  ],
+  "usa": [
+   "muebles-a-medida",
+   "banco-baulera"
+  ],
+  "resuelve": [
+   "guardado"
+  ]
+ }
+]

@@ -1,0 +1,796 @@
+{
+ "barra-minimal": {
+  "fotos": [
+   {
+    "src": "f/barra-minimal-1.webp",
+    "alt": "Barra de pino abierta sobre una baranda, con una copa",
+    "si": {
+     "madera": "Pino"
+    }
+   },
+   {
+    "src": "f/barra-minimal-2.webp",
+    "alt": "La barra de pino vista desde el costado",
+    "si": {
+     "madera": "Pino"
+    }
+   },
+   {
+    "src": "f/barra-minimal-3.webp",
+    "alt": "La barra de pino plegada contra la baranda",
+    "si": {
+     "madera": "Pino"
+    }
+   },
+   {
+    "src": "f/barra-minimal-4.webp",
+    "alt": "Barra de eucalipto abierta en un balcón",
+    "si": {
+     "madera": "Eucalipto"
+    }
+   },
+   {
+    "src": "f/barra-minimal-5.webp",
+    "alt": "La barra de eucalipto plegada",
+    "si": {
+     "madera": "Eucalipto"
+    }
+   }
+  ],
+  "para": "Una mesa colgada de la baranda para desayunar, trabajar o recibir gente. Cuando no la usás, se pliega y te devuelve el balcón.",
+  "cuidado": [
+   "Madera maciza y estructura de hierro.",
+   "Madera con tratamiento para exterior.",
+   "Si llueve, plegala o guardala: dura más."
+  ],
+  "preguntas": [
+   [
+    "¿Va en mi baranda?",
+    "Sí, si tiene entre 2 y 22 cm de ancho. El enganche se ajusta y sirve para barandas cuadradas, rectangulares o redondas."
+   ],
+   [
+    "¿Hay que perforar?",
+    "No. Se cuelga de la baranda."
+   ],
+   [
+    "¿Puede quedar afuera?",
+    "Sí, con cuidado: si llueve, conviene plegarla o guardarla."
+   ]
+  ],
+  "combina": [
+   "banqueta-minimal",
+   "set-barra-y-banquetas"
+  ],
+  "anchoMin": 90,
+  "entrega": null,
+  "instala": null,
+  "obras": []
+ },
+ "banqueta-minimal": {
+  "fotos": [
+   {
+    "src": "f/banqueta-minimal-1.webp",
+    "alt": "Dos banquetas de pino sin respaldo",
+    "si": {
+     "madera": "Pino",
+     "respaldo": "Sin respaldo"
+    }
+   },
+   {
+    "src": "f/banqueta-minimal-2.webp",
+    "alt": "Banqueta de pino con respaldo",
+    "si": {
+     "madera": "Pino",
+     "respaldo": "Con respaldo"
+    }
+   },
+   {
+    "src": "f/banqueta-minimal-3.webp",
+    "alt": "Banqueta de pino teñido tono roble, con respaldo",
+    "si": {
+     "madera": "Pino teñido tono roble",
+     "respaldo": "Con respaldo"
+    }
+   },
+   {
+    "src": "f/banqueta-minimal-4.webp",
+    "alt": "Banqueta de eucalipto sin respaldo",
+    "si": {
+     "madera": "Eucalipto",
+     "respaldo": "Sin respaldo"
+    }
+   },
+   {
+    "src": "f/banqueta-minimal-5.webp",
+    "alt": "Banqueta de eucalipto con respaldo",
+    "si": {
+     "madera": "Eucalipto",
+     "respaldo": "Con respaldo"
+    }
+   }
+  ],
+  "para": "Queda a la altura justa para la Barra Minimal. Hierro abajo y madera maciza donde te sentás.",
+  "cuidado": [
+   "Asiento de madera maciza y estructura de hierro.",
+   "Madera con tratamiento para exterior.",
+   "El tono roble es pino teñido."
+  ],
+  "preguntas": [
+   [
+    "¿Qué cambia con el respaldo?",
+    "El asiento pasa de 30 × 30 a 35 × 35 cm. El alto es el mismo, 75 cm."
+   ],
+   [
+    "¿Sirve para la barra?",
+    "Sí, está pensada para usarse con la Barra Minimal."
+   ]
+  ],
+  "combina": [
+   "barra-minimal",
+   "set-barra-y-banquetas"
+  ],
+  "anchoMin": 30,
+  "entrega": null,
+  "instala": null,
+  "obras": []
+ },
+ "set-barra-y-banquetas": {
+  "fotos": [
+   {
+    "src": "f/set-barra-y-banquetas-1.webp",
+    "alt": "Barra de pino plegada con dos banquetas sin respaldo",
+    "si": {
+     "madera": "Pino",
+     "respaldo": "Sin respaldo"
+    }
+   },
+   {
+    "src": "f/set-barra-y-banquetas-2.webp",
+    "alt": "Barra de pino plegada con dos banquetas con respaldo",
+    "si": {
+     "madera": "Pino",
+     "respaldo": "Con respaldo"
+    }
+   },
+   {
+    "src": "f/set-barra-y-banquetas-3.webp",
+    "alt": "Barra de eucalipto con dos banquetas sin respaldo",
+    "si": {
+     "madera": "Eucalipto",
+     "respaldo": "Sin respaldo"
+    }
+   },
+   {
+    "src": "f/set-barra-y-banquetas-4.webp",
+    "alt": "Barra de eucalipto con dos banquetas con respaldo",
+    "si": {
+     "madera": "Eucalipto",
+     "respaldo": "Con respaldo"
+    }
+   }
+  ],
+  "para": "La Barra Minimal y dos banquetas de la misma madera. Todo lo que hace falta para comer afuera.",
+  "cuidado": [
+   "Madera maciza y estructura de hierro.",
+   "Madera con tratamiento para exterior.",
+   "Si llueve, plegá o guardá la barra."
+  ],
+  "preguntas": [
+   [
+    "¿Va en mi baranda?",
+    "Sí, si tiene entre 2 y 22 cm de ancho."
+   ],
+   [
+    "¿Hay que perforar?",
+    "No. La barra se cuelga y las banquetas se apoyan."
+   ]
+  ],
+  "combina": [
+   "barra-minimal",
+   "banqueta-minimal"
+  ],
+  "anchoMin": 90,
+  "entrega": null,
+  "instala": null,
+  "obras": []
+ },
+ "mesa-de-arrime": {
+  "fotos": [
+   {
+    "src": "f/mesa-de-arrime-1.webp",
+    "alt": "Mesa de arrime negra",
+    "si": {
+     "color": "Negro"
+    }
+   },
+   {
+    "src": "f/mesa-de-arrime-2.webp",
+    "alt": "Mesa de arrime blanca",
+    "si": {
+     "color": "Blanco"
+    }
+   }
+  ],
+  "para": "La base pasa por debajo del sillón o la cama y la tapa queda arriba. Para la compu, el mate o un libro.",
+  "cuidado": [
+   "Estructura de hierro y chapa plegada."
+  ],
+  "preguntas": [],
+  "combina": [
+   "mesa-nido",
+   "mesa-ratona"
+  ],
+  "anchoMin": 40,
+  "entrega": null,
+  "instala": null,
+  "obras": []
+ },
+ "mesa-nido": {
+  "fotos": [
+   {
+    "src": "f/mesa-nido-1.webp",
+    "alt": "Mesas nido negras",
+    "si": {
+     "color": "Negro"
+    }
+   },
+   {
+    "src": "f/mesa-nido-2.webp",
+    "alt": "Mesas nido blancas",
+    "si": {
+     "color": "Blanco"
+    }
+   }
+  ],
+  "para": "Dos mesas que ocupan el lugar de una. Sacás la chica cuando viene gente.",
+  "cuidado": [
+   "Estructura de hierro y chapa plegada."
+  ],
+  "preguntas": [],
+  "combina": [
+   "mesa-ratona",
+   "mesa-de-arrime"
+  ],
+  "anchoMin": 50,
+  "entrega": null,
+  "instala": null,
+  "obras": []
+ },
+ "mesa-ratona": {
+  "fotos": [
+   {
+    "src": "f/mesa-ratona-1.webp",
+    "alt": "Mesa ratona negra",
+    "si": {
+     "color": "Negro"
+    }
+   },
+   {
+    "src": "f/mesa-ratona-2.webp",
+    "alt": "Mesa ratona blanca",
+    "si": {
+     "color": "Blanco"
+    }
+   }
+  ],
+  "para": "Una tapa y cuatro patas finas: apoya mucho y tapa poco.",
+  "cuidado": [
+   "Estructura de hierro y chapa plegada."
+  ],
+  "preguntas": [],
+  "combina": [
+   "mesa-nido",
+   "mesa-de-arrime"
+  ],
+  "anchoMin": 80,
+  "entrega": null,
+  "instala": null,
+  "obras": []
+ },
+ "mesa-plegable": {
+  "fotos": [
+   {
+    "src": "f/mesa-plegable-1.webp",
+    "alt": "Mesa plegable negra abierta",
+    "si": {
+     "color": "Negro"
+    }
+   },
+   {
+    "src": "f/mesa-plegable-2.webp",
+    "alt": "La mesa negra plegada",
+    "si": {
+     "color": "Negro"
+    }
+   },
+   {
+    "src": "f/mesa-plegable-3.webp",
+    "alt": "Mesa plegable blanca abierta",
+    "si": {
+     "color": "Blanco"
+    }
+   },
+   {
+    "src": "f/mesa-plegable-4.webp",
+    "alt": "La mesa blanca plegada",
+    "si": {
+     "color": "Blanco"
+    }
+   }
+  ],
+  "para": "Redonda y de un solo pie. Se levanta la tapa y queda parada contra la pared.",
+  "cuidado": [
+   "Estructura de hierro y chapa plegada."
+  ],
+  "preguntas": [],
+  "combina": [
+   "silla-nn",
+   "barra-minimal"
+  ],
+  "anchoMin": null,
+  "entrega": null,
+  "instala": null,
+  "obras": []
+ },
+ "silla-nn": {
+  "fotos": [
+   {
+    "src": "f/silla-nn-1.webp",
+    "alt": "Silla NN negra",
+    "si": {
+     "color": "Negro"
+    }
+   },
+   {
+    "src": "f/silla-nn-2.webp",
+    "alt": "Silla NN blanca",
+    "si": {
+     "color": "Blanco"
+    }
+   }
+  ],
+  "para": "Liviana a la vista, para la mesa de adentro o la del balcón.",
+  "cuidado": [],
+  "preguntas": [],
+  "combina": [
+   "mesa-plegable",
+   "mesa-ratona"
+  ],
+  "anchoMin": null,
+  "entrega": null,
+  "instala": null,
+  "obras": []
+ },
+ "estanteria-macetero": {
+  "fotos": [
+   {
+    "src": "f/estanteria-macetero-1.webp",
+    "alt": "Estantería macetero negra",
+    "si": {
+     "color": "Negro"
+    }
+   },
+   {
+    "src": "f/estanteria-macetero-2.webp",
+    "alt": "Estantería macetero blanca",
+    "si": {
+     "color": "Blanco"
+    }
+   }
+  ],
+  "para": "Dos alturas para que las plantas no se tapen entre sí.",
+  "cuidado": [
+   "Estructura de hierro y chapa plegada."
+  ],
+  "preguntas": [],
+  "combina": [
+   "divisor-de-balcones-jardin-vertical",
+   "silla-nn"
+  ],
+  "anchoMin": null,
+  "entrega": null,
+  "instala": null,
+  "obras": []
+ },
+ "divisor-de-balcones-jardin-vertical": {
+  "fotos": [
+   {
+    "src": "f/divisor-de-balcones-jardin-vertical-1.webp",
+    "alt": "Divisor con plantas colgantes en un balcón"
+   },
+   {
+    "src": "f/divisor-de-balcones-jardin-vertical-2.webp",
+    "alt": "Divisor de listones visto de costado"
+   },
+   {
+    "src": "f/divisor-de-balcones-jardin-vertical-3.webp",
+    "alt": "Divisor junto a un equipo de aire"
+   },
+   {
+    "src": "f/divisor-de-balcones-jardin-vertical-4.webp",
+    "alt": "Divisor negro con canteros"
+   }
+  ],
+  "para": "Te separa del balcón de al lado sin perforar nada. Los listones dejan pasar aire y luz, y sostienen plantas.",
+  "cuidado": [
+   "Pino con triple tratamiento para exterior.",
+   "Estructura de hierro con pintura epoxi al horno.",
+   "Garantizado para exterior: resiste vientos fuertes."
+  ],
+  "preguntas": [
+   [
+    "¿Cómo se sostiene?",
+    "A presión entre el piso y el techo, con 8 puntos de apoyo por lado."
+   ],
+   [
+    "¿Tienen que venir a medir?",
+    "No. Después de la compra te pedimos dos fotos y el ancho del balcón."
+   ],
+   [
+    "¿Soporta el peso de las plantas?",
+    "Sí."
+   ],
+   [
+    "¿Se puede desmontar?",
+    "Sí. También se puede enrollar."
+   ],
+   [
+    "¿Y si no tengo techo?",
+    "Hay un modelo especial. Escribinos antes de comprar."
+   ]
+  ],
+  "combina": [
+   "banco-baulera",
+   "mueble-de-guardado"
+  ],
+  "anchoMin": 30,
+  "entrega": "25 días corridos",
+  "instala": "Envío e instalación gratis en CABA",
+  "obras": [
+   {
+    "src": "f/divisor-de-balcones-jardin-vertical-obra-1.webp",
+    "alt": "Divisor de media altura con plantas, sobre un murete"
+   },
+   {
+    "src": "f/divisor-de-balcones-jardin-vertical-obra-2.webp",
+    "alt": "Divisor blanco detrás de una estantería con plantas"
+   },
+   {
+    "src": "f/divisor-de-balcones-jardin-vertical-obra-3.webp",
+    "alt": "Detalle de los listones a contraluz"
+   }
+  ]
+ },
+ "mueble-de-guardado": {
+  "fotos": [
+   {
+    "src": "f/mueble-de-guardado-1.webp",
+    "alt": "Mueble de guardado cerrado"
+   },
+   {
+    "src": "f/mueble-de-guardado-2.webp",
+    "alt": "El mismo mueble abierto, con artículos de limpieza"
+   },
+   {
+    "src": "f/mueble-de-guardado-3.webp",
+    "alt": "Mueble de guardado en tono natural"
+   },
+   {
+    "src": "f/mueble-de-guardado-4.webp",
+    "alt": "Mueble de guardado angosto"
+   }
+  ],
+  "para": "Un placard para el balcón: escobas, herramientas y ropa detrás de una puerta de listones.",
+  "cuidado": [
+   "Pino con triple tratamiento para exterior.",
+   "Estructura de hierro con pintura epoxi al horno.",
+   "Garantizado para exterior: resiste vientos fuertes."
+  ],
+  "preguntas": [
+   [
+    "¿Hay que perforar?",
+    "No. Se ajusta a presión entre el piso y el techo."
+   ]
+  ],
+  "combina": [
+   "mueble-escobero",
+   "banco-baulera"
+  ],
+  "anchoMin": 102,
+  "entrega": null,
+  "instala": "Envío e instalación gratis en CABA",
+  "obras": []
+ },
+ "banco-baulera": {
+  "fotos": [
+   {
+    "src": "f/banco-baulera-1.webp",
+    "alt": "Banco baulera cerrado, con respaldo de listones"
+   },
+   {
+    "src": "f/banco-baulera-2.webp",
+    "alt": "El banco abierto, con lugar para guardar"
+   },
+   {
+    "src": "f/banco-baulera-3.webp",
+    "alt": "Banco baulera en un balcón con plantas"
+   },
+   {
+    "src": "f/banco-baulera-4.webp",
+    "alt": "Banco baulera en pino claro"
+   }
+  ],
+  "para": "Te sentás arriba y guardás abajo. Dos muebles en el lugar de uno.",
+  "cuidado": [
+   "Pino macizo, se puede teñir.",
+   "Estructura de hierro con pintura epoxi al horno.",
+   "Apto para exterior."
+  ],
+  "preguntas": [
+   [
+    "¿Se puede hacer en otra medida?",
+    "Sí, más grande o más chico. El precio se ajusta."
+   ],
+   [
+    "¿Va amurado?",
+    "No. Se apoya y se puede mover."
+   ]
+  ],
+  "combina": [
+   "mueble-escobero",
+   "divisor-de-balcones-jardin-vertical"
+  ],
+  "anchoMin": 100,
+  "entrega": null,
+  "instala": null,
+  "obras": []
+ },
+ "banco-kondi": {
+  "fotos": [
+   {
+    "src": "f/banco-kondi-1.webp",
+    "alt": "Banco Kondi abierto sobre un equipo de aire",
+    "si": {
+     "frente": "Abierto"
+    }
+   },
+   {
+    "src": "f/banco-kondi-2.webp",
+    "alt": "Banco Kondi blanco con macetas",
+    "si": {
+     "frente": "Abierto"
+    }
+   },
+   {
+    "src": "f/banco-kondi-3.webp",
+    "alt": "Banco Kondi con almohadones",
+    "si": {
+     "frente": "Abierto"
+    }
+   },
+   {
+    "src": "f/banco-kondi-4.webp",
+    "alt": "Banco Kondi con cerramiento negro",
+    "si": {
+     "frente": "Con cerramiento"
+    }
+   },
+   {
+    "src": "f/banco-kondi-5.webp",
+    "alt": "Banco Kondi con cerramiento en un balcón",
+    "si": {
+     "frente": "Con cerramiento"
+    }
+   }
+  ],
+  "para": "Cubre el equipo de aire y lo convierte en banco o mesa de apoyo. El equipo sigue ventilando.",
+  "cuidado": [
+   "Pino o eucalipto macizo, se puede teñir.",
+   "Estructura de hierro con pintura epoxi al horno.",
+   "Apto para exterior."
+  ],
+  "preguntas": [
+   [
+    "¿El aire funciona bien?",
+    "Sí, está diseñado para que el equipo ventile."
+   ],
+   [
+    "¿Y si hay que arreglarlo?",
+    "El banco no va amurado: se corre y listo."
+   ],
+   [
+    "¿Se cierran los costados?",
+    "Sí. En ese caso el precio cambia."
+   ]
+  ],
+  "combina": [
+   "divisor-de-balcones-jardin-vertical",
+   "mueble-de-guardado"
+  ],
+  "anchoMin": null,
+  "entrega": null,
+  "instala": null,
+  "obras": []
+ },
+ "mueble-escobero": {
+  "fotos": [
+   {
+    "src": "f/mueble-escobero-1.webp",
+    "alt": "Mueble escobero junto a un banco"
+   },
+   {
+    "src": "f/mueble-escobero-2.webp",
+    "alt": "El escobero abierto, con estantes"
+   },
+   {
+    "src": "f/mueble-escobero-3.webp",
+    "alt": "Mueble escobero en un balcón cerrado"
+   },
+   {
+    "src": "f/mueble-escobero-4.webp",
+    "alt": "Escobero y banco en la misma madera"
+   }
+  ],
+  "para": "En 40 cm de ancho entran las escobas, la limpieza y las cosas de la mascota.",
+  "cuidado": [
+   "Pino macizo, se puede teñir.",
+   "Estructura de hierro con pintura epoxi al horno.",
+   "Apto para exterior."
+  ],
+  "preguntas": [
+   [
+    "¿Se puede hacer en otra medida?",
+    "Sí, más grande o más chico. El precio se ajusta."
+   ],
+   [
+    "¿Va amurado?",
+    "No. Se apoya y se puede mover."
+   ]
+  ],
+  "combina": [
+   "banco-baulera",
+   "mueble-de-guardado"
+  ],
+  "anchoMin": 40,
+  "entrega": null,
+  "instala": null,
+  "obras": []
+ },
+ "cerramientos-de-balcon": {
+  "fotos": [
+   {
+    "src": "f/cerramientos-de-balcon-1.webp",
+    "alt": "Cerramiento de listones en la esquina de una terraza"
+   },
+   {
+    "src": "f/cerramientos-de-balcon-2.webp",
+    "alt": "Medianera elevada con listones"
+   },
+   {
+    "src": "f/cerramientos-de-balcon-3.webp",
+    "alt": "Baranda revestida en un balcón largo"
+   },
+   {
+    "src": "f/cerramientos-de-balcon-4.webp",
+    "alt": "Cerramiento blanco sobre un murete"
+   }
+  ],
+  "para": "Sube la medianera o viste la baranda para que el balcón vuelva a ser tuyo. Se fabrica 100% a medida.",
+  "cuidado": [
+   "Madera maciza estacionada y tratada para exterior.",
+   "Barniz en el tono que elijas.",
+   "Estructura de caño si hace falta. Primero aprovechamos lo que ya está."
+  ],
+  "preguntas": [
+   [
+    "¿Qué necesitan para cotizar?",
+    "El alto y el largo total, y fotos o videos del lugar."
+   ],
+   [
+    "¿Por qué no hay precio?",
+    "Cada trabajo cambia según el largo, el alto y dónde se fija."
+   ]
+  ],
+  "combina": [
+   "divisor-de-balcones-jardin-vertical",
+   "muebles-a-medida"
+  ],
+  "anchoMin": null,
+  "entrega": null,
+  "instala": null,
+  "obras": [
+   {
+    "src": "f/cerramientos-de-balcon-obra-1.webp",
+    "alt": "Terraza con cerramiento y plantas"
+   },
+   {
+    "src": "f/cerramientos-de-balcon-obra-2.webp",
+    "alt": "Medianera larga elevada con listones"
+   },
+   {
+    "src": "f/cerramientos-de-balcon-obra-3.webp",
+    "alt": "Terraza con cactus y cerramiento de madera"
+   },
+   {
+    "src": "f/cerramientos-de-balcon-obra-4.webp",
+    "alt": "Listones sobre un muro alto"
+   }
+  ]
+ },
+ "puertas-a-medida": {
+  "fotos": [
+   {
+    "src": "f/puertas-a-medida-1.webp",
+    "alt": "Puerta de listones cerrada en un nicho"
+   },
+   {
+    "src": "f/puertas-a-medida-2.webp",
+    "alt": "La misma puerta abierta: termotanque y lavarropas"
+   },
+   {
+    "src": "f/puertas-a-medida-3.webp",
+    "alt": "Puerta gris bajo un equipo de aire"
+   },
+   {
+    "src": "f/puertas-a-medida-4.webp",
+    "alt": "La puerta gris abierta, con estantes"
+   }
+  ],
+  "para": "Termotanque, lavarropas o estantes: todo sigue ahí, pero no se ve.",
+  "cuidado": [
+   "Hierro y madera, a medida."
+  ],
+  "preguntas": [
+   [
+    "¿Qué necesitan para cotizar?",
+    "Fotos del lugar y las medidas aproximadas."
+   ]
+  ],
+  "combina": [
+   "mueble-de-guardado",
+   "muebles-a-medida"
+  ],
+  "anchoMin": null,
+  "entrega": null,
+  "instala": null,
+  "obras": []
+ },
+ "muebles-a-medida": {
+  "fotos": [
+   {
+    "src": "f/muebles-a-medida-1.webp",
+    "alt": "Mueble que cubre un equipo de aire"
+   },
+   {
+    "src": "f/muebles-a-medida-2.webp",
+    "alt": "Mueble negro con estantes al costado"
+   },
+   {
+    "src": "f/muebles-a-medida-3.webp",
+    "alt": "Placard de balcón cerrado"
+   },
+   {
+    "src": "f/muebles-a-medida-4.webp",
+    "alt": "El mismo placard abierto"
+   }
+  ],
+  "para": "Contanos qué querés guardar o tapar y lo dibujamos para tu espacio.",
+  "cuidado": [
+   "Hierro y madera, a medida."
+  ],
+  "preguntas": [
+   [
+    "¿Qué necesitan para cotizar?",
+    "Fotos del lugar y las medidas aproximadas."
+   ]
+  ],
+  "combina": [
+   "puertas-a-medida",
+   "cerramientos-de-balcon"
+  ],
+  "anchoMin": null,
+  "entrega": null,
+  "instala": null,
+  "obras": []
+ }
+}
