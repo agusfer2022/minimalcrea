@@ -61,10 +61,12 @@ self.Esc=(()=>{let ctx,ojos=[];
       gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:tel,start:'top 88px',end:'bottom bottom',scrub:.6}}).fromTo(p,{'--p':'0%'},{'--p':'100%',duration:.62},.06).fromTo(p,{scale:.86},{scale:1,duration:.7},0).fromTo(s[0],{x:0},{x:-innerWidth*an,duration:.7},0).fromTo(s[1],{x:0},{x:innerWidth*an,duration:.7},0)
         .fromTo(se,{scale:0,rotation:-90},{scale:1,rotation:0,duration:.16,stagger:.13,ease:'back.out(1.8)'},.4)}
     T('.pj .comp,.obra .comp,.hola .comp',m).forEach(c=>{const i=U('input',c),pon=v=>{i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}))};let g;['pointerdown','keydown'].forEach(n=>i.addEventListener(n,()=>g?.kill()));pon(0);entra([c],()=>{const o={v:0};g=gsap.timeline({onUpdate:()=>pon(o.v)}).to(o,{v:94,duration:1.5,ease:'power3.inOut'},.25).to(o,{v:56,duration:1.1,ease:'power3.inOut'},'+=.5')},'0px 0px -30% 0px')});
-    const ab=T('.abani img',m);if(ab.length){gsap.set(ab,{x:i=>[160,0,-160][i],rotation:i=>[14,0,-14][i],opacity:0});entra([U('.abani',m)],()=>gsap.to(ab,{x:0,rotation:0,opacity:1,duration:1.4,stagger:.08,clearProps:'transform,opacity'}))}
     const pj=T('.pj>div:last-child>p,.pj>div:last-child>a',m);if(pj.length){gsap.set(pj,{opacity:0,y:30});entra(pj,v=>gsap.to(v,{opacity:1,y:0,stagger:.08,clearProps:'transform,opacity'}))}};
 
-  const comun=()=>{const h=T('main h2').filter(e=>!e.closest('.est,.pila,.obra,.fin-c,.base')&&e.offsetParent);gsap.set(h,{visibility:'hidden'});entra(h,v=>v.forEach(e=>titulo(e)),'0px 0px 2% 0px');
+  const comun=()=>{const m=document.querySelector('main');
+    const ab=T('.abani img',m);if(ab.length){gsap.set(ab,{x:i=>[160,0,-160][i],rotation:i=>[14,0,-14][i],opacity:0});entra([U('.abani',m)],()=>gsap.to(ab,{x:0,rotation:0,opacity:1,duration:1.4,stagger:.08,clearProps:'transform,opacity'}))}
+    const zs=T('.zz .sello',m);if(zs.length){gsap.set(zs,{scale:0,rotation:-90});entra([U('.zz',m)],()=>gsap.to(zs,{scale:1,rotation:0,duration:.8,delay:.5,stagger:.2,ease:'back.out(1.8)',clearProps:'transform'}),'0px 0px -20% 0px')}
+    const h=T('main h2').filter(e=>!e.closest('.est,.pila,.obra,.fin-c,.base')&&e.offsetParent);gsap.set(h,{visibility:'hidden'});entra(h,v=>v.forEach(e=>titulo(e)),'0px 0px 2% 0px');
     const ri=T('main .riel').filter(r=>r.children.length&&!r.closest('.obr')&&!U('.base',r));ri.forEach(r=>{gsap.set(r.children,{opacity:0,x:90});entra([r],()=>gsap.to(r.children,{opacity:1,x:0,duration:1.2,stagger:.08,clearProps:'transform,opacity'}),'0px 0px 8% 0px')});
     const t=T('main .tarjeta').filter(x=>!x.closest('.riel'));gsap.set(t,{visibility:'hidden'});entra(t,v=>tarjetas(v),'0px 0px 12% 0px');
     const vi=T('.vids');if(vi.length){const L=T('.vid');gsap.set(L,{y:60,opacity:0});entra(vi,()=>gsap.to(L,{y:0,opacity:1,duration:1.1,stagger:.08,clearProps:'transform,opacity'}),'0px 0px 15% 0px')}
