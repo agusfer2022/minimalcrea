@@ -60,9 +60,10 @@ document.querySelector('.salta').addEventListener('click',x=>{x.preventDefault()
 const ruta=(foco,y=0)=>{const h=location.hash.slice(1),c=h.match(/^cotizar(?:-(.+))?$/),o=O.find(x=>x.id===h);document.body.classList.toggle('bio',h==='hola');
   if(c){const ob=O.find(x=>x.id===c[1]);if(ob){r.obra=ob.id;r.quiere=[...new Set([...r.quiere,...ob.resuelve])];r.espacio||='Balcón';guarda();paso(1)}else paso(Math.max(1,Math.min(6,+c[1]||1)))}
   else if(o)obra(o);else if(h==='estudio')estudio();else if(h==='hola')hola();else proyectos();
+  self.Seo?.(c?'cotizar':o||h==='estudio'||h==='hola'?h:'proyectos',{titulo:!c||h==='cotizar'});
   if(foco){scrollTo(0,y);($('ti')||main).focus({preventScroll:true})}};
 document.querySelectorAll('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa));
 const arranca=d=>{if(d?.r)r=Object.assign(cero(),d.r);window.claude?.hot?.snapshot?.(()=>({r}));
-  Promise.all(['obras.json','productos.json'].map(u=>fetch(u).then(x=>{if(!x.ok)throw 0;return x.json()}))).then(([a,b])=>{O=a;P=b.productos;if(r.obra&&!O.some(o=>o.id===r.obra))r.obra='';self.Mov?Mov.rutas(y=>ruta(true,y)):addEventListener('hashchange',()=>ruta(true));ruta(false);self.Mov?.fotos()}).catch(x=>{console.error(x);main.innerHTML=`<div class="vacio x"><h1 style="font-size:var(--t-titulo)">No pudimos cargar la página</h1><p>Recargala o escribinos.</p><a class="boton" href="${wa('Hola, quiero cotizar mi balcón.')}">Escribir por WhatsApp</a></div>`})};
+  Promise.all(['obras.json','productos.json'].map(u=>fetch(u).then(x=>{if(!x.ok)throw 0;return x.json()}))).then(([a,b])=>{O=a;P=b.productos;if(r.obra&&!O.some(o=>o.id===r.obra))r.obra='';self.Mov?Mov.rutas(y=>ruta(true,y)):addEventListener('hashchange',()=>ruta(true));ruta(false);self.Mov?.fotos();self.Esc?.()}).catch(x=>{console.error(x);main.innerHTML=`<div class="vacio x"><h1 style="font-size:var(--t-titulo)">No pudimos cargar la página</h1><p>Recargala o escribinos.</p><a class="boton" href="${wa('Hola, quiero cotizar mi balcón.')}">Escribir por WhatsApp</a></div>`})};
 window.claude?.hot?.ready?window.claude.hot.ready(arranca):arranca();
 }

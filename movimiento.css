@@ -13,3 +13,23 @@
 /* Lista simple: aparece sola si JavaScript no llegó a reemplazarla */
 .base{padding:var(--e8) var(--margen);opacity:0;visibility:hidden;animation:aparece 1ms 3s forwards}@keyframes aparece{to{opacity:1;visibility:visible}}
 .base ul{list-style:none;padding:0;margin:var(--e6) 0;max-width:720px}.base li a{display:flex;justify-content:space-between;gap:var(--e4);align-items:center;min-height:var(--toque);padding:var(--e2) 0;border-bottom:1px solid var(--junta);color:inherit}
+/* ---------- Escenas con GSAP (escenas.js) ---------- */
+.ren-mask{padding-bottom:.2em;margin-bottom:-.2em}.par{transition:none!important}
+/* Evita el parpadeo de la portada antes de animarse. A los 1,5 s se muestra igual */
+.mov .port .txt>*,.mov .port .dib{animation:mostrar 1ms 1.5s both}@keyframes mostrar{from{visibility:hidden}to{visibility:visible}}
+/* Abrir es correr una puerta, no fundir dos fotos */
+.port .foto .ab,.pu img+img:not(.lo),.pre-l .foto img+img{opacity:1;clip-path:inset(0 100% 0 0);transition:clip-path .75s cubic-bezier(.7,0,.2,1)}
+.op .foto .ab,.pu.op img+img:not(.lo),.pre-l .abre .foto img+img,.pre-l .tarjeta:focus-visible img+img{clip-path:inset(0)}@media(hover:hover){.pre-l .tarjeta:hover img+img{clip-path:inset(0)}}
+.panel:not([hidden])>*{animation:sube .45s var(--curva) both}.panel>:nth-child(2){animation-delay:.05s!important}.panel>:nth-child(3){animation-delay:.1s!important}.panel>:nth-child(4){animation-delay:.15s!important}.panel>:nth-child(5){animation-delay:.2s!important}
+/* Ilustraciones de los pasos */
+.ilu{display:block;width:min(100%,168px);height:auto;margin:0 0 auto;overflow:visible}.pasos li{gap:var(--e3)}.ilu path,.ilu rect,.ilu circle{vector-effect:non-scaling-stroke}
+.ilu .a,.ilu .b{fill:none;stroke:var(--tinta);stroke-width:3}.ilu .b{stroke-width:2}.ilu .n,.ilu .mira,.ilu .chispa{fill:none;stroke:var(--naranja);stroke-width:3}.ilu .madera{fill:var(--madera)}.ilu .hoja,.ilu .fl{fill:var(--papel)}.ilu .fl{opacity:0}.ilu .sol,.ilu .ob,.ilu .lapiz path{fill:var(--naranja)}.ilu .ok{fill:none;stroke:var(--papel);stroke-width:5}
+@media(max-width:860px){.pasos li{padding-block:var(--e6)}.ilu{width:140px;margin-bottom:var(--e4)}}
+/* La puerta ocupa la pantalla mientras se abre */
+@media(min-width:861px) and (min-height:560px){.cmp.sec{padding-block:0}.cmp .c{aspect-ratio:auto;height:calc(100svh - 88px);max-height:none}}
+@media(prefers-reduced-motion:reduce){.panel:not([hidden])>*{animation:none}.port .foto .ab,.pu img+img:not(.lo),.pre-l .foto img+img{transition:none}}
+/* Telón entre páginas. Al llegar se abre solo, con CSS, aunque falle JavaScript */
+.telon{position:fixed;inset:0;z-index:50;display:grid;grid-template-columns:repeat(9,1fr);pointer-events:none}.telon i{background:var(--madera);border-right:2px solid var(--tinta);margin-right:-1px;transform-origin:50% 0}
+.telon.llega i{animation:liston .6s cubic-bezier(.3,.8,.3,1) both}.telon.llega i:nth-child(1){animation-delay:120ms}.telon.llega i:nth-child(2){animation-delay:148ms}.telon.llega i:nth-child(3){animation-delay:176ms}.telon.llega i:nth-child(4){animation-delay:204ms}.telon.llega i:nth-child(5){animation-delay:232ms}.telon.llega i:nth-child(6){animation-delay:260ms}.telon.llega i:nth-child(7){animation-delay:288ms}.telon.llega i:nth-child(8){animation-delay:316ms}.telon.llega i:nth-child(9){animation-delay:344ms}
+@media(max-width:860px){.telon{grid-template-columns:repeat(5,1fr)}.telon i:nth-child(n+6){display:none}}
+@media(prefers-reduced-motion:reduce){.telon{display:none}}

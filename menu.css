@@ -1,6 +1,6 @@
 /* Encabezado y menú. Usa tokens.css */
 .enc{position:relative;z-index:5;background:var(--papel);display:flex;align-items:center;gap:var(--e8);padding:18px var(--margen)}
-.enc img.logo{height:52px;display:block}.enc nav{margin-left:auto;display:flex;align-items:center;gap:var(--e6)}
+.enc img.logo{height:52px;width:auto;display:block}.enc nav{margin-left:auto;display:flex;align-items:center;gap:var(--e6)}
 .enc nav a,.enc nav button{display:flex;align-items:center;min-height:var(--toque);border:0;padding:0;background:none;color:inherit;font:500 var(--t-texto)/1.2 var(--fuente);text-decoration:none;cursor:pointer}
 .enc nav a:hover,.enc nav [aria-expanded=true]{text-decoration:underline;text-decoration-thickness:var(--piso);text-underline-offset:8px}
 .enc .abre{display:none}

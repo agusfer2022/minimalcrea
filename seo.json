@@ -1,0 +1,130 @@
+{
+ "inicio": {
+  "titulo": "Muebles para balcón en hierro y madera | Minimalcrea",
+  "descripcion": "Divisores, guardado, barras y cerramientos para balcones y terrazas. Diseño y fabricación a medida en Buenos Aires."
+ },
+ "tienda": {
+  "titulo": "Tienda de muebles para balcón | Minimalcrea",
+  "descripcion": "Decinos cuánto lugar tenés y mirá qué entra: barras, banquetas, mesas, divisores y muebles de guardado para tu balcón."
+ },
+ "privacidad": {
+  "titulo": "Privacidad en el balcón, con y sin perforar | Minimalcrea",
+  "descripcion": "Divisores sin perforar y cerramientos a medida para que no te vean desde el balcón de al lado."
+ },
+ "guardado": {
+  "titulo": "Muebles de guardado para balcón | Minimalcrea",
+  "descripcion": "Bancos baulera, escoberos, muebles de piso a techo y puertas para ordenar el balcón. Hierro y madera para exterior."
+ },
+ "tapar-el-aire": {
+  "titulo": "Cómo tapar el aire acondicionado del balcón | Minimalcrea",
+  "descripcion": "Bancos y muebles que cubren el equipo de aire y lo dejan ventilar. Se corren si hay que hacer un arreglo."
+ },
+ "comer-afuera": {
+  "titulo": "Barras, banquetas y mesas para balcón | Minimalcrea",
+  "descripcion": "Barras que se cuelgan de la baranda, banquetas y mesas plegables para comer en el balcón aunque sea chico."
+ },
+ "barra-minimal": {
+  "titulo": "Barra plegable para baranda de balcón | Minimalcrea",
+  "descripcion": "Barra de madera maciza que se cuelga de la baranda sin perforar y se pliega. Para barandas de 2 a 22 cm de ancho."
+ },
+ "banqueta-minimal": {
+  "titulo": "Banqueta alta para balcón, hierro y madera | Minimalcrea",
+  "descripcion": "Banqueta de 75 cm de alto con asiento de madera maciza, con o sin respaldo. Hace juego con la Barra Minimal."
+ },
+ "set-barra-y-banquetas": {
+  "titulo": "Set de barra y 2 banquetas para balcón | Minimalcrea",
+  "descripcion": "Barra plegable y dos banquetas de la misma madera, en pino o eucalipto. Todo para comer en el balcón."
+ },
+ "mesa-de-arrime": {
+  "titulo": "Mesa de arrime para sillón o cama | Minimalcrea",
+  "descripcion": "Mesa de hierro de 40 × 30 × 70 cm, en blanco o negro. La base pasa por debajo del sillón."
+ },
+ "mesa-nido": {
+  "titulo": "Mesas nido de hierro, juego de dos | Minimalcrea",
+  "descripcion": "Dos mesas que se guardan una dentro de otra, en blanco o negro. La grande mide 50 cm y la chica, 40 cm."
+ },
+ "mesa-ratona": {
+  "titulo": "Mesa ratona de hierro 80 × 60 | Minimalcrea",
+  "descripcion": "Mesa ratona de hierro y chapa plegada, de 80 × 60 × 40 cm. En blanco o negro."
+ },
+ "mesa-plegable": {
+  "titulo": "Mesa redonda plegable para balcón | Minimalcrea",
+  "descripcion": "Mesa redonda de hierro que se pliega y se guarda parada. Para balcón, terraza o living, en blanco o negro."
+ },
+ "silla-nn": {
+  "titulo": "Silla NN para interior y balcón | Minimalcrea",
+  "descripcion": "Silla liviana a la vista, en blanco o negro. Combina con la mesa plegable."
+ },
+ "estanteria-macetero": {
+  "titulo": "Estantería macetero de dos alturas | Minimalcrea",
+  "descripcion": "Macetero de hierro con dos alturas para que las plantas no se tapen entre sí. En blanco o negro."
+ },
+ "divisor-de-balcones-jardin-vertical": {
+  "titulo": "Divisor de balcón sin perforar, jardín vertical | Minimalcrea",
+  "descripcion": "Divisor de madera de 30 a 180 cm de ancho. Se fija a presión entre piso y techo, no deja agujeros y sostiene plantas."
+ },
+ "mueble-de-guardado": {
+  "titulo": "Mueble de guardado para balcón, sin perforar | Minimalcrea",
+  "descripcion": "Mueble de piso a techo de hasta 102 cm de ancho, para escobas, herramientas y ropa. Apto para exterior."
+ },
+ "banco-baulera": {
+  "titulo": "Banco baulera para balcón | Minimalcrea",
+  "descripcion": "Banco de 100 × 40 × 50 cm con lugar para guardar adentro. Pino y hierro para exterior, también en otras medidas."
+ },
+ "banco-kondi": {
+  "titulo": "Banco para tapar el aire acondicionado | Minimalcrea",
+  "descripcion": "El Banco Kondi cubre el equipo de aire del balcón y lo deja ventilar. Se puede correr si hay que repararlo."
+ },
+ "mueble-escobero": {
+  "titulo": "Escobero para balcón de 40 cm | Minimalcrea",
+  "descripcion": "Mueble angosto de 40 × 40 × 190 cm para escobas y limpieza. Pino y hierro para exterior."
+ },
+ "cerramientos-de-balcon": {
+  "titulo": "Cerramientos de balcón y medianeras de madera | Minimalcrea",
+  "descripcion": "Cerramientos, medianeras y revestimientos de madera a medida para balcones y terrazas. Pedí tu cotización."
+ },
+ "puertas-a-medida": {
+  "titulo": "Puertas para nichos y lavaderos de balcón | Minimalcrea",
+  "descripcion": "Puertas de hierro y madera a medida para esconder el termotanque, el lavarropas o un nicho del balcón."
+ },
+ "muebles-a-medida": {
+  "titulo": "Muebles a medida para balcón | Minimalcrea",
+  "descripcion": "Muebles de hierro y madera diseñados para tu balcón. Mandanos fotos y medidas y te pasamos una propuesta."
+ },
+ "proyectos": {
+  "titulo": "Proyectos en balcones reales | Minimalcrea",
+  "descripcion": "Lavaderos, placares y equipos de aire que ya no se ven. Mirá cada balcón cerrado y abierto."
+ },
+ "lavadero": {
+  "titulo": "Lavadero oculto en el balcón | Minimalcrea",
+  "descripcion": "Una puerta de hierro y madera esconde el termotanque y el lavarropas en un nicho del balcón."
+ },
+ "aire-y-estantes": {
+  "titulo": "Mueble con estantes que tapa el aire | Minimalcrea",
+  "descripcion": "Un mueble de listones con el equipo de aire abajo y estantes arriba."
+ },
+ "placard": {
+  "titulo": "Placard de balcón a medida | Minimalcrea",
+  "descripcion": "Un placard de dos puertas en hierro y madera, con estantes y lugar para cosas altas."
+ },
+ "nicho": {
+  "titulo": "Puerta para el hueco bajo el aire | Minimalcrea",
+  "descripcion": "El hueco bajo el equipo de aire, convertido en depósito con una puerta gris y estantes."
+ },
+ "mueble-bajo": {
+  "titulo": "Mueble bajo de balcón con cesto | Minimalcrea",
+  "descripcion": "Un mueble bajo con estantes y cesto de tela que no tapa la vista del balcón."
+ },
+ "cotizar": {
+  "titulo": "Cotizá tu balcón en 5 preguntas | Minimalcrea",
+  "descripcion": "Contanos cómo es tu balcón y qué querés resolver. Armamos el mensaje y lo mandás por WhatsApp."
+ },
+ "estudio": {
+  "titulo": "El estudio: diseño y taller en Buenos Aires | Minimalcrea",
+  "descripcion": "Muebles de hierro y madera para balcones, diseñados por un arquitecto y hechos en taller. Villa Crespo, CABA."
+ },
+ "hola": {
+  "titulo": "Minimalcrea en Instagram",
+  "descripcion": "Cotizá tu balcón, mirá proyectos o entrá a la tienda."
+ }
+}

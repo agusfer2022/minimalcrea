@@ -97,9 +97,9 @@ ${obras.length?`<section class="obr"><h2 class="x">En balcones reales</h2><div c
 
 /* ---------- Rutas ---------- */
 document.querySelector('.salta').addEventListener('click',x=>{x.preventDefault();main.focus()});
-const ruta=(foco,y=0)=>{ojo?.disconnect();ojo=null;$('fij').classList.remove('ver');const h=location.hash.slice(1),p=P.find(x=>x.id===h);document.body.classList.toggle('f',!!p);p?ficha(p):lista(h);if(foco){scrollTo(0,y);main.focus({preventScroll:true})}};
+const ruta=(foco,y=0)=>{ojo?.disconnect();ojo=null;$('fij').classList.remove('ver');const h=location.hash.slice(1),p=P.find(x=>x.id===h);document.body.classList.toggle('f',!!p);p?ficha(p):lista(h);self.Seo?.(p?p.id:SOL[h]?h:'tienda',p?{producto:p,fotos:F[p.id].fotos}:{});if(foco){scrollTo(0,y);main.focus({preventScroll:true})}};
 document.querySelectorAll('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa));
 const arranca=d=>{if(d&&d.e)e=Object.assign(e,d.e);window.claude?.hot?.snapshot?.(()=>({e}));
-  Promise.all(['productos.json','fichas.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([a,b])=>{P=a.productos;F=b;self.Mov?Mov.rutas(y=>ruta(true,y)):addEventListener('hashchange',()=>ruta(true));ruta(false);self.Mov?.fotos()}).catch(x=>{console.error(x);main.innerHTML=`<div class="vacio x"><h1 style="font-size:var(--t-titulo)">No pudimos cargar la tienda</h1><p>Recargá la página o mirá los productos en la tienda actual.</p><a class="boton" href="${TIENDA}/productos/">Ir a la tienda</a></div>`})};
+  Promise.all(['productos.json','fichas.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([a,b])=>{P=a.productos;F=b;self.Mov?Mov.rutas(y=>ruta(true,y)):addEventListener('hashchange',()=>ruta(true));ruta(false);self.Mov?.fotos();self.Esc?.()}).catch(x=>{console.error(x);main.innerHTML=`<div class="vacio x"><h1 style="font-size:var(--t-titulo)">No pudimos cargar la tienda</h1><p>Recargá la página o mirá los productos en la tienda actual.</p><a class="boton" href="${TIENDA}/productos/">Ir a la tienda</a></div>`})};
 window.claude?.hot?.ready?window.claude.hot.ready(arranca):arranca();
 }
