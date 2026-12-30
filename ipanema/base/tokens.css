@@ -1,0 +1,53 @@
+/* Minimalcrea, dirección Plano. Fuente única de color, letra, medida y movimiento. */
+:root{
+  /* Color */
+  --papel:#ffffff;
+  --cemento:#ecebe7;       /* fondos secundarios, botón secundario */
+  --junta:#c9c7c0;         /* separadores decorativos, nunca bordes de campos */
+  --tinta:#17181a;         /* texto, línea de piso, hierro */
+  --tinta-suave:#5b5d61;   /* texto de apoyo */
+  --naranja:#f39201;       /* acción principal y cotas. Nunca texto */
+  --madera:#c98a4e;        /* solo dentro de los dibujos */
+  --error:#b3261e;
+  --exito:#1f6b3a;
+  --sobre-naranja:var(--tinta);
+
+  /* Letra */
+  --fuente:"Familjen Grotesk",Helvetica,Arial,sans-serif;
+  --t-portada:clamp(3.5rem,6.5vw,6.5rem);
+  --t-titulo:clamp(2.625rem,5.4vw,5.25rem);
+  --t-subtitulo:clamp(1.625rem,2.6vw,2.25rem);
+  --t-producto:1.375rem;
+  --t-bajada:1.1875rem;
+  --t-texto:1.0625rem;
+  --t-dato:.9375rem;       /* mínimo permitido */
+  --peso-titulo:500; --peso-texto:400; --peso-fuerte:600;
+  --tracking-titulo:-.045em;
+
+  /* Espacio, base 4 px */
+  --e1:.25rem; --e2:.5rem; --e3:.75rem; --e4:1rem; --e6:1.5rem;
+  --e8:2rem; --e12:3rem; --e16:4rem; --e21:5.25rem;
+  --margen:clamp(1.125rem,2.8vw,2.5rem);
+  --seccion:clamp(3.5rem,6vw,5.25rem);
+  --junta-foto:3px;
+
+  /* Línea */
+  --piso:3px;              /* línea de piso */
+  --cota:1.5px;            /* línea de medida */
+  --radio:0;
+
+  /* Control */
+  --alto-boton:54px;
+  --toque:44px;
+
+  /* Foto */
+  --foto:4/5;
+
+  /* Movimiento */
+  --rapido:180ms;
+  --viaje:240ms;
+  --puerta:500ms;
+  --entre:30ms;
+  --curva:cubic-bezier(.3,.8,.3,1);
+}
+@media (prefers-reduced-motion:reduce){:root{--rapido:0ms;--viaje:0ms;--puerta:0ms;--entre:0ms}}

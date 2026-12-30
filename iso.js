@@ -17,7 +17,35 @@ const mueble=(n,x=68,y=0,h=56)=>g('iz',n,sombra(x,y+20,48,8)+caja(x,y,0,48,20,h,
 const mesa=(n,x,y)=>g('iz',n,sombra(x,y,26,26)+[[1,1],[23,1],[1,23],[23,23]].map(([a,b])=>caja(x+a,y+b,0,1.800,1.800,26,'hierro')).join('')+caja(x,y,26,26,26,2.500,'madera')),banqueta=(n,x,y,h=17)=>g('iz',n,sombra(x,y,14,14)+[[1,1],[11.500,1],[1,11.500],[11.500,11.500]].map(([a,b])=>caja(x+a,y+b,0,1.400,1.400,h,'hierro')).join('')+caja(x,y,h,14,14,2.500,'acento'));
 const cota=(a,b,t,dx=0,dy=0)=>{const [x1,y1]=pt(...a).split(' ').map(Number),[x2,y2]=pt(...b).split(' ').map(Number);return`<g class="ic"><path d="M${x1} ${y1}L${x2} ${y2}"/><circle cx="${x1}" cy="${y1}" r="2.400"/><circle cx="${x2}" cy="${y2}" r="2.400"/>${t?`<g transform="translate(${f((x1+x2)/2+dx)} ${f((y1+y2)/2+dy)})"><rect x="-19" y="-8.500" width="38" height="17" rx="8.500"/><text y="4" text-anchor="middle">${t}</text></g>`:''}</g>`};
 const svg=(s,cl='',vb='-84 -112 196 232')=>`<svg class="iso ${cl}" viewBox="${vb}" aria-hidden="true">${s}</svg>`;
-return{
+/* El producto a escala, con una persona de 1,70 m. Medidas en cm. "esp" es el ancho que tiene la persona: se pinta en el piso y la pared */
+const LIS=(x,y,z,w,h,c='madera',ult)=>{const n=Math.max(1,Math.round(w/4.700)),p=w/n;return R(n,i=>`<g class="il" style="--k:${i}">${caja(x+i*p,y,z,p-.6,1,h,ult&&i===n-1?'hierro':c)}</g>`)};
+const patas=(a,p,h,x=0,y=0,g=1.300)=>[[0,0],[a-g,0],[0,p-g],[a-g,p-g]].map(([i,j])=>caja(x+i,y+j,0,g,g,h,'hierro')).join('');
+const marco=(a,p,z,x=0,y=0,g=1.300)=>caja(x,y,z,a,g,g,'hierro')+caja(x,y,z,g,p,g,'hierro')+caja(x+a-g,y,z,g,p,g,'hierro')+caja(x,y+p-g,z,a,g,g,'hierro');
+const mesaH=(a,p,h,x=0,y=0)=>marco(a,p,0,x,y)+patas(a,p,h,x,y)+caja(x,y,h-1.200,a,p,1.200,'hierro');
+const taburete=(x,y,l=15)=>patas(l,l,36,x,y)+caja(x,y+l-1.300,10,l,1.300,1.300,'hierro')+caja(x-.5,y-.5,36,l+1,l+1,1.500,'madera');
+const tabla=(a,p)=>caja(0,-1,50,a,1.500,6,'madera')+caja(0,0,48,a,p,2,'madera');
+const FORMA={
+guardado:(a,p,h)=>caja(0,0,0,a,p-1,h,'hierro')+LIS(0,p-1,1,a,h-2,'madera',true),
+baulera:(a,p,h)=>caja(0,0,0,a,p-1,h-2,'hierro')+LIS(0,p-1,1,a,h-4,'madera',true)+caja(-.5,-.5,h-2,a+1,p+1,2,'madera'),
+banqueta:a=>taburete(0,0,a),
+arrime:(a,p,h)=>caja(0,0,0,a,1.300,1.300,'hierro')+caja(0,0,0,1.300,p,1.300,'hierro')+caja(0,p-1.300,0,a,1.300,1.300,'hierro')+caja(0,0,0,1.300,1.300,h,'hierro')+caja(0,p-1.300,0,1.300,1.300,h,'hierro')+caja(0,0,h-1.200,a,p,1.200,'hierro'),
+mesa:(a,p,h)=>mesaH(a,p,h),
+nido:()=>mesaH(25,25,25)+mesaH(20,20,20,14,24),
+barra:(a,p)=>tabla(a,p),
+set:(a,p)=>tabla(a,p)+taburete(a*.27-7,p+3)+taburete(a*.73-7,p+3),
+cerramiento:(a,p,h)=>{const n=Math.ceil(a/75);return R(n+1,i=>caja(i*(a-2)/n,-1,0,2,2,h,'hierro'))+R(Math.max(1,Math.floor(h/5.200)),i=>`<g class="il" style="--k:${i}">${caja(0,1,i*5.200+.6,a,1,4,'madera')}</g>`)}
+};
+const medida=({tipo,ancho,profundidad:pr=0,alto,esp=0,cotaAlto=true,nota=''})=>{const a=ancho/2,p=pr/2,h=alto/2,e=esp/2,l=Math.max(a,e),aire=tipo==='cerramiento',bar=tipo==='barra'||tipo==='set',mal=esp&&esp<ancho;
+  const W=l+50,D=Math.max(p+20,bar?46:34),H=Math.max(aire?0:h,88)+10,px=l+22,X0=-(D+4)*K,X1=(W+4)*K,Y0=-Math.max(H,98),Y1=(W+D)/2+7,w=X1-X0,k=w/168,m=k*24;
+  const co=(A,B,t,dx,dy)=>{const [x1,y1]=pt(...A).split(' ').map(Number),[x2,y2]=pt(...B).split(' ').map(Number);return`<g class="ic" style="--n:9"><path style="stroke-width:${f(1.500*k)}" d="M${x1} ${y1}L${x2} ${y2}"/>${[[x1,y1],[x2,y2]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${f(2.300*k)}"/>`).join('')}<g transform="translate(${f((x1+x2)/2+dx*k)} ${f((y1+y2)/2+dy*k)}) scale(${k.toFixed(3)})"><rect x="-21" y="-9" width="42" height="18" rx="9"/><text y="4" text-anchor="middle">${t} cm</text></g></g>`};
+  const reja=()=>caja(-4,-3,46,W+4,2,4,'hierro')+R(Math.floor((W+2)/7),i=>caja(-3+i*7,-3,0,1.200,1.200,46,'hierro')),[qx,qy]=pt(px,6,0).split(' ');
+  return svg(g('iz',0,caja(-4,-4,-6,W+4,D+4,6,'piso')+R(3,i=>`<path class="ij" d="M${pt(0,(i+1)*D/4,0)}L${pt(W,(i+1)*D/4,0)}"/>`))+g('iz',1,bar||aire?(bar?reja():''):caja(-4,-6,0,W+4,4,H,'pared'))
+    +(esp?`<g class="iesp${mal?' mal':''}">${bar||aire?'':pol('',[0,-1.900,0],[e,-1.900,0],[e,-1.900,Math.min(H,Math.max(h,40)+6)],[0,-1.900,Math.min(H,Math.max(h,40)+6)])}${pol('',[0,-1,.1],[e,-1,.1],[e,p+8,.1],[0,p+8,.1])}</g>`:'')
+    +g('iz ipro',3,(bar||aire?'':sombra(0,p,a+4,4))+FORMA[tipo](a,p,h))
+    +(mal?`<g class="iesp mal">${pol('',[e,-1.900,0],[e,p+8,0],[e,p+8,Math.max(h,30)+6],[e,-1.900,Math.max(h,30)+6])}</g>`:'')
+    +g('iz iper',6,`<ellipse class="is" cx="${f(+qx+10)}" cy="${f(+qy+5.500)}" rx="13" ry="4.500"/><path transform="matrix(.433 .25 0 .5 ${qx} ${f(qy-85)})" d="M23 .5a11.500 11.500 0 1 1 0 23a11.500 11.500 0 1 1 0-23zM13 28H33Q46 28 46 41V84a4.500 4.500 0 0 1-9 0V50h-.5V163a6 6 0 0 1-12 0V102h-3v61a6 6 0 0 1-12 0V50H9V84a4.500 4.500 0 0 1-9 0V41Q0 28 13 28z"/>`)
+    +co([0,p+(tipo==='set'?21:tipo==='nido'?22:5),0],[a,p+(tipo==='set'?21:tipo==='nido'?22:5),0],ancho,-10,14)+(pr&&!aire?co([a+4,0,bar?50:0],[a+4,p,bar?50:0],pr,bar?4:14,bar?17:12):'')+(cotaAlto?co([-3,p+2,0],[-3,p+2,h],alto,-10,0):''),'quieto',[X0-m,Y0-4,w+m*1.500,Y1-Y0+m*.5+4].map(f).join(' '))};
+return{medida,
 foto:()=>svg(base()+baranda()+aire()+g('iz',4,caja(66,8,0,16,14,14,'caja')+caja(68,9,14,12,11,10,'caja2')+planta(100,20,0,.8))+`<g class="flota"><g class="iz" style="--n:6"><g transform="translate(-26 -6) rotate(-7)"><rect x="0" y="0" width="62" height="112" rx="11" fill="var(--i-hierro)"/><rect x="3.500" y="3.500" width="55" height="105" rx="8" fill="var(--i-vidrio)"/><svg x="3.500" y="20" width="55" height="66" viewBox="-84 -112 196 232">${base()+baranda()+aire()}</svg><path class="mirilla" d="M12 34v-8h8M50 34v-8h-8M12 70v8h8M50 70v8h-8"/><circle cx="31" cy="97" r="7" fill="none" stroke="var(--i-hierro)" stroke-width="1.500"/><circle class="disparo" cx="31" cy="97" r="4.800" fill="var(--i-acento)"/><rect class="flash" x="3.500" y="3.500" width="55" height="105" rx="8" fill="#fff"/></g></g></g>`),
 plano:()=>svg(base()+baranda()+`<g class="fant">${divisor(84,96)}${mueble(4)}${mesa(5,52,40)}</g>`+g('iz',7,cota([68,28,0],[116,28,0],'102 cm',-2,13))+`<g class="flota"><g class="iz" style="--n:8"><g transform="translate(-78 66)"><rect width="74" height="28" rx="14" fill="var(--i-papel)"/>${['madera','hierro','acento'].map((c,i)=>`<circle cx="${15+i*22}" cy="14" r="8" fill="var(--i-${c})"/>`).join('')}<circle class="elige" cx="15" cy="14" r="10.500" fill="none" stroke="var(--i-hierro)" stroke-width="1.800"/></g></g></g>`),
 taller:()=>svg(g('iz',0,caja(-4,-4,-7,112,92,7,'piso')+sombra(16,22,66,46))+g('iz',1,[[18,20],[72,20],[18,58],[72,58]].map(([a,b])=>caja(a,b,0,4,4,16,'hierro')).join('')+caja(12,16,16,70,52,4,'madera'))+`<g class="flota">${g('iz',2,caja(20,22,20,50,18,54,'hierro'))}${R(5,i=>g('iz',3+i,`<g class="sepa" style="--k:${i}">${caja(21.500+i*9.700,54,24,8,2,48,i===3?'hierro':'madera')}</g>`))}${g('iz',8,caja(17,20,94,56,24,3,'madera'))}</g>`+g('iz',9,`<g class="chis" transform="translate(${pt(82,68,22)})">${[-70,-40,-10,20,50].map(a=>`<path transform="rotate(${a})" d="M0-5V-15"/>`).join('')}</g>`+caja(86,66,0,14,14,12,'acento'))),
