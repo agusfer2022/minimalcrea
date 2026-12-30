@@ -1,17 +1,15 @@
 {
 if(self.Videos)document.getElementById('vi').innerHTML=Videos('proyectos');self.Mov?.listones();self.Mov?.fotos();
 const $=i=>document.getElementById(i),pesos=v=>'$'+Math.round(v).toLocaleString('es-AR');
-/* Portada: pasan los trabajos y la palabra acompaña. Cada barrita marca lo que falta */
-{const H=$('port'),P=[...$('pans').children],W=[...$('rota').children],S=[...H.querySelectorAll('.sg')],pp=H.querySelector('.pp'),n=P.length,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,G=!quieto&&self.gsap;let k=0,pos={v:0},pausa=quieto,ve=true;
+/* Portada: pasan los trabajos de fondo y la palabra acompaña. Sin controles. Se detiene fuera de pantalla, con el menú abierto o con "reducir movimiento" */
+{const H=$('port'),P=[...$('pans').children],W=[...$('rota').children],n=P.length,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,G=!quieto&&self.gsap;let k=0,pos={v:0},ve=true;
 const pone=()=>{const c=innerWidth>860?3:1;P.forEach((e,i)=>{let d=((i-pos.v)%n+n)%n;if(d>n-1)d-=n;const v=d>-1&&d<c;e.style.visibility=v?'visible':'hidden';if(v){e.style.transform=`translate3d(${d*100}%,0,0)`;e.firstElementChild.style.transform=`translate3d(${-d*(c>1?4:9)}%,0,0)`}})};
 const va=j=>{const antes=k;k=(j%n+n)%n;if(k===antes)return;const paso=((k-antes)%n+n)%n,d=paso>n/2?paso-n:paso;
-  S.forEach((b,i)=>{b.classList.toggle('on',i===k);b.classList.toggle('ya',i<k)});if(G){gsap.killTweensOf(pos);gsap.to(pos,{v:Math.round(pos.v)+d,duration:1.3,ease:'expo.inOut',onUpdate:pone});
+  if(G){gsap.killTweensOf(pos);gsap.to(pos,{v:Math.round(pos.v)+d,duration:1.3,ease:'expo.inOut',onUpdate:pone});
     W.forEach((w,i)=>{gsap.killTweensOf(w);if(i===antes)gsap.to(w,{yPercent:-110,duration:.7,ease:'expo.in',onComplete:()=>w.classList.remove('on')});else if(i!==k)w.classList.remove('on')});W[k].classList.add('on');gsap.fromTo(W[k],{yPercent:110},{yPercent:0,duration:.9,ease:'expo.out',delay:.6})}
   else{pos.v=k;pone();W.forEach((w,i)=>w.classList.toggle('on',i===k))}};
-const estado=()=>H.classList.toggle('quieto',pausa||!ve||document.documentElement.classList.contains('menu'));
-S.forEach((b,i)=>{b.addEventListener('click',()=>va(i));b.querySelector('i').addEventListener('animationend',()=>va(k+1))});S[0].classList.add('on');
-const boton=()=>{pp.setAttribute('aria-pressed',pausa);pp.setAttribute('aria-label',pausa?'Seguir':'Pausar')};if(quieto)pp.hidden=true;pp.addEventListener('click',()=>{pausa=!pausa;boton();estado();H.querySelectorAll('video').forEach(v=>pausa?v.pause():v.play().catch(()=>{}))});
-new IntersectionObserver(e=>{ve=e[0].isIntersecting;estado()}).observe(H);new MutationObserver(estado).observe(document.documentElement,{attributeFilter:['class']});addEventListener('resize',pone);pone();estado()}
+let t;const estado=()=>{clearInterval(t);if(G&&ve&&!document.documentElement.classList.contains('menu'))t=setInterval(()=>document.hidden||va(k+1),4200)};
+new IntersectionObserver(e=>{ve=e[0].isIntersecting;estado()}).observe(H);{let m=false;new MutationObserver(()=>{const x=document.documentElement.classList.contains('menu');if(x!==m){m=x;estado()}}).observe(document.documentElement,{attributeFilter:['class']})}addEventListener('resize',pone);pone();estado()}
 matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.add('anima');
 /* Ilustraciones: se arman al entrar y se pausan fuera de pantalla */
 {const o=new IntersectionObserver(L=>L.forEach(x=>{x.target.classList.toggle('quieta',!x.isIntersecting);if(x.isIntersecting)x.target.classList.add('va')}),{threshold:.25});document.querySelectorAll('[data-iso]').forEach(e=>{e.innerHTML=Iso[e.dataset.iso]();o.observe(e)})}
