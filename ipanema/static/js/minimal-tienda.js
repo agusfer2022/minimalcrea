@@ -142,6 +142,7 @@ const arranca=async()=>{
     /* Lo que combina se suma después: la ficha no espera al resto de la tienda */
     Tienda.todos().then(a=>{const C=x.f.combina.map(c=>a.productos.find(y=>y.id===c)).filter(Boolean),L=C.length?C:a.productos.filter(y=>y.cat===x.p.cat&&y.id!==x.p.id).slice(0,3);if(!L.length)return;F={...a.F,...F};$('va').innerHTML=`<section class="combi x"><h2>Va bien con</h2><div class="gri des" data-carrusel>${L.map(tarjeta).join('')}</div></section>`;self.Esc?.tarjetas($('va'))}).catch(()=>{});return}
   RAIZ=main.querySelector('[data-lista]').dataset.raiz==='1';const a=RAIZ?await Tienda.todos():await Tienda.junta(),t=RAIZ?a:await Tienda.todos().catch(()=>a);P=a.productos;TODO=t.productos;F={...t.F,...a.F};AQUI=RAIZ?'':M.rubro?Tienda.clave(M.rubro):'?';
+  for(const g of t.grupos||[])TIPO[Tienda.clave(g.nombre)]??=[g.nombre,'',[],g.url];
   for(const p of TODO){if(!p.cat)continue;const k=Tienda.clave(p.cat);(TIPO[k]??=[p.cat,'',[],p.catUrl])[2].push(p.id)}
   addEventListener('hashchange',()=>muestra(true));muestra()};
 matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.add('mc-anima');
