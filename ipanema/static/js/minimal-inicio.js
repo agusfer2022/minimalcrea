@@ -20,7 +20,9 @@ const toma=()=>{tw?.progress(1);if(mano)return;mano=true;estado();P.forEach((_,i
 if(n)limpia();if(G&&n&&im(0))gsap.fromTo(im(0),{scale:1.1},{scale:1,duration:6,ease:'none'});
 if(n>1){
   /* Rayitas para cambiar sin deslizar, con el dedo, el mouse o el teclado */
-  const g=document.createElement('div');g.className='hpu';g.setAttribute('role','group');g.setAttribute('aria-label','Cambiar la foto de portada');g.innerHTML=W.map(()=>'<button type="button"><i></i></button>').join('');H.querySelector('.ht').append(g);pu=[...g.children];
+  const g=document.createElement('div');g.className='hpu';g.setAttribute('role','group');g.setAttribute('aria-label','Cambiar la foto de portada');g.innerHTML=W.map(()=>'<button type="button"><i></i></button>').join('')+'<span><button type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></span>';H.querySelector('.ht').append(g);pu=[...g.children].slice(0,n);
+  /* Flechas, solo en computadora: en el teléfono se desliza */
+  g.querySelectorAll('span button').forEach((b,i)=>b.addEventListener('click',()=>{const d=i?1:-1;toma();ir(otra(d),d)}));
   pu.forEach((b,i)=>{b.setAttribute('aria-label',W[i].textContent.trim()||'Foto '+(i+1));b.addEventListener('click',()=>{toma();if(i!==k)ir(i,i>k?1:-1)})});marca(0);
   /* Deslizar: la foto sigue al dedo. De costado cambia, hacia abajo la página baja como siempre */
   let x=0,y=0,T=0,ult=0,vel=0,pid=null,va=false,d=0,q=0,corta=false;
