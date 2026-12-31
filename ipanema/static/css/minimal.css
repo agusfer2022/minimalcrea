@@ -323,8 +323,11 @@ body.mc-f .mc.mc .pie{padding-bottom:120px}}
 .mc.mc .carro .cv .boton{min-width:200px}
 .mc.mc .medios{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .mc.mc .medios li{display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 1.500px var(--junta);font-size:var(--t-dato);font-weight:600;line-height:1;white-space:nowrap}
-.mc.mc .medios svg{height:24px;width:auto;fill:currentColor;display:block}
-.mc.mc .medios li:first-child svg{height:34px}
+.mc.mc .medios .lg{padding:0;overflow:hidden}
+.mc.mc .medios img{width:58px;height:36px;object-fit:cover;display:block}
+.mc.mc .medios .lg{position:relative}
+.mc.mc .medios .lg::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.500px var(--junta)}
+.mc.mc .pie .lg::after{content:none}
 .mc.mc .pagos p{margin:0 0 var(--e3)}
 .mc.mc .dat .pagos{padding-top:var(--e4);border-top:1px solid var(--junta)}
 .mc.mc .pgf{grid-column:1/-1}
