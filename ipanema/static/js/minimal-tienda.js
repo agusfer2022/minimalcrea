@@ -89,25 +89,30 @@ ${f.preguntas.length?`<section class="com x"><h2>Antes de comprar</h2><div class
     const va=i=>t.scrollTo({left:i*t.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
     t.onscroll=marca;[...$('min').children].forEach((b,i)=>b.onclick=()=>va(i));t.onkeydown=x=>{const d={ArrowRight:1,ArrowLeft:-1}[x.key];if(x.key==='Enter'){x.preventDefault();grande()}else if(d){x.preventDefault();va(Math.max(0,Math.min(L.length-1,Math.round(t.scrollLeft/t.clientWidth)+d)))}};marca()};
   /* Fotos en una ventana: la página queda a la vista detrás y al costado están los datos para decidir */
-  const grande=()=>{const d=document.createElement('dialog'),t=$('tir'),im=[...t.children],K=im.length,flecha=(n,m)=>`<button class="lz-f ${n}" type="button" aria-label="${m}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${n==='an'?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}"/></svg></button>`,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;let i=Math.round(t.scrollLeft/t.clientWidth),compra=false;
+  const grande=()=>{const d=document.createElement('dialog'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,q=s=>d.querySelector(s);let i=Math.round($('tir').scrollLeft/$('tir').clientWidth),compra=false,va=()=>{};
+    const flecha=(n,m)=>`<button class="lz-f ${n}" type="button" aria-label="${m}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${n==='an'?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}"/></svg></button>`;
     d.className='lienzo';d.setAttribute('aria-labelledby','lzt');d.dataset.lenisPrevent='';
-    d.innerHTML=`<div class="lz"><div class="lz-i"><div class="lz-r" tabindex="0" role="group" aria-label="Fotos${K>1?', usá las flechas':''}">${im.map(x=>`<div><img src="${x.getAttribute('src')}" alt="${esc(x.alt)}" draggable="false"></div>`).join('')}</div>${K>1?flecha('an','Foto anterior')+flecha('si','Foto siguiente')+'<span class="lz-n" role="status"></span>':''}<button class="lz-z" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21M7.500 10.500h6M10.500 7.500v6"/></svg><span>Acercar</span></button></div>
-<div class="lz-d"><h2 id="lzt" tabindex="-1">${esc(p.nombre)}</h2><p class="lin">${esc(p.linea)}</p><p class="pre">${$('pr').innerHTML}</p>${$('cq').textContent?`<p class="not">${$('cq').innerHTML}</p>`:''}<p class="lz-p">${esc(f.para||'')}</p>${(D=>D.length?`<dl>${D.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`:'')([...(medida(p)&&!G.includes('largo')&&p.camino!=='proyecto'?[['Medidas',medida(p)]]:[]),...G.filter(g=>sel[g]).map(g=>[W(g),sel[g]])])}<button class="boton lz-c" type="button">${esc($('ir').textContent.trim())}</button></div></div><button class="cerrar" type="button" aria-label="Cerrar">${X}</button>`;
-    main.append(d);d.showModal();self.Suave?.stop();document.documentElement.classList.add('mc-trabada');
-    const q=s=>d.querySelector(s),r=q('.lz-r'),z=q('.lz-z'),foto=()=>r.children[i].firstChild,
-      lejos=()=>{r.classList.remove('cerca');foto().style.transformOrigin='';z.setAttribute('aria-pressed','false');z.lastChild.textContent='Acercar'},
-      mira=e=>{const b=r.getBoundingClientRect();foto().style.transformOrigin=`${Math.max(0,Math.min(100,(e.clientX-b.left)/b.width*100))}% ${Math.max(0,Math.min(100,(e.clientY-b.top)/b.height*100))}%`},
-      cerca=e=>{if(r.classList.contains('cerca'))return lejos();if(e)mira(e);r.classList.add('cerca');z.setAttribute('aria-pressed','true');z.lastChild.textContent='Alejar'},
-      marca=()=>{if(K<2)return;q('.lz-n').textContent=`${i+1} de ${K}`;q('.an').disabled=!i;q('.si').disabled=i===K-1},
+    /* Se vuelve a armar al cambiar una opción: fotos, precio y botón salen siempre de la ficha */
+    const arma=()=>{const im=[...$('tir').children],K=im.length;
+      const elige=[...$('ops').querySelectorAll('fieldset')].map(s=>`<fieldset class="opciones"><legend><b>${s.querySelector('legend').textContent}</b></legend>${[...s.querySelectorAll('input')].map(x=>{const c=x.parentNode.querySelector('.col'),m=x.parentNode.querySelector('small');return`<label><input type="radio" name="lz-${x.name}" value="${esc(x.value)}"${x.checked?' checked':''}${x.disabled?' disabled':''}><span>${c?c.outerHTML:''}${esc(x.value)}${m&&!m.hidden?`<small>${m.textContent}</small>`:''}</span></label>`}).join('')}</fieldset>`).join(''),me=medida(p)&&!G.includes('largo')&&p.camino!=='proyecto'?medida(p):'';
+      d.innerHTML=`<div class="lz"><div class="lz-i"><div class="lz-r" tabindex="0" role="group" aria-label="Fotos${K>1?', usá las flechas':''}">${im.map(x=>`<div><img src="${x.getAttribute('src')}" alt="${esc(x.alt)}" draggable="false"></div>`).join('')}</div>${K>1?flecha('an','Foto anterior')+flecha('si','Foto siguiente')+'<span class="lz-n" role="status"></span>':''}<button class="lz-z" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21M7.500 10.500h6M10.500 7.500v6"/></svg><span>Acercar</span></button></div>
+<div class="lz-d"><h2 id="lzt" tabindex="-1">${esc(p.nombre)}</h2><p class="lin">${esc(p.linea)}</p><p class="pre">${$('pr').innerHTML}</p>${$('cq').textContent?`<p class="not">${$('cq').innerHTML}</p>`:''}<p class="lz-p">${esc(f.para||'')}</p>${elige}${me?`<dl><div><dt>Medidas</dt><dd>${esc(me)}</dd></div></dl>`:''}<div class="lz-c"><button class="boton" type="button">${esc($('ir').textContent.trim())}</button></div></div></div><button class="cerrar" type="button" aria-label="Cerrar">${X}</button>`;
+      const r=q('.lz-r'),z=q('.lz-z'),foto=()=>r.children[i].firstChild,
+        lejos=()=>{r.classList.remove('cerca');foto().style.transformOrigin='';z.setAttribute('aria-pressed','false');z.lastChild.textContent='Acercar'},
+        mira=e=>{const b=r.getBoundingClientRect();foto().style.transformOrigin=`${Math.max(0,Math.min(100,(e.clientX-b.left)/b.width*100))}% ${Math.max(0,Math.min(100,(e.clientY-b.top)/b.height*100))}%`},
+        cerca=e=>{if(r.classList.contains('cerca'))return lejos();if(e)mira(e);r.classList.add('cerca');z.setAttribute('aria-pressed','true');z.lastChild.textContent='Alejar'},
+        marca=()=>{if(K<2)return;q('.lz-n').textContent=`${i+1} de ${K}`;q('.an').disabled=!i;q('.si').disabled=i===K-1};
       va=n=>{if(n<0||n>=K||n===i)return;lejos();r.scrollTo({left:n*r.clientWidth,behavior:quieto?'auto':'smooth'})};
-    r.scrollLeft=i*r.clientWidth;marca();q('#lzt').focus({preventScroll:true});
-    r.onscroll=()=>{const n=Math.round(r.scrollLeft/(r.clientWidth||1));if(n!==i){lejos();i=n;marca()}};
-    d.onkeydown=x=>{const k={ArrowRight:1,ArrowLeft:-1}[x.key];if(k){x.preventDefault();va(i+k)}};
-    r.onclick=cerca;r.onpointermove=x=>{if(r.classList.contains('cerca'))mira(x)};z.onclick=()=>cerca();
-    if(K>1){q('.an').onclick=()=>va(i-1);q('.si').onclick=()=>va(i+1)}
-    q('.lz-c').onclick=()=>{compra=true;d.close()};
+      i=Math.min(i,K-1);if(d.open)r.scrollLeft=i*r.clientWidth;marca();
+      r.onscroll=()=>{const n=Math.round(r.scrollLeft/(r.clientWidth||1));if(n!==i){lejos();i=n;marca()}};
+      r.onclick=cerca;r.onpointermove=x=>{if(r.classList.contains('cerca'))mira(x)};z.onclick=()=>cerca();
+      if(K>1){q('.an').onclick=()=>va(i-1);q('.si').onclick=()=>va(i+1)}
+      q('.lz-c button').onclick=()=>{compra=true;d.close()};
+      d.querySelectorAll('.lz-d input').forEach(x=>x.onchange=()=>{const g=x.name.slice(3),o=[...$('ops').querySelectorAll('input')].find(y=>y.name===g&&y.value===x.value),y=q('.lz-d').scrollTop;if(!o)return;const antes=$('tir').innerHTML;o.checked=true;o.dispatchEvent(new Event('change',{bubbles:true}));if($('tir').innerHTML!==antes)i=0;arma();q('.lz-d').scrollTop=y;[...d.querySelectorAll('.lz-d input')].find(y=>y.name===x.name&&y.checked)?.focus({preventScroll:true})})};
+    main.append(d);arma();const i0=i;d.showModal();q('.lz-r').scrollLeft=i0*q('.lz-r').clientWidth;self.Suave?.stop();document.documentElement.classList.add('mc-trabada');q('#lzt').focus({preventScroll:true});
+    d.onkeydown=x=>{const k={ArrowRight:1,ArrowLeft:-1}[x.key];if(k&&!x.target.closest('input')){x.preventDefault();va(i+k)}};
     d.addEventListener('click',x=>{if(x.target===d||x.target.closest('.cerrar'))d.close()});
-    d.onclose=()=>{t.scrollTo({left:i*t.clientWidth,behavior:'instant'});document.documentElement.classList.remove('mc-trabada');self.Suave?.start();d.remove();if(compra)$('ir').click();else $('amp').focus({preventScroll:true})}};
+    d.onclose=()=>{const t=$('tir');t.scrollTo({left:i*t.clientWidth,behavior:'instant'});document.documentElement.classList.remove('mc-trabada');self.Suave?.start();d.remove();if(compra)$('ir').click();else $('amp').focus({preventScroll:true})}};
   $('amp').onclick=grande;$('tir').onclick=x=>{if(x.target.matches('img'))grande()};
 
   /* Opciones: la diferencia de precio va en el botón, y lo que no existe se apaga con el motivo */

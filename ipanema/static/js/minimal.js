@@ -32,7 +32,7 @@ const capa=()=>{let c=document.getElementById('mc-capa');if(!c){c=document.creat
 const cuotas=(p,v,a='',b='')=>p.cuotas>1?`${a}${p.cuotas} cuotas sin interés de ${pesos(v/p.cuotas)}${b}`:'';
 const ca=location.pathname,es=x=>{const p=new URL(x,location).pathname;return p!==new URL(u.inicio,location).pathname&&ca.startsWith(p.replace(/index\.html$/,''))};
 const listo=f=>document.readyState==='loading'?addEventListener('DOMContentLoaded',f):setTimeout(f);
-return{listo,num,u,wa,J,P,lee,junta,todos,obras,capa,cuotas,clave,pesos,v:J(document.querySelector('[data-v]')?.dataset.v,{}),inicio:!!document.querySelector('[data-mc-inicio]'),
+return{listo,num,u,wa,J,P,lee,junta,todos,obras,capa,cuotas,clave,pesos,v:Object.fromEntries(Object.entries(J(document.querySelector('[data-v]')?.dataset.v,{})).map(([k,x])=>[k.replace(/^v/,''),x])),inicio:!!document.querySelector('[data-mc-inicio]'),
   donde:document.querySelector('[data-mc-inicio]')?'inicio':document.querySelector('[data-vista=ficha],[data-lista]')?'productos':['cotizar','estudio','proyectos'].find(k=>es(u[k]))||''}})();
 
 /* Movimiento compartido. Si este archivo falla, el sitio funciona igual, sin animar. */

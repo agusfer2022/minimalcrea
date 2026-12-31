@@ -126,6 +126,19 @@ html:has(.mc){scroll-padding-top:96px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){.mc.mc .cinta p{animation:none!important}
 .mc.mc .of .foto img{transition:none}
 html:has(.mc){scroll-behavior:auto}}
+@media(max-width:860px){.mc.mc .sec{padding-block:40px}
+.mc.mc .ofe{padding-top:58px}
+.mc.mc .ven{padding-top:0}
+.mc.mc .ofe .tit,.mc.mc .ven .tit,.mc.mc .proc .tit{flex-direction:row;align-items:center;justify-content:space-between;gap:var(--e3)}
+.mc.mc .ofe .tit>div,.mc.mc .ven .tit>h2,.mc.mc .proc .tit>h2{flex:1;min-width:0}
+.mc.mc .ofe .tit .boton,.mc.mc .ven .tit .boton,.mc.mc .proc .tit .boton{min-height:var(--control);padding-inline:16px;font-size:var(--t-dato)}
+.mc.mc .ofe .bajada{display:none}
+.mc.mc .cmp,.mc.mc .div,.mc.mc .est,.mc.mc .preg{gap:var(--e6)}
+.mc.mc .cmp .comp{aspect-ratio:1}
+.mc.mc .rese{padding-block:36px}
+.mc.mc .est h2{font-size:var(--t-titulo)}
+.mc.mc .est .abani{max-height:300px}
+.mc.mc .reels .vid{flex-basis:58vw}}
 .mc.mc .listones{position:absolute;inset:0;display:grid;grid-auto-rows:minmax(0,1fr);pointer-events:none;z-index:1}
 .mc.mc .listones i{background:var(--madera);transform-origin:50% 0;border-bottom:2px solid var(--tinta);animation:liston var(--puerta) var(--curva) calc(var(--n)*var(--entre) + var(--espera,0ms)) both paused}
 .mc.mc .listones.va i{animation-play-state:running}

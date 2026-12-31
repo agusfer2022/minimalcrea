@@ -1,3 +1,5 @@
+/* Pie de Tiendanube: pegado al nuestro, con el mismo margen */
+.section-footer .footer-container{padding:0 clamp(18px,2.8vw,40px) 28px!important}.mc.mc .pie.pie{padding-bottom:20px}.section-footer .footer-rows{gap:0!important}.section-footer .footer-row:has(.footer-country-selector:empty){display:none}.section-footer .footer-row-row{border-top:1px solid rgb(255 255 255/.22);padding-top:24px}
 /* Hecho por armar/estaticos.py desde el prototipo. No editar a mano */
 .mc.mc :where(:not(svg,svg *,img,video,iframe,source,picture)){all:revert}
 .mc.mc :where(img,video,picture){max-width:none;max-height:none;min-width:0;margin:0;padding:0;border:0}
