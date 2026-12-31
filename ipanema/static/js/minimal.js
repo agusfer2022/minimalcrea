@@ -483,6 +483,7 @@ const D=document.getElementById('mc-carro'),b=document.getElementById('carr');if
 const u=Tienda.u.carrito,$=q=>D.querySelector(q),avisa=t=>{const s=document.getElementById('mc-cs');s.textContent='';setTimeout(()=>s.textContent=t,60)};
 const globo=()=>{const n=+$('.cb')?.dataset.n||0;let g=b.querySelector('i');if(!g){g=document.createElement('i');b.append(g)}g.textContent=n||'';g.hidden=!n;b.setAttribute('aria-label',n?`Carrito, ${n===1?'1 producto':n+' productos'}`:'Carrito, vacío');return n};
 const envio=()=>{D.querySelectorAll('[data-envio-aca]').forEach(e=>e.innerHTML=Envio.html());/* Tiendanube manda la opción entre paréntesis: "(Negro)" */D.querySelectorAll('.cl .cn+p').forEach(e=>e.textContent=e.textContent.trim().replace(/^\((.*)\)$/,'$1'))};
+document.querySelectorAll('.cart-item-variant').forEach(e=>e.textContent=e.textContent.trim().replace(/^\((.*)\)$/,'$1'));
 const abre=()=>{if(!D.open){D.showModal();$('#ct').focus({preventScroll:true});document.documentElement.classList.add('mc-trabada');self.Suave?.stop()}};
 const pide=async(datos,sube,que)=>{let dijo='';D.classList.add('ocupa');const antes=globo(),lista=()=>[...D.querySelectorAll('.cl li')].map(l=>[l.querySelector('[data-item]').dataset.item,+l.querySelector('.can b').textContent,l]),era=new Map(lista());try{let r;
   if(sube)r=await fetch(u,{method:'POST',body:datos,credentials:'same-origin'});

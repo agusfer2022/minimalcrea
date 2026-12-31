@@ -26,21 +26,33 @@ html:has(.mc){scroll-padding-top:96px}
 .mc.mc .pag-t{max-width:68ch}.mc.mc .pag-t :where(p,ul,ol,h2,h3){margin:0 0 var(--e4)}.mc.mc .pag-t img{max-width:100%;height:auto}
 .mc.mc .pag-b{display:flex;flex-wrap:wrap;gap:var(--e3);margin-top:var(--e6)}
 .mc.mc .pag-q{max-width:520px;margin-top:var(--e6)}.mc.mc .pag-q label{display:block;font-weight:600;margin-bottom:var(--e2)}
-.mc.mc dialog.carro .cp dl{margin-bottom:var(--e3)}
 .mc.mc .cm-f{margin:0 0 var(--e3);padding:12px 16px;border-radius:16px;background:var(--calido);font-weight:600}
-.mc.mc .sig{padding-block:0 var(--seccion)}.mc.mc .sig h2{font-size:var(--t-subtitulo);margin-bottom:var(--e4)}
-.mc.mc .sig ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e3)}
-.mc.mc .sig li{background:var(--cemento);border-radius:calc(var(--radio)*1.2);padding:var(--e4)}.mc.mc .sig b{display:block;font-size:var(--t-bajada);font-weight:600;margin-bottom:4px}
-.mc.mc .sig p{margin:var(--e4) 0 0}
-@media(max-width:860px){.mc.mc .sig ol{grid-template-columns:1fr}}
+.mc.mc .sig{padding-block:var(--e2) var(--e4)}.mc.mc .sig ol{list-style:none;margin:0;padding:0;display:flex;max-width:520px}
+.mc.mc .sig li{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;font-size:var(--t-dato);color:var(--tinta-suave)}
+.mc.mc .sig li+li::before{content:"";position:absolute;right:calc(50% + 20px);left:calc(-50% + 20px);top:15px;height:2px;background:var(--junta)}
+.mc.mc .sig i{font-style:normal;font-weight:600;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--cemento);color:var(--tinta)}
+.mc.mc .sig [aria-current]{color:var(--tinta);font-weight:600}.mc.mc .sig [aria-current] i{background:var(--tinta);color:var(--papel)}
+.mc.mc .sig p{margin:var(--e3) 0 0;font-size:var(--t-dato);color:var(--tinta-suave)}
 /* Las páginas de Tiendanube (carrito, cuenta, contacto) con la letra, los campos y los botones del diseño */
 html:root{--heading-font:"Familjen Grotesk",system-ui,sans-serif;--body-font:"Familjen Grotesk",system-ui,sans-serif}
-body .page-header{padding-bottom:12px!important}body .page-header-title{font-weight:600;letter-spacing:-.04em;line-height:1.02;font-size:clamp(2.25rem,6vw,4rem);text-transform:none}
-body .btn:not(.btn-link):not(.btn-inline):not(.btn-tertiary){min-height:52px;border-radius:99px;font-weight:600;font-size:1.0625rem;text-transform:none}
+body .page-header{padding-bottom:12px!important}body .page-header-title{font-weight:600;letter-spacing:-.04em;line-height:1.02;font-size:clamp(1.875rem,5vw,3.25rem);text-transform:none}
+body .btn:not(.btn-link):not(.btn-inline):not(.btn-tertiary):not(.cart-quantity-btn){min-height:52px;border-radius:99px;font-weight:600;font-size:1.0625rem;text-transform:none}
 body .form-control{min-height:52px;border-radius:16px;border:2px solid transparent;background-color:#e9f0dc;color:#12382b;font-size:1rem}body .form-control:focus{border-color:#12382b;background-color:#fff}body .form-control::placeholder{color:#46604f;opacity:1}
 body .form-label{font-size:1rem;font-weight:600}
 body .alert{border-radius:16px;border:0;background:#e9f0dc;color:#12382b;font-size:1rem;padding:16px 20px}body .alert-warning,body .alert-danger{background:#f6d3bb}
 body .btn:focus-visible,body .form-control:focus-visible{outline:3px solid #12382b;outline-offset:3px}
+/* Carrito de Tiendanube: mismo aspecto que el panel */
+body .cart-page-item{padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid #bccbb2}body .cart-page-items-list{margin-bottom:12px}
+body .cart-item-image-container{border:0;border-radius:16px;overflow:hidden;width:84px;height:92px}
+body .cart-item-name{font-size:1.0625rem;font-weight:600;line-height:1.2;color:#12382b}body .cart-item-variant{display:block;font-size:.9375rem;color:#46604f}
+body .cart-item-delete-button,body .cart-item-delete .btn-link{font-size:.9375rem;font-weight:600;min-height:40px}
+body .cart-form .form-quantity{width:124px;background:#e9f0dc;border:0;border-radius:99px;overflow:hidden}body .cart-form .form-quantity .grid{grid-template-columns:40px 1fr 40px;align-items:center;gap:0}
+body .cart-form .form-quantity .form-control{min-height:40px;height:40px;padding:0;font-weight:600;background:transparent;border:0;border-radius:0}
+body .cart-form .cart-quantity-btn{width:40px;height:40px;min-height:0;padding:0;margin:0;border:0;border-radius:50%;background:none;color:#12382b;display:grid;place-items:center;font-size:1rem;line-height:1}body .cart-form .cart-quantity-btn:hover{background:#cbe58e}
+body .cart-item .price-compare{opacity:1;color:#46604f}body .cart-item-subtotal{font-size:1.0625rem;font-weight:600}body .cart-item-discount-badge{font-weight:600;color:#12382b}
+body .cart-totals-subtotal{font-size:1rem}body .cart-totals-total{font-size:1.375rem;font-weight:600;letter-spacing:-.02em}body .cart-totals-hint{opacity:1;color:#46604f}
+@media(max-width:767px){body .page-header{padding-top:16px!important;padding-bottom:8px!important}body #shoppingCartPage{padding-top:0!important}body .cart-subtotals-container{padding-bottom:0}body .cart-form{margin-bottom:40px}}
+@media(max-width:374px){body .cart-item{column-gap:10px}body .cart-item-image-container{width:64px;height:76px}body .cart-form .form-quantity{width:112px}body .cart-form .form-quantity .grid{grid-template-columns:36px 1fr 36px}body .cart-form .cart-quantity-btn{width:36px}body .cart-item-totals-container{column-gap:6px}body .cart-item-discount-badge{display:none}body .cart-item-subtotal{font-size:1rem}}
 .mc-js .mc .sinjs{visibility:hidden;min-height:100svh}
 :root{--papel:#ffffff; --cemento:#ecebe7; --junta:#c9c7c0; --tinta:#17181a; --tinta-suave:#5b5d61; --naranja:#f39201; --madera:#c98a4e; --error:#b3261e; --exito:#1f6b3a; --sobre-naranja:var(--tinta); --fuente:"Familjen Grotesk",Helvetica,Arial,sans-serif; --t-portada:clamp(3.5rem,6.5vw,6.5rem); --t-titulo:clamp(2.625rem,5.4vw,5.25rem); --t-ficha:clamp(2.125rem,3.8vw,3.75rem); --t-subtitulo:clamp(1.625rem,2.6vw,2.25rem); --t-producto:1.375rem; --t-bajada:1.1875rem; --t-texto:1.0625rem; --t-dato:.9375rem; --peso-titulo:500; --peso-texto:400; --peso-fuerte:600; --tracking-titulo:-.045em; --e1:.25rem; --e2:.5rem; --e3:.75rem; --e4:1rem; --e6:1.5rem; --e8:2rem; --e12:3rem; --e16:4rem; --e21:5.25rem; --margen:clamp(1.125rem,2.8vw,2.5rem); --seccion:clamp(3.5rem,6vw,5.25rem); --junta-foto:10px; --piso:3px; --cota:1.5px; --radio:22px; --redondo:99px; --aviso:40px; --alto-boton:52px; --control:48px; --icono:20px; --toque:44px; --foto:4/5; --rapido:180ms; --viaje:240ms; --puerta:500ms; --entre:30ms; --curva:cubic-bezier(.3,.8,.3,1);}
 :root{--tinta:#12382b;--tinta-suave:#46604f;--cemento:#e9f0dc;--vivo:#cbe58e;--calido:#f6d3bb;--junta:#bccbb2}
@@ -323,6 +335,32 @@ body.mc-f .mc.mc .pie{padding-bottom:120px}}
 .mc.mc .carro .ch{padding-left:var(--e4)}
 .mc.mc .carro .cl li{grid-template-columns:80px minmax(0,1fr) auto;gap:0 var(--e3)}
 .mc.mc .carro .cf img{width:80px;height:100px}}
+.mc.mc .carro .cb{background:linear-gradient(var(--papel) 40%,transparent) 0 0/100% 48px local no-repeat,linear-gradient(transparent,var(--papel) 60%) 0 100%/100% 48px local no-repeat,linear-gradient(rgb(18 56 43/.2),transparent) 0 0/100% 14px scroll no-repeat,linear-gradient(transparent,rgb(18 56 43/.2)) 0 100%/100% 14px scroll no-repeat,var(--papel);scrollbar-width:thin;scrollbar-color:var(--tinta-suave) transparent}
+.mc.mc .carro .cp dl{margin-bottom:var(--e2)}
+.mc.mc .en-r li>*{min-width:0}
+.mc.mc .carro .en-r li{display:block}
+.mc.mc .carro .en-r b{display:block;margin-top:2px;white-space:normal}
+@media(max-width:560px){.mc.mc .carro .ch{padding:18px var(--e4) 6px}
+.mc.mc .carro .ch h2{font-size:1.375rem}
+.mc.mc .carro .ch .cerrar{width:44px;height:44px}
+.mc.mc .carro .cl li{grid-template-columns:64px minmax(0,1fr) auto;padding:10px 0}
+.mc.mc .carro .cf img{width:64px;height:76px;border-radius:12px}
+.mc.mc .carro .cn,.mc.mc .carro .cl strong{font-size:1rem}
+.mc.mc .carro .cn{padding:0}
+.mc.mc .carro .cl p{margin:0;font-size:.875rem}
+.mc.mc .carro .cq{margin-top:4px}
+.mc.mc .carro .can button{width:40px;height:40px;font-size:1.25rem}
+.mc.mc .carro .envio{margin-top:12px}
+.mc.mc .carro .envio label{margin-bottom:6px;font-size:1rem}
+.mc.mc .carro .en-c input,.mc.mc .carro .en-c .boton{height:44px;min-height:44px}
+.mc.mc .carro .en-c .boton{min-width:104px}
+.mc.mc .carro .en-r>*{margin-top:8px}
+.mc.mc .carro .en-r li{padding:10px 14px;font-size:.9375rem}
+.mc.mc .carro .cb:has(~.cp:not([hidden])){padding-bottom:14px}
+.mc.mc .carro .cp{padding-block:12px calc(12px + env(safe-area-inset-bottom))}
+.mc.mc .carro .cp .to{font-size:1.25rem}
+.mc.mc .carro .cp .boton{min-height:48px}
+.mc.mc .carro .cp small{margin-top:6px;font-size:.875rem}}
 @media(max-height:560px){.mc.mc .carro[open]{display:block;overflow-y:auto}
 .mc.mc .carro .cb{overflow:visible}}
 @media(prefers-reduced-motion:reduce){.mc.mc .carro[open],.mc.mc #carr.late i{animation:none}
