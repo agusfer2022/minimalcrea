@@ -2,15 +2,15 @@
 {const enc=document.querySelector('.enc'),pan=enc.querySelector('.panel'),bs=[...enc.querySelectorAll('[aria-controls=panel]')];
 const H=document.documentElement,chico=()=>innerWidth<861,G=()=>self.gsap&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* Una sola línea de tiempo: el panel baja como un toldo y adentro todo entra en cadena. Al cerrar, se recorre al revés y más rápido; si se toca en el medio, cambia de dirección sin saltos */
-let ab=false,tl=null;
+let ab=false,tl=null,ya0=0;
 const fin=()=>{tl?.kill();tl=null;pan.hidden=true;pan.inert=false;H.classList.remove('menu');if(self.gsap)gsap.set([pan,...pan.querySelectorAll('.m,.ca,.cm,.cats')],{clearProps:'borderBottomColor,clipPath,transform,opacity,visibility,willChange'})};
 const pon=(v,ya)=>{if(v===ab){if(!v&&ya&&tl)fin();return}ab=v;const m=chico();
   if(v&&pan.hidden){const r=enc.getBoundingClientRect();enc.style.setProperty('--at',Math.max(0,Math.round(r.top))+'px');enc.style.setProperty('--pt',Math.round(Math.max(0,r.top)+r.height)+'px')}
-  if(v){pan.hidden=false;H.classList.add('menu')}pan.inert=!v;enc.classList.toggle('osc',v);v&&m?self.Suave?.stop():self.Suave?.start();
+  if(v){ya0=scrollY;pan.hidden=false;H.classList.add('menu')}pan.inert=!v;enc.classList.toggle('osc',v);v&&m?self.Suave?.stop():self.Suave?.start();
   bs.forEach(b=>b.setAttribute('aria-expanded',v));enc.querySelector('.abre').setAttribute('aria-label',v?'Cerrar menú':'Menú');
   if(ya||!G()){if(!v)fin();return}
   if(v&&tl)return void tl.timeScale(1).play();
-  if(!v)return tl?void tl.timeScale(1.7).reverse():fin();
+  if(!v)return tl&&tl.time()>0?void tl.timeScale(1.7).reverse():fin();
   const L=[...pan.querySelectorAll(m?'.m,.ca,.cm':'.ca')].filter(x=>x.offsetParent);
   tl=gsap.timeline({onReverseComplete:fin}).fromTo(pan,{clipPath:'inset(0% 0% 100% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:m?.75:.6,ease:'power3.inOut'},0)
     .fromTo(L,{y:m?36:28,autoAlpha:0},{y:0,autoAlpha:1,duration:.7,ease:'power3.out',stagger:{each:.045}},m?.24:.18);
@@ -26,7 +26,7 @@ if(!e.shiftKey&&f===b)ir(L[0]);else if(!e.shiftKey&&f===L.at(-1))ir(b.nextElemen
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ab){pon(false);bs.find(b=>b.offsetParent)?.focus({preventScroll:true})}});
 document.addEventListener('click',e=>{if(!enc.contains(e.target)||e.target.closest('.panel a'))pon(false)});
 /* Bajar la página cierra el panel en la computadora. Nada queda trabado al volver con el botón del navegador o al girar el teléfono */
-addEventListener('scroll',()=>{if(ab&&innerWidth>860)pon(false)},{passive:true});
+addEventListener('scroll',()=>{if(ab&&innerWidth>860&&Math.abs(scrollY-ya0)>120)pon(false)},{passive:true});
 addEventListener('resize',()=>{if(ab&&innerWidth>860&&H.scrollWidth)pon(false,true)});
 addEventListener('pageshow',e=>{if(!e.persisted)return;pon(false,true);document.querySelectorAll('dialog[open]').forEach(d=>d.close());H.classList.remove('trabada');self.Suave?.start()});
 enc.addEventListener('focusout',e=>{if(e.relatedTarget&&!enc.contains(e.relatedTarget))pon(false)})}
