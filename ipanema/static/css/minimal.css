@@ -26,6 +26,7 @@ html:has(.mc){scroll-padding-top:96px}
 .mc.mc .pag-t{max-width:68ch}.mc.mc .pag-t :where(p,ul,ol,h2,h3){margin:0 0 var(--e4)}.mc.mc .pag-t img{max-width:100%;height:auto}
 .mc.mc .pag-b{display:flex;flex-wrap:wrap;gap:var(--e3);margin-top:var(--e6)}
 .mc.mc .pag-q{max-width:520px;margin-top:var(--e6)}.mc.mc .pag-q label{display:block;font-weight:600;margin-bottom:var(--e2)}
+.mc.mc .carro .cp dl{margin-bottom:var(--e3)}
 .mc.mc .cm-f{margin:0 0 var(--e3);padding:12px 16px;border-radius:16px;background:var(--calido);font-weight:600}
 .mc.mc .sig{padding-block:0 var(--seccion)}.mc.mc .sig h2{font-size:var(--t-subtitulo);margin-bottom:var(--e4)}
 .mc.mc .sig ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e3)}
