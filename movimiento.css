@@ -3,7 +3,7 @@
 .listones i{background:var(--madera);transform-origin:50% 0;border-bottom:2px solid var(--tinta);animation:liston var(--puerta) var(--curva) calc(var(--n)*var(--entre) + var(--espera,0ms)) both paused}
 .listones.va i{animation-play-state:running}
 @keyframes liston{to{transform:scaleY(0)}}
-.panel:not([hidden]){animation:cortina .6s cubic-bezier(.7,0,.15,1)}@keyframes cortina{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes cortina{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 .nueva{animation:sube var(--viaje) var(--curva)}@keyframes sube{from{opacity:0;transform:translateY(24px)}}
 /* Solo viaja la foto. La página cambia al instante: si se fundiera entera, no se podría tocar nada mientras dura */
 :root{view-transition-name:none}
@@ -20,7 +20,7 @@
 /* Abrir es correr una puerta, no fundir dos fotos */
 .port .foto .ab,.pu img+img:not(.lo),.pre-l .foto img+img{opacity:1;clip-path:inset(0 100% 0 0);transition:clip-path .75s cubic-bezier(.7,0,.2,1)}
 .op .foto .ab,.pu.op img+img:not(.lo),.pre-l .abre .foto img+img,.pre-l .tarjeta:focus-visible img+img{clip-path:inset(0)}@media(hover:hover){.pre-l .tarjeta:hover img+img{clip-path:inset(0)}}
-.panel:not([hidden])>*{animation:sube .7s cubic-bezier(.2,.9,.2,1) .22s both}.panel>:nth-child(2){animation-delay:.28s!important}.panel>:nth-child(3){animation-delay:.34s!important}.panel>:nth-child(4){animation-delay:.4s!important}.panel>:nth-child(n+5){animation-delay:.46s!important}
+
 /* Ilustraciones: cada pieza cae en su lugar cuando la escena entra en pantalla */
 .anima [data-iso] .iz,.anima [data-iso] .il,.anima [data-iso] .ic{opacity:0;transform:translateY(-34px)}.anima [data-iso] .il{transform:translateY(-14px)}
 .anima .va .iz,.anima .va .il,.anima .va .ic{opacity:1;transform:none;transition:transform .9s cubic-bezier(.2,1.25,.4,1) calc(var(--n,3)*85ms),opacity .35s calc(var(--n,3)*85ms)}.anima .va .il{transition-delay:calc(420ms + var(--k)*38ms)}.anima .va .fant .iz,.anima .va .fant .il{transition-duration:.6s}

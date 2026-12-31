@@ -39,6 +39,7 @@
   --redondo:99px;         /* botones y fichas */
 
   /* Control */
+  --aviso:40px;           /* franja de arriba; 0 cuando se cierra */
   --alto-boton:52px;     /* botón principal y campos */
   --control:48px;         /* fichas, flechas, cerrar y otros controles */
   --icono:20px;           /* todos los íconos de control, con línea de 2 */
