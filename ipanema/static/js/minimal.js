@@ -105,6 +105,10 @@ addEventListener('resize',()=>{if(ab&&innerWidth>860&&H.scrollWidth)pon(false,tr
 addEventListener('pageshow',e=>{if(!e.persisted)return;pon(false,true);document.querySelectorAll('dialog[open]').forEach(d=>d.close());H.classList.remove('mc-trabada');self.Suave?.start()});
 enc.addEventListener('focusout',e=>{if(e.relatedTarget&&!enc.contains(e.relatedTarget))pon(false)})}}
 
+/* El encabezado se achica apenas se empieza a bajar y vuelve a su alto al llegar arriba */
+{const H=document.documentElement,av=document.querySelector('.aviso'),ve=()=>{if(H.classList.contains('mc-menu')||H.classList.contains('mc-trabada'))return;H.classList.toggle('mc-angosto',scrollY>(av?.offsetHeight||0)+36)};addEventListener('scroll',ve,{passive:true});ve();
+new MutationObserver(()=>ve()).observe(H,{attributeFilter:['class']})}
+
 /* Pausar o activar las animaciones de todo el sitio */
 {const B=document.querySelectorAll('[data-calma]');B.forEach(b=>{b.textContent=self.Calma?.si?'Activar animaciones':'Pausar animaciones';b.addEventListener('click',()=>self.Calma?.cambia())})}
 

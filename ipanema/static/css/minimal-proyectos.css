@@ -31,13 +31,13 @@
 .mc.mc .pj p{font-size:var(--t-bajada);max-width:34ch;margin:var(--e4) 0 var(--e6)}
 .mc.mc .pj:nth-child(2){background:var(--cemento)}
 .mc.mc .pj:nth-child(3){background:var(--tinta);color:var(--papel)}
-.mc.mc .pj:nth-child(3) .boton{--lleno:var(--papel)}
+.mc.mc .pj:nth-child(3) .boton{--lleno:var(--papel);--sobre-lleno:var(--tinta)}
 @media(hover:hover){.mc.mc .pj:nth-child(3) .boton:hover{color:var(--tinta)}}
 .mc.mc .pj:nth-child(4){background:var(--vivo)}
 .mc.mc .tuyo{background:var(--naranja);display:grid;grid-template-columns:minmax(0,1.200fr) minmax(0,1fr);align-items:center;gap:var(--e8);padding-block:var(--seccion)}
 .mc.mc .tuyo h2{font-size:max(var(--t-titulo),min(7vw,7rem));line-height:.92}
 .mc.mc .tuyo p{font-size:var(--t-bajada);margin:var(--e4) 0 var(--e6)}
-.mc.mc .tuyo .boton,.mc.mc .donde .boton{background:var(--tinta);color:var(--papel);--lleno:var(--papel)}
+.mc.mc .tuyo .boton,.mc.mc .donde .boton{background:var(--tinta);color:var(--papel);--lleno:var(--papel);--sobre-lleno:var(--tinta)}
 @media(hover:hover){.mc.mc .tuyo .boton:hover,.mc.mc .donde .boton:hover{color:var(--tinta)}}
 .mc.mc .tuyo .iso{max-height:520px}
 .mc.mc .combi .gri:has(>:only-child){grid-template-columns:minmax(0,440px)}
@@ -101,7 +101,7 @@
 .mc.mc .est-c{background:var(--naranja);--to1:var(--naranja);--to2:var(--calido);display:grid;grid-template-columns:minmax(0,1.400fr) minmax(0,1fr);gap:var(--e8);align-items:center;padding-block:clamp(24px,5vw,72px)}
 .mc.mc .est-c h1{font-size:max(var(--t-titulo),min(7vw,7rem));line-height:.92}
 .mc.mc .est-c p{font-size:var(--t-bajada);max-width:46ch;margin:var(--e6) 0}
-.mc.mc .est-c .boton{background:var(--tinta);color:var(--papel);--lleno:var(--papel)}
+.mc.mc .est-c .boton{background:var(--tinta);color:var(--papel);--lleno:var(--papel);--sobre-lleno:var(--tinta)}
 @media(hover:hover){.mc.mc .est-c .boton:hover{color:var(--tinta)}}
 .mc.mc .est-c .iso{max-height:560px}
 .mc.mc .mat-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--junta-foto)}

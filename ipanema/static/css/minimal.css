@@ -27,9 +27,10 @@ main:has(.mc){padding:0!important;margin:0!important;max-width:none!important}
 .mc.mc .boton{overflow:hidden;-webkit-tap-highlight-color:transparent}
 .mc.mc .boton::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--lleno,var(--tinta));transform:translateY(101%);border-radius:50% 50% 0 0/40% 40% 0 0;transition:transform .55s cubic-bezier(.2,.9,.2,1),border-radius .55s}
 .mc.mc .boton:active{transform:scale(.94);transition-duration:.12s}
-.mc.mc .boton:hover{color:var(--papel)}
-@media(hover:hover){.mc.mc .boton:hover::before{transform:none;border-radius:0}}
-@media(hover:none){.mc.mc .boton:hover{color:var(--sobre-naranja)}}
+@media(hover:hover){.mc.mc .boton.boton:not([disabled]):hover{color:var(--sobre-lleno,var(--papel))}
+.mc.mc .boton:not([disabled]):hover::before{transform:none;border-radius:0}}
+.mc.mc .carro .cp .boton,.mc.mc .proc .boton,.mc.mc .hecho .boton,.mc.mc .res.si .boton{--lleno:var(--papel);--sobre-lleno:var(--tinta)}
+.mc.mc .hero .boton{--lleno:var(--vivo);--sobre-lleno:var(--tinta)}
 .mc.mc .boton.segundo{background:var(--cemento);color:var(--tinta)}
 .mc.mc .boton[disabled]{background:var(--cemento);color:var(--tinta-suave);cursor:not-allowed}
 .mc.mc .tarjeta{display:block;color:inherit;text-decoration:none}
@@ -141,7 +142,7 @@ main:has(.mc){padding:0!important;margin:0!important;max-width:none!important}
 .mc.mc .pie :focus-visible{outline-color:var(--naranja)}
 .mc.mc .pl{grid-column:1/-1;display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:var(--e6);padding-bottom:var(--e12);border-bottom:1px solid color-mix(in srgb,var(--papel) 25%,transparent)}
 .mc.mc .pl h2{font-size:max(var(--t-titulo),min(7vw,7rem));max-width:11ch}
-.mc.mc .pl .boton{--lleno:var(--papel)}
+.mc.mc .pl .boton{--lleno:var(--papel);--sobre-lleno:var(--tinta)}
 @media(hover:hover){.mc.mc .pl .boton:hover{color:var(--tinta)}}
 .mc.mc .pie b{display:block;font-weight:600;color:var(--vivo);margin-bottom:var(--e1)}
 .mc.mc .pie p{margin:0}
@@ -328,10 +329,14 @@ body.mc-f .mc.mc .pie{padding-bottom:120px}}
 .mc.mc .aviso :focus-visible{outline-offset:-4px}
 .mc.mc .aviso p{margin:0}
 .mc.mc .aviso a{color:var(--naranja);font-weight:600;display:flex;align-items:center;min-height:40px;text-underline-offset:4px}
-.mc.mc .enc,.mc.mc .enc.enc{position:sticky;top:0;z-index:20;background:var(--papel);display:flex;align-items:center;gap:var(--e6);height:88px;padding:0 var(--margen)}
+:root{--alto-enc:88px;--enc:88px;--logo:62px}
+.mc-angosto{--enc:56px;--logo:38px}
+@media(max-width:860px){:root{--alto-enc:72px;--enc:72px;--logo:50px}
+.mc-angosto{--enc:52px;--logo:34px}}
+.mc.mc .enc,.mc.mc .enc.enc{position:sticky;top:0;z-index:20;background:var(--papel);display:flex;align-items:center;gap:var(--e6);height:var(--enc);margin-bottom:calc(var(--alto-enc) - var(--enc));padding:0 var(--margen)}
 .mc.mc .enc::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--junta)}
 .mc.mc .enc .marca{display:block;flex:none}
-.mc.mc .enc img.logo{height:62px;width:auto;display:block}
+.mc.mc .enc img.logo{height:var(--logo);transition:height .35s cubic-bezier(.3,.8,.3,1);width:auto;display:block}
 .mc.mc .enc nav{margin-left:auto;display:flex;align-items:center;gap:var(--e6)}
 .mc.mc .enc nav a,.mc.mc .enc nav button{position:relative;display:flex;align-items:center;min-height:var(--toque);border:0;padding:0;background:none;color:inherit;font:500 var(--t-texto)/1.2 var(--fuente);text-decoration:none;cursor:pointer;white-space:nowrap}
 .mc.mc .enc nav .d:not(.cot)::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:3px;background:var(--naranja);transform:scaleX(0);transform-origin:100% 0;transition:transform .5s cubic-bezier(.2,.9,.2,1)}
@@ -371,16 +376,19 @@ body.mc-f .mc.mc .pie{padding-bottom:120px}}
 .mc-menu .mc.mc .enc nav .d[aria-current]:not([aria-expanded=true])::after{transform:scaleX(0)}
 .mc.mc .ofer p{margin:0 0 var(--e4);color:#d5e2cf;line-height:1.35}
 .mc.mc .ofer .boton{background:var(--papel);color:var(--tinta)}
+.mc.mc .panel .boton{--lleno:var(--vivo);--sobre-lleno:var(--tinta)}
 .mc.mc .panel :focus-visible{outline-color:var(--naranja);outline-offset:2px}
-.mc.mc .enc{transition:background-color .35s,color .35s}
+.mc.mc .enc{transition:background-color .35s,color .35s,height .35s cubic-bezier(.3,.8,.3,1),margin-bottom .35s cubic-bezier(.3,.8,.3,1)}
+.mc-angosto .mc.mc .enc nav .cot.cot{min-height:40px}
+@media(prefers-reduced-motion:reduce){.mc.mc .enc,.mc.mc .enc img.logo{transition:none}}
 .mc.mc .enc.osc.osc{background:var(--tinta);color:var(--papel)}
 .mc.mc .enc.osc::after{background:none}
+.mc.mc .enc.osc nav .cot.cot:hover{background:var(--vivo);color:var(--tinta)}
 @media(max-width:860px){.mc-menu .mc.mc .aviso button{visibility:hidden}
 .mc.mc .aviso{gap:var(--e2)}
 .mc.mc .aviso a{flex:1;white-space:nowrap}
 .mc.mc .aviso p{display:none}
-.mc.mc .enc,.mc.mc .enc.enc{height:72px}
-.mc.mc .enc img.logo{height:50px}
+.mc-angosto .mc.mc .enc .abre.abre{width:44px;height:44px}
 .mc.mc .enc nav{gap:var(--e1)}
 .mc.mc .enc nav .d.d{display:none}
 .mc.mc .enc nav #lupa{margin:0}
@@ -424,7 +432,7 @@ body.mc-f .mc.mc .pie{padding-bottom:120px}}
 .mc.mc .busca::backdrop{background:rgb(8 14 12/.6);animation:ap .25s}
 .mc.mc .busca.sale::backdrop{opacity:0;transition:opacity .2s}
 @keyframes ap{from{opacity:0}}
-.mc.mc .busca form{flex:none;display:flex;align-items:center;gap:var(--e2);height:88px;padding:0 var(--margen)}
+.mc.mc .busca form{flex:none;display:flex;align-items:center;gap:var(--e2);height:max(var(--enc),68px);padding:0 var(--margen)}
 .mc.mc .bc{flex:1;min-width:0;display:flex;align-items:center;height:var(--alto-boton);padding:0 4px;border-radius:99px;background:var(--cemento);box-shadow:inset 0 0 0 2px var(--tinta)}
 .mc.mc .bc .ico{flex:none;border:0;border-radius:50%;padding:0;background:none;color:inherit;cursor:pointer}
 .mc.mc .bc .ico[hidden]{display:none!important}
@@ -470,8 +478,7 @@ body.mc-f .mc.mc .pie{padding-bottom:120px}}
 @media(min-width:861px){.mc.mc #br .sg{display:flex;flex-wrap:wrap;gap:0 var(--e6)}
 .mc.mc #br .sg button{width:auto}}
 @media(max-width:860px){.mc.mc .busca{height:calc(100lvh - var(--arriba,0px));max-height:none;border-radius:0}
-.mc.mc .busca form{height:72px}
-.mc.mc .bp{flex:none;height:calc(var(--alto,100dvh) - var(--arriba,0px) - 72px)}
+.mc.mc .bp{flex:none;height:calc(var(--alto,100dvh) - var(--arriba,0px) - max(var(--enc),68px))}
 .mc.mc .bz .boton{width:100%}}
 @media(prefers-reduced-motion:reduce){.mc.mc .busca::backdrop,.mc.mc .bp{animation:none}}
 .mc.mc .bu{flex:none;width:22px;height:22px;margin:0 var(--e1) 0 14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
