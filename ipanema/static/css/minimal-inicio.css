@@ -21,6 +21,16 @@ html:has(.mc){scroll-padding-top:96px;scroll-behavior:smooth}
 .mc.mc .hb{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:var(--e4) var(--e8);margin-top:var(--e4)}
 .mc.mc .hb p{margin:0;font-size:var(--t-bajada);max-width:44ch}
 .mc.mc .hb div{display:flex;flex-wrap:wrap;gap:var(--e2)}
+.mc.mc .hero{touch-action:pan-y pinch-zoom}
+.mc.mc .pans,.mc.mc .hero h1,.mc.mc .hb{user-select:none;-webkit-user-select:none}
+@media(hover:hover){.mc.mc .hero{cursor:grab}
+.mc.mc .hero.desliza,.mc.mc .hero.desliza *{cursor:grabbing}}
+.mc.mc .hpu{display:flex;margin:var(--e2) 0 -14px -6px}
+.mc.mc .hpu button{width:48px;height:44px;padding:0 6px;border:0;background:none;cursor:pointer;display:grid;align-items:center}
+.mc.mc .hpu i{height:4px;border-radius:4px;background:#fff;opacity:.55;transition:opacity .3s,height .3s,background-color .3s}
+.mc.mc .hpu [aria-current] i{height:6px;opacity:1;background:var(--naranja)}
+@media(hover:hover){.mc.mc .hpu button:hover i{opacity:1}}
+@media(prefers-reduced-motion:reduce){.mc.mc .hpu i{transition:none}}
 .mc.mc .boton.claro{background:#fff;color:var(--tinta)}
 .mc.mc .hero :focus-visible{outline-color:var(--naranja)}
 .mc.mc .cinta{overflow-x:clip;overflow-y:visible;--to1:var(--naranja);--to2:var(--calido);background:var(--naranja);color:var(--tinta);position:relative}
