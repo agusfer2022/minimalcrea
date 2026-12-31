@@ -16,6 +16,7 @@
   --fuente:"Familjen Grotesk",Helvetica,Arial,sans-serif;
   --t-portada:clamp(3.5rem,6.5vw,6.5rem);
   --t-titulo:clamp(2.625rem,5.4vw,5.25rem);
+  --t-ficha:clamp(2.125rem,3.8vw,3.75rem);  /* título de ficha y cotizador */
   --t-subtitulo:clamp(1.625rem,2.6vw,2.25rem);
   --t-producto:1.375rem;
   --t-bajada:1.1875rem;
@@ -38,7 +39,9 @@
   --redondo:99px;         /* botones y fichas */
 
   /* Control */
-  --alto-boton:54px;
+  --alto-boton:52px;     /* botón principal y campos */
+  --control:48px;         /* fichas, flechas, cerrar y otros controles */
+  --icono:20px;           /* todos los íconos de control, con línea de 2 */
   --toque:44px;
 
   /* Foto */
@@ -56,3 +59,4 @@
 /* Ilustraciones */
 :root{--i-piso:#e9dfcf;--i-pared:#fbf6ec;--i-marco:#fff;--i-vidrio:#bfe0ea;--i-hierro:#24272b;--i-madera:#d08a45;--i-aire:#fff;--i-maceta:#c65f3a;--i-acento:var(--naranja);--i-caja:#b9b2a5;--i-caja2:#8f897d;--i-papel:#fff}
 @media (prefers-reduced-motion:reduce){:root{--rapido:0ms;--viaje:0ms;--puerta:0ms;--entre:0ms}}
+@media(max-width:860px){:root{--control:44px;--alto-boton:50px}}

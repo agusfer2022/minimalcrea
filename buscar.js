@@ -54,34 +54,58 @@ const filtra=({T,O},l)=>{let ju=[];
       else if(f.k==='of'){if(!x.p.antes)ok=false}else if(f.k==='max'||f.k==='min'){V=V.filter(v=>f.k==='min'?v.precio>=f.v:v.precio<=f.v&&v.precio>=(f.min||0));if(!V.length)ok=false}
       else if(f.k==='cm'){if(libre)nota='Lo hacemos a tu medida';else if(!x.F.anchoMin){duda=1;nota='Preguntanos si entra'}else if(x.F.anchoMin<=f.v)nota=`Entra en ${f.v} cm`;else ok=false}}
     if(ok)ju.push({...x,V,nota,duda,s:l.w.map(w=>punto(x,w))})}
-  if(l.w.length){const todas=ju.filter(x=>x.s.every(Boolean));ju=todas.length?todas:ju.filter(x=>x.s.some(s=>s>1))}
+  if(l.w.length){const todas=ju.filter(x=>x.s.every(Boolean));ju=todas.length?todas:ju.filter(x=>x.s.some(s=>s>1));
+    /* Si la palabra está en el nombre de algún mueble, no se mezclan otros de la misma línea */
+    l.w.forEach((_,i)=>{if(ju.some(x=>x.s[i]>5))ju=ju.filter(x=>x.s[i]>2)})}
   const suma=x=>x.s.reduce((a,b)=>a+b,0),min=x=>x.V.length?Math.min(...x.V.map(v=>v.precio)):9e9,bar=l.f.some(f=>f.k==='bar');
   if(bar)ju=ju.filter(x=>x.V.length);ju.sort((a,b)=>a.duda-b.duda||(bar?min(a)-min(b):0)||suma(b)-suma(a)||(l.f.some(f=>f.k==='cm')&&!l.w.length?(a.p.camino==='proyecto')-(b.p.camino==='proyecto'):0)||a.i-b.i);
   const obras=l.w.length?O.map(x=>({o:x.o,s:l.w.filter(w=>x.c.some(y=>y.startsWith(w.slice(0,6)))).length})).filter(x=>x.s).sort((a,b)=>b.s-a.s).slice(0,2):[];
   return{ju,obras}};
 const foto=x=>{const o=x.V.length&&x.V.length<x.p.variantes.length?x.V[0].opciones:null;return(o&&x.F.fotos.find(f=>f.si&&Object.entries(f.si).every(([k,v])=>o[k]===v))||x.F.fotos[0]).src};
 const FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg>',X='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
-const EJ=['Algo para mis plantas','Mesa blanca hasta $100.000','Tengo 40 cm','Tapar el aire','Comer afuera'],SUMA=['en blanco','en negro','de eucalipto','en oferta','hasta $200.000','más barato'];
-let orden=0;
-const ve=()=>carga().then(B=>{const s=q.value,l=lee(s),nada=!s.trim(),{ju,obras}=!nada&&!l.f.length&&!l.w.length?{ju:[],obras:[]}:filtra(B,l);
-  $('bk').innerHTML=l.f.map((f,i)=>`<button type="button" data-de="${f.de}" data-a="${f.a}"><span class="oculto">Quitar: </span>${DICE[f.k](f)}${X}</button>`).join('');
-  /* Ideas: al principio, ejemplos. Después, cómo afinar lo que ya se ve */
-  let id=EJ;if(!nada){id=[];if(ju.length>2)for(const y of SUMA){const m=lee(s.trim()+' '+y);if(m.f.length<=l.f.length||new Set(m.f.map(f=>f.k+(f.g||''))).size<m.f.length)continue;const n=filtra(B,m).ju.length;if(y==='más barato'?ju.length>3:n&&n<ju.length)id.push(y);if(id.length>3)break}}
-  $('ideas').innerHTML=id.map(t=>`<button type="button"${nada?'':' data-suma'}>${nada?'':'<span aria-hidden="true">+ </span>'}${t}</button>`).join('');$('ideas').hidden=!id.length;
-  const otros=()=>$('bo').querySelector('ul');
-  const cuenta=()=>$('bn').innerHTML=nada?'Todos los productos':(l.mal.length?`Buscamos <b>${l.mal.map(esc).join(', ')}</b>. `:'')+(ju.length?ju.length+(ju.length===1?' producto':' productos'):otros()?'Encontramos esto:':'No encontramos un mueble así.');
-  $('bl').innerHTML=ju.map((x,n)=>{const{p,V}=x,m=V.map(v=>v.precio),d=new Set(m).size>1,o=V.length&&V.length<p.variantes.length?V[0].opciones:null;return`<li style="--n:${n}"><a href="${base}#${p.id}"${o?` data-op="${esc(JSON.stringify({id:p.id,op:o}))}"`:''}><img src="${foto(x)}" alt="" loading="lazy"><span><b>${esc(p.nombre)}</b>${m.length?(d?'desde ':'')+pesos(Math.min(...m))+(p.antes?` <s><span class="oculto">antes </span>${pesos(p.antes)}</s>`:''):'A cotizar'}${x.nota?`<em>${x.nota}</em>`:''}</span></a></li>`}).join('');
-  const pr=l.w.concat(pl(s).split(/[^a-z]+/).filter(w=>w.length>3)),d=nada?[]:DUDA.filter(x=>pr.some(w=>x[2].test(w))).slice(0,2),ir=nada?[]:IR.filter(x=>pr.some(w=>x[2].test(w)));
-  $('bo').innerHTML=(obras.length||d.length||ir.length?`${ju.length?'<h3>También te puede servir</h3>':''}<ul>${obras.map(({o})=>`<li><a href="${PRO}#${o.id}"><img src="${o.fotos[0]}" alt="" loading="lazy"><span><b>${esc(o.nombre)}</b>Proyecto</span></a></li>`).join('')}${d.map(x=>`<li><a href="${INI}#${x[0]}"><i aria-hidden="true">?</i><span><b>${x[1]}</b>Pregunta</span></a></li>`).join('')}${ir.map(x=>`<li><a href="${x[1]}"><i>${FL}</i><span><b>${x[0]}</b></span></a></li>`).join('')}</ul>`:'')+(!ju.length&&!d.length&&!ir.length?`<div class="bz"><p>Si no está, lo podemos diseñar para tu balcón.</p><a class="boton" href="${PRO}#cotizar">Cotizar a medida</a><a class="boton segundo" target="_blank" rel="noopener" href="${wa(`Hola, busco esto para mi balcón: ${s.trim()}`)}">Preguntar por WhatsApp</a></div>`:'');cuenta();
-}).catch(e=>{console.error(e);L=null;$('bn').textContent='No pudimos cargar los productos. Probá de nuevo.'});
-const pon=t=>{q.value=t;q.focus();ve();D.scrollTop=0};
-$('lupa').addEventListener('click',()=>{D.showModal();q.focus();ve();document.documentElement.classList.add('trabada');self.Suave?.stop()});
-D.addEventListener('close',()=>{document.documentElement.classList.remove('trabada');self.Suave?.start()});
-q.addEventListener('input',()=>{clearTimeout(orden);orden=setTimeout(ve,90)});
-$('ideas').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pon('suma'in b.dataset?q.value.trim()+' '+b.lastChild.textContent:b.textContent)});
-$('bk').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pon((q.value.slice(0,b.dataset.de)+' '+q.value.slice(b.dataset.a)).replace(/\s+/g,' ').trim())});
-/* Flechas para recorrer los resultados. Enter abre el primero */
-D.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();D.close();return}const A=[...D.querySelectorAll('li a')],i=A.indexOf(document.activeElement);
-  if(e.key==='Enter'&&e.target===q){e.preventDefault();clearTimeout(orden);if(q.value.trim())ve().then(()=>D.querySelector('#bl a,#bo a')?.click())}
-  else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&(i>-1||e.target===q)){e.preventDefault();const k=i+(e.key==='ArrowDown'?1:-1);k<0?q.focus():A[Math.min(k,A.length-1)]?.focus()}});
-D.addEventListener('click',e=>{const a=e.target.closest('a');if(a?.dataset.op)try{sessionStorage.setItem('elige',a.dataset.op)}catch{}if(e.target===D||a)D.close()})}
+const EJ=['Algo para mis plantas','Tapar el aire','Comer afuera','Guardar cosas','Tengo 40 cm','Mesa blanca'],VEN=['barra-minimal','divisor-de-balcones-jardin-vertical','banqueta-minimal','set-barra-y-banquetas'],
+/* Frases que completan lo que se está escribiendo */
+FR=['mesa blanca','mesa negra','mesa plegable','mesa ratona','mesa para la compu','mesas en oferta','barra de pino','barra de eucalipto','banqueta con respaldo','banco para guardar','banco para tapar el aire','divisor para plantas','divisor sin perforar','privacidad con los vecinos','mueble para escobas','mueble para herramientas','guardar cosas','puertas para el lavarropas','puertas para el termotanque','cerramiento a medida','estantería para plantas','silla negra','silla blanca','comer afuera','trabajar en el balcón','tapar el aire','tapar el termotanque','mueble a medida','plantas y jardín vertical','ofertas en mesas y sillas'],
+SUMA=['en blanco','en negro','de eucalipto','en oferta','hasta $200.000','más barato'];
+
+const LU='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500L21 21"/></svg>',RE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.600-5.900L4 8.500M4 4v4.500h4.500M12 8v4.500l3 1.800"/></svg>',IZ='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 18L7 7M7 15V7h8"/></svg>';
+let orden=0,vez=0;
+/* Lo último que buscó, guardado solo en este navegador */
+const ult=()=>{try{const v=JSON.parse(localStorage.getItem('busquedas'));return Array.isArray(v)?v.filter(x=>typeof x==='string').slice(0,3):[]}catch{return[]}},anota=()=>{const s=q.value.trim();if(s.length<3)return;try{localStorage.setItem('busquedas',JSON.stringify([s,...ult().filter(x=>pl(x)!==pl(s))].slice(0,3)))}catch{}};
+const marca=(n,W)=>n.split(/(\s+)/).map(p=>{const r=pl(p).replace(/[^a-z0-9ñ]/g,''),w=W.filter(w=>r.startsWith(w)).sort((a,b)=>b.length-a.length)[0];return w?`<mark>${esc(p.slice(0,w.length))}</mark>${esc(p.slice(w.length))}`:esc(p)}).join('');
+const fila=(x,W=[])=>{const{p,V}=x,m=V.map(v=>v.precio),d=new Set(m).size>1,o=V.length&&V.length<p.variantes.length?V[0].opciones:null;return`<li><a href="${base}#${p.id}"${o?` data-op="${esc(JSON.stringify({id:p.id,op:o}))}"`:''}><img src="${foto(x)}" alt="" width="64" height="64"><span><b>${marca(p.nombre,W)}</b>${m.length?(d?'desde ':'')+pesos(Math.min(...m))+(p.antes?` <s><span class="oculto">antes </span>${pesos(p.antes)}</s>`:''):'A cotizar'}${x.nota?`<em>${x.nota}</em>`:''}</span></a></li>`};
+/* Al abrir, antes de escribir: lo último buscado, ideas y los más vendidos */
+const empieza=B=>{const U=ult();$('bi').innerHTML=(U.length?`<div class="bt"><h3>Buscaste hace poco</h3><button type="button" id="bb">Borrar</button></div><ul class="sg">${U.map(x=>`<li><button type="button" data-q="${esc(x)}">${RE}<span>${esc(x)}</span>${IZ}</button></li>`).join('')}</ul>`:'')+`<h3>¿Qué necesitás?</h3><div class="bf ab">${EJ.map(x=>`<button type="button" data-q="${x}">${x}</button>`).join('')}</div><h3>Lo que más se vende</h3><ul>${VEN.map(i=>B.T.find(x=>x.p.id===i)).map(x=>fila({...x,V:x.p.variantes})).join('')}</ul>`};
+const ve=()=>{const yo=++vez;return carga().then(B=>{if(yo!==vez)return;const s=q.value,l=lee(s),nada=!s.trim();$('bx').hidden=!s;$('bi').hidden=!nada;$('br').hidden=nada;if(nada){empieza(B);$('bn').textContent='';return}
+  let{ju,obras}=!l.f.length&&!l.w.length?{ju:[],obras:[]}:filtra(B,l),W=pl(s).split(/[^a-z0-9ñ]+/).filter(w=>w&&!VACIAS.has(w)),ya=pl(s).trim().split(/\s+/);
+  /* Con una o dos letras ya se muestran los muebles que empiezan así */
+  if(!ju.length&&ya.at(-1).length<4&&!/\s$/.test(s)){ju=B.T.filter(x=>ya.every(w=>pal(x.p.nombre).some(n=>n.startsWith(w)))).map(x=>({...x,V:x.p.variantes}));W.push(ya.at(-1))}
+  const fr=FR.filter(x=>{const y=pl(x).split(' ');return pl(x)!==pl(s).trim()&&ya.every((w,i)=>i<ya.length-1?y.includes(w):y.some(z=>z.startsWith(w)))}).sort((a,b)=>pl(b).startsWith(pl(s).trim())-pl(a).startsWith(pl(s).trim())).slice(0,ju.length?2:4);
+  $('bs').innerHTML=fr.map(x=>`<li><button type="button" data-q="${x}">${LU}<span>${x.split(' ').map(p=>{const w=ya.filter(w=>pl(p).startsWith(w)).sort((a,b)=>b.length-a.length)[0];return w?p.slice(0,w.length)+(p.length>w.length?`<b>${p.slice(w.length)}</b>`:''):`<b>${p}</b>`}).join(' ')}</span>${IZ}</button></li>`).join('');
+  /* Una sola fila de filtros: primero lo que se entendió, que se puede quitar, y después cómo afinar */
+  const id=[];if(ju.length>2)for(const y of SUMA){const m=lee(s.trim()+' '+y);if(m.f.length<=l.f.length||new Set(m.f.map(f=>f.k+(f.g||''))).size<m.f.length)continue;const n=filtra(B,m).ju.length;if(y==='más barato'?ju.length>3:n&&n<ju.length)id.push(y);if(id.length>3)break}
+  $('bf').innerHTML=l.f.map(f=>`<button type="button" class="si" data-de="${f.de}" data-a="${f.a}"><span class="oculto">Quitar: </span>${DICE[f.k](f)}${X}</button>`).join('')+id.map(y=>`<button type="button" data-suma="${y}"><span aria-hidden="true">+</span>${y}</button>`).join('');$('bf').scrollLeft=0;
+  $('bl').innerHTML=ju.map(x=>fila(x,W)).join('');
+  const pr=l.w.concat(pl(s).split(/[^a-z]+/).filter(w=>w.length>3)),d=DUDA.filter(x=>pr.some(w=>x[2].test(w))).slice(0,2),ir=IR.filter(x=>pr.some(w=>x[2].test(w))),sigue=fr.length&&!ju.length,mas=obras.length||d.length||ir.length;
+  $('bn').innerHTML=(l.mal.length&&ju.length?`Mostramos <b>${l.mal.map(esc).join(' ')}</b>. `:'')+(ju.length?ju.length+(ju.length===1?' producto':' productos'):mas?'Encontramos esto':sigue?'Seguí escribiendo o elegí una idea':'No encontramos un mueble así');
+  $('bo').innerHTML=(mas?`${ju.length?'<h3>También te puede servir</h3>':''}<ul>${obras.map(({o})=>`<li><a href="${PRO}#${o.id}"><img src="${o.fotos[0]}" alt="" width="64" height="64"><span><b>${esc(o.nombre)}</b>Proyecto</span></a></li>`).join('')}${d.map(x=>`<li><a href="${INI}#${x[0]}"><i aria-hidden="true">?</i><span><b>${x[1]}</b>Pregunta</span></a></li>`).join('')}${ir.map(x=>`<li><a href="${x[1]}"><i>${FL}</i><span><b>${x[0]}</b></span></a></li>`).join('')}</ul>`:'')+(!ju.length&&!mas&&!sigue?`<p>Lo podemos diseñar para tu balcón.</p><div class="bz"><a class="boton" href="${PRO}#cotizar">Cotizar a medida</a><a class="boton segundo" target="_blank" rel="noopener" href="${wa(`Hola, busco esto para mi balcón: ${s.trim()}`)}">Preguntar por WhatsApp</a></div>`:'')
+}).catch(e=>{console.error(e);L=null;$('bi').hidden=true;$('br').hidden=false;$('bn').textContent='No pudimos cargar los productos. Probá de nuevo.'})};
+const pon=t=>{q.value=t;q.focus({preventScroll:true});q.setSelectionRange(t.length,t.length);clearTimeout(orden);$('bp').scrollTop=0;return ve()};
+/* Se abre en el lugar del encabezado: el campo crece desde la lupa hasta ocupar todo el ancho */
+const H=document.documentElement,lu=$('lupa'),quieto=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,vv=self.visualViewport,mide=()=>D.style.setProperty('--alto',Math.round(vv?vv.height:innerHeight)+'px');
+const crece=v=>{const c=$('bc').getBoundingClientRect(),r=lu.getBoundingClientRect(),y=(c.height-r.height)/2,z=`inset(${y}px ${Math.max(0,c.right-r.right)}px ${y}px ${Math.max(0,r.left-c.left)}px round 99px)`,k=[{clipPath:z},{clipPath:'inset(0 0 0 0 round 99px)'}];return $('bc').animate(v?k:k.reverse(),{duration:v?380:220,easing:'cubic-bezier(.3,.9,.2,1)'})};
+const abre=()=>{D.style.setProperty('--arriba',Math.max(0,Math.round(document.querySelector('.enc').getBoundingClientRect().top))+'px');mide();D.classList.remove('sale');D.showModal();q.focus({preventScroll:true});ve();H.classList.add('trabada');self.Suave?.stop();if(!quieto())crece(true)};
+const cierra=()=>{if(quieto()||D.classList.contains('sale'))return D.close();D.classList.add('sale');crece(false).finished.catch(()=>{}).then(()=>D.close())};
+lu.addEventListener('pointerdown',()=>carga().catch(()=>{L=null}));lu.addEventListener('click',abre);vv?.addEventListener('resize',()=>D.open&&mide());
+D.addEventListener('close',()=>{D.classList.remove('sale');q.value='';H.classList.remove('trabada');self.Suave?.start();lu.focus({preventScroll:true})});D.addEventListener('cancel',e=>{e.preventDefault();cierra()});
+$('bv').addEventListener('click',cierra);$('bx').addEventListener('click',()=>pon(''));D.querySelector('form').addEventListener('submit',e=>e.preventDefault());
+q.addEventListener('input',()=>{$('bx').hidden=!q.value;clearTimeout(orden);orden=setTimeout(()=>{$('bp').scrollTop=0;ve()},80)});
+/* Al recorrer los resultados con el dedo se guarda el teclado */
+$('bp').addEventListener('touchmove',()=>{if(document.activeElement===q)q.blur()},{passive:true});
+D.addEventListener('click',e=>{if(e.target===D)return cierra();const a=e.target.closest('a'),b=e.target.closest('.bp button');
+  if(a){anota();if(a.dataset.op)try{sessionStorage.setItem('elige',a.dataset.op)}catch{}if(!a.target)D.close();return}
+  if(!b)return;if(b.id==='bb'){try{localStorage.removeItem('busquedas')}catch{}pon('')}else if(b.dataset.q)pon(b.dataset.q);else if(b.dataset.suma)pon(q.value.trim()+' '+b.dataset.suma);else if(b.dataset.a)pon((q.value.slice(0,b.dataset.de)+' '+q.value.slice(b.dataset.a)).replace(/\s+/g,' ').trim())});
+/* Escape borra y después cierra. Enter muestra los resultados. Las flechas los recorren */
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();q.value?pon(''):cierra();return}const A=[...D.querySelectorAll('.bp .sg button,.bp li a')].filter(x=>x.offsetParent),i=A.indexOf(document.activeElement);
+  if(e.key==='Enter'&&e.target===q){e.preventDefault();clearTimeout(orden);if(!q.value.trim())return;anota();ve().then(()=>matchMedia('(hover:hover)').matches?D.querySelector('#bl a,#bo a')?.focus():q.blur())}
+  else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&(i>-1||e.target===q)){e.preventDefault();const k=i+(e.key==='ArrowDown'?1:-1);k<0?q.focus():A[Math.min(k,A.length-1)]?.focus()}})}
