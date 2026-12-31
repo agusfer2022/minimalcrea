@@ -84,14 +84,30 @@ ${f.preguntas.length?`<section class="com x"><h2>Antes de comprar</h2><div class
 
   /* Galería: las fotos siguen a la variante elegida */
   let clave='';const fotos=()=>{const L=f.fotos.filter(x=>Object.entries(x.si||{}).every(([k,v])=>sel[k]===v)),k=L.map(x=>x.src).join();if(k===clave)return;clave=k;const t=$('tir');
-    t.innerHTML=L.map((x,i)=>`<img src="${x.src}" alt="${esc(x.alt)}"${i?' loading="lazy"':''}>`).join('');t.scrollLeft=0;$('min').innerHTML=L.length>1?L.map((x,i)=>`<button type="button" aria-label="Foto ${i+1}"><img src="${x.src}" alt=""></button>`).join(''):'';
+    t.innerHTML=L.map((x,i)=>`<img src="${x.src}" alt="${esc(x.alt)}"${i?' loading="lazy"':''}>`).join('');t.scrollLeft=0;const fm=$('fm');fm.src=L[0].src;fm.hidden=false;$('min').innerHTML=L.length>1?L.map((x,i)=>`<button type="button" aria-label="Foto ${i+1}"><img src="${x.src}" alt=""></button>`).join(''):'';
     const marca=()=>{const i=Math.round(t.scrollLeft/t.clientWidth);$('gal').dataset.n=L.length>1?`${i+1} de ${L.length}`:'';[...$('min').children].forEach((b,j)=>j===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))};
     const va=i=>t.scrollTo({left:i*t.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
     t.onscroll=marca;[...$('min').children].forEach((b,i)=>b.onclick=()=>va(i));t.onkeydown=x=>{const d={ArrowRight:1,ArrowLeft:-1}[x.key];if(x.key==='Enter'){x.preventDefault();grande()}else if(d){x.preventDefault();va(Math.max(0,Math.min(L.length-1,Math.round(t.scrollLeft/t.clientWidth)+d)))}};marca()};
-  /* Fotos a pantalla completa */
-  const grande=()=>{const d=document.createElement('dialog'),t=$('tir'),im=[...t.children],n=Math.round(t.scrollLeft/t.clientWidth);d.className='lienzo';d.setAttribute('aria-label','Fotos de '+p.nombre);d.innerHTML=`<div tabindex="0" role="group" aria-label="Fotos, usá las flechas">${im.map(x=>`<img src="${x.getAttribute('src')}" alt="${esc(x.alt)}">`).join('')}</div><button class="cerrar" type="button" aria-label="Cerrar">${X}</button>`;main.append(d);d.showModal();self.Suave?.stop();document.documentElement.classList.add('mc-trabada');
-    const r=d.firstChild;r.scrollLeft=n*r.clientWidth;r.focus({preventScroll:true});r.onkeydown=x=>{const q={ArrowRight:1,ArrowLeft:-1}[x.key];if(q){x.preventDefault();r.scrollBy({left:q*r.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
-    d.onclick=x=>{if(x.target===r||x.target.closest('.cerrar'))d.close()};d.onclose=()=>{t.scrollTo({left:Math.round(r.scrollLeft/(r.clientWidth||1))*t.clientWidth,behavior:'instant'});document.documentElement.classList.remove('mc-trabada');self.Suave?.start();d.remove();$('amp').focus({preventScroll:true})}};
+  /* Fotos en una ventana: la página queda a la vista detrás y al costado están los datos para decidir */
+  const grande=()=>{const d=document.createElement('dialog'),t=$('tir'),im=[...t.children],K=im.length,flecha=(n,m)=>`<button class="lz-f ${n}" type="button" aria-label="${m}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${n==='an'?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}"/></svg></button>`,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;let i=Math.round(t.scrollLeft/t.clientWidth),compra=false;
+    d.className='lienzo';d.setAttribute('aria-labelledby','lzt');d.dataset.lenisPrevent='';
+    d.innerHTML=`<div class="lz"><div class="lz-i"><div class="lz-r" tabindex="0" role="group" aria-label="Fotos${K>1?', usá las flechas':''}">${im.map(x=>`<div><img src="${x.getAttribute('src')}" alt="${esc(x.alt)}" draggable="false"></div>`).join('')}</div>${K>1?flecha('an','Foto anterior')+flecha('si','Foto siguiente')+'<span class="lz-n" role="status"></span>':''}<button class="lz-z" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21M7.500 10.500h6M10.500 7.500v6"/></svg><span>Acercar</span></button></div>
+<div class="lz-d"><h2 id="lzt" tabindex="-1">${esc(p.nombre)}</h2><p class="lin">${esc(p.linea)}</p><p class="pre">${$('pr').innerHTML}</p>${$('cq').textContent?`<p class="not">${$('cq').innerHTML}</p>`:''}<p class="lz-p">${esc(f.para||'')}</p>${(D=>D.length?`<dl>${D.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`:'')([...(medida(p)&&!G.includes('largo')&&p.camino!=='proyecto'?[['Medidas',medida(p)]]:[]),...G.filter(g=>sel[g]).map(g=>[W(g),sel[g]])])}<button class="boton lz-c" type="button">${esc($('ir').textContent.trim())}</button></div></div><button class="cerrar" type="button" aria-label="Cerrar">${X}</button>`;
+    main.append(d);d.showModal();self.Suave?.stop();document.documentElement.classList.add('mc-trabada');
+    const q=s=>d.querySelector(s),r=q('.lz-r'),z=q('.lz-z'),foto=()=>r.children[i].firstChild,
+      lejos=()=>{r.classList.remove('cerca');foto().style.transformOrigin='';z.setAttribute('aria-pressed','false');z.lastChild.textContent='Acercar'},
+      mira=e=>{const b=r.getBoundingClientRect();foto().style.transformOrigin=`${Math.max(0,Math.min(100,(e.clientX-b.left)/b.width*100))}% ${Math.max(0,Math.min(100,(e.clientY-b.top)/b.height*100))}%`},
+      cerca=e=>{if(r.classList.contains('cerca'))return lejos();if(e)mira(e);r.classList.add('cerca');z.setAttribute('aria-pressed','true');z.lastChild.textContent='Alejar'},
+      marca=()=>{if(K<2)return;q('.lz-n').textContent=`${i+1} de ${K}`;q('.an').disabled=!i;q('.si').disabled=i===K-1},
+      va=n=>{if(n<0||n>=K||n===i)return;lejos();r.scrollTo({left:n*r.clientWidth,behavior:quieto?'auto':'smooth'})};
+    r.scrollLeft=i*r.clientWidth;marca();q('#lzt').focus({preventScroll:true});
+    r.onscroll=()=>{const n=Math.round(r.scrollLeft/(r.clientWidth||1));if(n!==i){lejos();i=n;marca()}};
+    d.onkeydown=x=>{const k={ArrowRight:1,ArrowLeft:-1}[x.key];if(k){x.preventDefault();va(i+k)}};
+    r.onclick=cerca;r.onpointermove=x=>{if(r.classList.contains('cerca'))mira(x)};z.onclick=()=>cerca();
+    if(K>1){q('.an').onclick=()=>va(i-1);q('.si').onclick=()=>va(i+1)}
+    q('.lz-c').onclick=()=>{compra=true;d.close()};
+    d.addEventListener('click',x=>{if(x.target===d||x.target.closest('.cerrar'))d.close()});
+    d.onclose=()=>{t.scrollTo({left:i*t.clientWidth,behavior:'instant'});document.documentElement.classList.remove('mc-trabada');self.Suave?.start();d.remove();if(compra)$('ir').click();else $('amp').focus({preventScroll:true})}};
   $('amp').onclick=grande;$('tir').onclick=x=>{if(x.target.matches('img'))grande()};
 
   /* Opciones: la diferencia de precio va en el botón, y lo que no existe se apaga con el motivo */
@@ -132,7 +148,10 @@ ${f.preguntas.length?`<section class="com x"><h2>Antes de comprar</h2><div class
   if(esDiv){$('da').oninput=x=>{x.target.value=e.div.ancho=x.target.value.replace(/\D/g,'');compra();dibu()};['techo','zona'].forEach(k=>main.querySelectorAll(`[name=${k}]`).forEach(i=>i.onchange=()=>{e.div[k]=i.value;compra()}))}
   if(esCer)[['cl','largo'],['ca','alto']].forEach(([i,k])=>$(i).oninput=x=>{x.target.value=e.cer[k]=x.target.value.replace(/\D/g,'');compra();dibu()});
   /* La barra aparece al empezar a bajar, cuando el botón de compra no está a la vista */
-  let botonVe=true;const barra=()=>$('fij').classList.toggle('ver',!botonVe&&scrollY>120);ojo=new IntersectionObserver(([x])=>{botonVe=x.isIntersecting;barra()});ojo.observe($('irw'));addEventListener('scroll',barra,{passive:true});ojo.fin=()=>removeEventListener('scroll',barra);
+  let botonVe=true,pieVe=false,cerrada=false;try{cerrada=sessionStorage.getItem('sinbarra')==='1'}catch{}
+  /* Aparece cuando el botón de comprar queda fuera de vista. Se esconde en el pie, para no taparlo, y si la persona la cierra no vuelve en esa visita */
+  const pie=document.querySelector('.pie'),barra=()=>$('fij').classList.toggle('ver',!cerrada&&!botonVe&&!pieVe&&scrollY>120);ojo=new IntersectionObserver(L=>{L.forEach(x=>{if(x.target===pie)pieVe=x.isIntersecting;else botonVe=x.isIntersecting});barra()});ojo.observe($('irw'));if(pie)ojo.observe(pie);
+  $('fx').onclick=()=>{cerrada=true;try{sessionStorage.setItem('sinbarra','1')}catch{}barra();$('ir').focus({preventScroll:true})};addEventListener('scroll',barra,{passive:true});ojo.fin=()=>removeEventListener('scroll',barra);
 }
 
 /* ---------- Arranque ---------- */

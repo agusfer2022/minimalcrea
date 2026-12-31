@@ -157,7 +157,7 @@ body .cart-totals-subtotal{font-size:1rem}body .cart-totals-total{font-size:1.37
 @media(prefers-reduced-motion:reduce){.mc.mc .vid{scale:none}
 .mc.mc .preg summary::after,.mc.mc .avance button{transition:none}}
 .mc.mc .cine{border:0;border-radius:var(--radio);padding:0;overflow:hidden;background:var(--tinta);color:var(--papel);width:min(94vw,calc((100dvh - 110px)*9/16),440px);max-width:none;max-height:none;margin:auto}
-.mc.mc .cine::backdrop{background:rgb(8 14 12/.8)}
+.mc.mc .cine.cine::backdrop{background:rgb(18 56 43/.5)}
 .mc.mc .cine[open]{animation:cae .5s cubic-bezier(.2,.9,.2,1)}
 .mc.mc .cine iframe{display:block;border:0;width:100%;aspect-ratio:9/16;background:#000}
 .mc.mc .cine div{display:flex;align-items:center;justify-content:space-between;gap:var(--e4);padding:var(--e2) var(--e2) var(--e2) var(--e4)}
