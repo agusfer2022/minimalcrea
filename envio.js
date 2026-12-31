@@ -21,4 +21,14 @@ document.addEventListener('submit',async e=>{const f=e.target.closest?.('form.en
   catch{r.innerHTML=`<p>No pudimos calcularlo ahora. ${wa}</p>`}finally{delete b.dataset.espera;b.textContent='Calcular'}});
 /* Si cambia lo elegido, el cálculo anterior ya no vale */
 const variante=(f,v)=>{if(!f||f.dataset.v===v)return;f.dataset.v=v;f.querySelector('.en-r').innerHTML=''};
-self.Envio={html,variante}})();
+self.Envio={html,variante};
+
+/* Aviso de "Agregado al carrito", debajo del encabezado. No corta la compra: se va solo, se puede cerrar y espera si la persona lo está leyendo.
+   Recibe el renglón del carrito (li), así muestra el mismo nombre, opción y precio */
+const T=document.createElement('div');T.className='listo';T.setAttribute('role','status');document.body.append(T);let reloj;
+const espera=()=>{clearTimeout(reloj);reloj=setTimeout(()=>T.matches(':hover')||T.contains(document.activeElement)?espera():cierra(),6000)};
+const cierra=()=>{clearTimeout(reloj);const c=T.firstChild;if(!c)return;if(T.contains(document.activeElement))document.getElementById('carr')?.focus({preventScroll:true});if(matchMedia('(prefers-reduced-motion:reduce)').matches){T.textContent='';return}c.classList.add('va');setTimeout(()=>c.remove(),300)};
+self.Agregado=(li,abre)=>{const q=s=>li.querySelector(s),n=+q('.can b')?.textContent||1,h=document.querySelector('.enc')?.getBoundingClientRect().bottom||0,op=q('.cn+p:not(.ci)');
+  T.style.setProperty('--y',Math.max(0,Math.round(h))+'px');T.innerHTML=`<div class="li-c"><img src="${esc(q('.cf img')?.getAttribute('src')||'')}" alt=""><div class="li-t"><p class="li-o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Agregado al carrito</p><b>${esc(q('.cn').textContent)}</b>${op?`<p>${esc(op.textContent)}</p>`:''}<p class="li-p">${n>1?`<span>${n} unidades</span> `:''}${q(':scope>strong').innerHTML}</p></div><button class="li-x" type="button" aria-label="Cerrar aviso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button class="boton li-v" type="button">Ver carrito</button></div>`;
+  T.querySelector('.li-x').onclick=cierra;T.querySelector('.li-v').onclick=()=>{T.textContent='';clearTimeout(reloj);abre()};espera()};
+addEventListener('keydown',e=>e.key==='Escape'&&T.firstChild&&!document.querySelector('dialog[open]')&&cierra())})();

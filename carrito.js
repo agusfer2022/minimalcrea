@@ -37,7 +37,7 @@ D.addEventListener('click',e=>{if(e.target===D||e.target.closest('.cerrar')||e.t
   if(a==='quita'){quitado={x,i};C.splice(i,1);pinta();avisa('Quitado. '+(C.length?`Quedan ${dice(cuantos())}.`:'El carrito está vacío.'));D.querySelector('[data-a=deshacer]').focus();return}
   x.n+=a==='mas'?1:-1;quitado=null;pinta();avisa(`${prod(x).nombre}: ${x.n}. Total ${$('cp').querySelector('.to dd').textContent}.`);const m=D.querySelector(`[data-a=${a}][data-i="${i}"]`);(m.disabled?D.querySelector(`[data-a=${a==='mas'?'menos':'mas'}][data-i="${i}"]`):m).focus()});
 b.addEventListener('click',abre);
-const suma=({id,op={},det=''})=>{lee();const n={id,op:{...op},det,n:1},y=C.find(x=>mismo(x,n));y?y.n=Math.min(20,y.n+1):C.push(n);guarda();quitado=null;b.classList.remove('late');void b.offsetWidth;b.classList.add('late');return abre().then(()=>avisa(`Agregado. ${dice(cuantos())} en el carrito.`))};
+const suma=({id,op={},det=''})=>{lee();const n={id,op:{...op},det,n:1},y=C.find(x=>mismo(x,n));y?y.n=Math.min(20,y.n+1):C.push(n);guarda();quitado=null;b.classList.remove('late');void b.offsetWidth;b.classList.add('late');const i=C.findIndex(x=>mismo(x,n));return datos().then(()=>{pinta();Agregado(D.querySelectorAll('.cl li')[i],abre)}).catch(abre)};
 /* Agregar directo desde una oferta, con el color elegido */
 document.addEventListener('click',e=>{const m=e.target.closest('[data-mas]');if(m)suma({id:m.dataset.mas,op:{color:m.closest('.of').classList.contains('bl')?'Blanco':'Negro'}})});
 addEventListener('storage',e=>{if(e.key===CLAVE){lee();globo();if(D.open)abre()}});addEventListener('pageshow',e=>{if(e.persisted){lee();globo()}});

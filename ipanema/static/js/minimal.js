@@ -344,7 +344,17 @@ document.addEventListener('submit',async e=>{const f=e.target.closest?.('form.en
   catch{r.innerHTML=`<p>No pudimos calcularlo ahora. ${wa}</p>`}finally{delete b.dataset.espera;b.textContent='Calcular'}});
 /* Si cambia lo elegido, el cálculo anterior ya no vale */
 const variante=(f,v)=>{if(!f||f.dataset.v===v)return;f.dataset.v=v;f.querySelector('.en-r').innerHTML=''};
-self.Envio={html,variante}})();
+self.Envio={html,variante};
+
+/* Aviso de "Agregado al carrito", debajo del encabezado. No corta la compra: se va solo, se puede cerrar y espera si la persona lo está leyendo.
+   Recibe el renglón del carrito (li), así muestra el mismo nombre, opción y precio */
+const T=document.createElement('div');T.className='listo';T.setAttribute('role','status');Tienda.capa().append(T);let reloj;
+const espera=()=>{clearTimeout(reloj);reloj=setTimeout(()=>T.matches(':hover')||T.contains(document.activeElement)?espera():cierra(),6000)};
+const cierra=()=>{clearTimeout(reloj);const c=T.firstChild;if(!c)return;if(T.contains(document.activeElement))document.getElementById('carr')?.focus({preventScroll:true});if(matchMedia('(prefers-reduced-motion:reduce)').matches){T.textContent='';return}c.classList.add('va');setTimeout(()=>c.remove(),300)};
+self.Agregado=(li,abre)=>{const q=s=>li.querySelector(s),n=+q('.can b')?.textContent||1,h=document.querySelector('.enc')?.getBoundingClientRect().bottom||0,op=q('.cn+p:not(.ci)');
+  T.style.setProperty('--y',Math.max(0,Math.round(h))+'px');T.innerHTML=`<div class="li-c"><img src="${esc(q('.cf img')?.getAttribute('src')||'')}" alt=""><div class="li-t"><p class="li-o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Agregado al carrito</p><b>${esc(q('.cn').textContent)}</b>${op?`<p>${esc(op.textContent)}</p>`:''}<p class="li-p">${n>1?`<span>${n} unidades</span> `:''}${q(':scope>strong').innerHTML}</p></div><button class="li-x" type="button" aria-label="Cerrar aviso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button class="boton li-v" type="button">Ver carrito</button></div>`;
+  T.querySelector('.li-x').onclick=cierra;T.querySelector('.li-v').onclick=()=>{T.textContent='';clearTimeout(reloj);abre()};espera()};
+addEventListener('keydown',e=>e.key==='Escape'&&T.firstChild&&!document.querySelector('dialog[open]')&&cierra())})();
 
 ;/* Escenas con GSAP. Se llama una vez por página o ruta: Esc().
    Si GSAP no carga o la persona pidió menos movimiento, Esc no existe y todo se ve quieto y completo. */
@@ -465,10 +475,10 @@ const u=Tienda.u.carrito,$=q=>D.querySelector(q),avisa=t=>{const s=document.getE
 const globo=()=>{const n=+$('.cb')?.dataset.n||0;let g=b.querySelector('i');if(!g){g=document.createElement('i');b.append(g)}g.textContent=n||'';g.hidden=!n;b.setAttribute('aria-label',n?`Carrito, ${n===1?'1 producto':n+' productos'}`:'Carrito, vacío');return n};
 const envio=()=>D.querySelectorAll('[data-envio-aca]').forEach(e=>e.innerHTML=Envio.html());
 const abre=()=>{if(!D.open){D.showModal();$('#ct').focus({preventScroll:true});document.documentElement.classList.add('mc-trabada');self.Suave?.stop()}};
-const pide=async(datos,sube)=>{D.classList.add('ocupa');const antes=globo();try{const r=await fetch(u,{method:'POST',body:datos,credentials:'same-origin'});if(!r.ok)throw 0;const n=new DOMParser().parseFromString(await r.text(),'text/html').getElementById('mc-carro');if(!n)throw 0;
-  for(const c of['.cb','.cp']){const a=$(c),z=n.querySelector(c);a.replaceWith(document.importNode(z,true))}envio();const k=globo();if(sube&&k<=antes)throw 0;abre();return k}catch{location.href=u;return null}finally{D.classList.remove('ocupa')}};
+const pide=async(datos,sube)=>{D.classList.add('ocupa');const antes=globo(),lista=()=>[...D.querySelectorAll('.cl li')].map(l=>[l.querySelector('[data-item]').dataset.item,+l.querySelector('.can b').textContent,l]),era=new Map(lista());try{const r=await fetch(u,{method:'POST',body:datos,credentials:'same-origin'});if(!r.ok)throw 0;const n=new DOMParser().parseFromString(await r.text(),'text/html').getElementById('mc-carro');if(!n)throw 0;
+  for(const c of['.cb','.cp']){const a=$(c),z=n.querySelector(c);a.replaceWith(document.importNode(z,true))}envio();const k=globo();if(!sube)abre();else{if(k<=antes)throw 0;const x=lista().find(([i,n])=>n>(era.get(i)||0));x?Agregado(x[2],abre):abre()}return k}catch{location.href=u;return null}finally{D.classList.remove('ocupa')}};
 const suma=async(p,op={},bo)=>{const f=new FormData();f.append('add_to_cart',p.pid);f.append('quantity',1);(p.vars||[]).forEach(x=>{const o=x.opciones.find(o=>o.nombre===op[x.k]);if(o)f.append(`variation[${x.id}]`,o.id)});return manda(f,bo)};
-const manda=async(f,bo)=>{if(bo){if(bo.dataset.espera)return;bo.dataset.espera='1'}const k=await pide(f,true);if(bo)delete bo.dataset.espera;if(k){b.classList.remove('late');void b.offsetWidth;b.classList.add('late');avisa(`Agregado. ${k===1?'1 producto':k+' productos'} en el carrito.`)}};
+const manda=async(f,bo)=>{if(bo){if(bo.dataset.espera)return;bo.dataset.espera='1'}const k=await pide(f,true);if(bo)delete bo.dataset.espera;if(k){b.classList.remove('late');void b.offsetWidth;b.classList.add('late')}};
 b.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();abre()});
 D.addEventListener('close',()=>{document.documentElement.classList.remove('mc-trabada');self.Suave?.start()});
 D.addEventListener('click',async e=>{if(e.target===D||e.target.closest('.cerrar')){D.close();return}const k=e.target.closest('[data-cant]');if(!k)return;const f=new FormData();f.append(`quantity[${k.dataset.item}]`,k.dataset.cant);const q=k.dataset.cant==='0',n=await pide(f);if(n===null)return;avisa(q?'Quitado del carrito.':'Cantidad cambiada.');($(`[data-cant][data-item="${k.dataset.item}"]:not([disabled])`)||$('#ct')).focus({preventScroll:true})});
