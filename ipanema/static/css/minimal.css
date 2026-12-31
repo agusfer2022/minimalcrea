@@ -289,14 +289,28 @@ body.mc-f .mc.mc .pie{padding-bottom:120px}}
 .mc.mc .mas svg{width:var(--icono);height:var(--icono);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .mc.mc .mas:hover{background:var(--naranja)}
 .mc.mc .mas:active{scale:.88}
-@media(max-width:560px){.mc.mc .carro{width:100vw;border-radius:0}
+.mc.mc .carro{transition:translate .32s cubic-bezier(.4,0,.6,1),display .32s allow-discrete,overlay .32s allow-discrete}
+.mc.mc .carro:not([open]){translate:100% 0}
+.mc.mc .carro::backdrop{transition:background .32s,display .32s allow-discrete,overlay .32s allow-discrete}
+.mc.mc .carro:not([open])::backdrop{background:transparent}
+@media(max-width:560px){.mc.mc .carro{inset:auto 0 0;width:100vw;height:auto;max-height:82dvh;border-radius:calc(var(--radio)*1.4) calc(var(--radio)*1.4) 0 0}
+.mc.mc .carro:not([open]){translate:0 100%}
+.mc.mc .carro[open]{animation-name:carro-s}
+@keyframes carro-s{from{transform:translateY(100%)}}
+.mc.mc .carro.tira{transition:none}
+.mc.mc .carro .ch{position:relative;padding-top:22px;touch-action:none}
+.mc.mc .carro .ch::before{content:"";position:absolute;left:50%;top:9px;width:44px;height:5px;margin-left:-22px;border-radius:5px;background:var(--junta)}
+.mc.mc .carro .cb{flex:0 1 auto;padding-bottom:calc(var(--e6) + env(safe-area-inset-bottom))}
+.mc.mc .carro .cb:has(~.cp:not([hidden])){padding-bottom:var(--e6)}
+.mc.mc .carro .cv{padding:var(--e2) 0 var(--e3)}
 .mc.mc .carro .cb,.mc.mc .carro .cp{padding-inline:var(--e4)}
 .mc.mc .carro .ch{padding-left:var(--e4)}
 .mc.mc .carro .cl li{grid-template-columns:80px minmax(0,1fr) auto;gap:0 var(--e3)}
 .mc.mc .carro .cf img{width:80px;height:100px}}
 @media(max-height:560px){.mc.mc .carro[open]{display:block;overflow-y:auto}
 .mc.mc .carro .cb{overflow:visible}}
-@media(prefers-reduced-motion:reduce){.mc.mc .carro[open],.mc.mc #carr.late i{animation:none}}
+@media(prefers-reduced-motion:reduce){.mc.mc .carro[open],.mc.mc #carr.late i{animation:none}
+.mc.mc .carro,.mc.mc .carro::backdrop{transition:none}}
 .mc.mc .desp{position:relative;display:block;width:max-content}
 .mc.mc .dp{position:absolute;inset:0;background-size:100% 100%;visibility:hidden}
 .mc.mc .desp.va img{visibility:hidden}

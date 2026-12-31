@@ -346,6 +346,12 @@ document.addEventListener('submit',async e=>{const f=e.target.closest?.('form.en
 const variante=(f,v)=>{if(!f||f.dataset.v===v)return;f.dataset.v=v;f.querySelector('.en-r').innerHTML=''};
 self.Envio={html,variante};
 
+/* En el teléfono, el carrito se cierra deslizándolo hacia abajo. El botón de cerrar sigue siendo la forma principal */
+{let d,x0,y0,t0,va;const suelta=c=>{if(!d)return;const D=d,y=va||0;d=null;D.classList.remove('tira');if(y&&!c&&(y>110||y>40&&y/(performance.now()-t0)>.5))D.close();D.style.translate=''};
+addEventListener('touchstart',e=>{const D=e.target.closest?.('.carro');if(!D||e.touches.length>1||!matchMedia('(max-width:560px)').matches||e.target.closest('input')||!e.target.closest('.ch')&&(D.querySelector('.cb')?.scrollTop>0||D.scrollTop>0))return;d=D;va=0;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=performance.now()},{passive:true});
+addEventListener('touchmove',e=>{if(!d)return;const y=e.touches[0].clientY-y0,x=Math.abs(e.touches[0].clientX-x0);if(!va&&(y<6||x>y)){if(y<-4||x>10)d=null;return}va=Math.max(1,y);if(e.cancelable)e.preventDefault();d.classList.add('tira');d.style.translate=`0 ${va}px`},{passive:false});
+addEventListener('touchend',()=>suelta());addEventListener('touchcancel',()=>suelta(1))}
+
 /* Aviso de "Agregado al carrito", debajo del encabezado. No corta la compra: se va solo, se puede cerrar y espera si la persona lo está leyendo.
    Recibe el renglón del carrito (li), así muestra el mismo nombre, opción y precio */
 const T=document.createElement('div');T.className='listo';T.setAttribute('role','status');Tienda.capa().append(T);let reloj;
