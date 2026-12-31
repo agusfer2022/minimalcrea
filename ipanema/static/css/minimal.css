@@ -10,6 +10,21 @@ main:has(.mc){padding:0!important;margin:0!important;max-width:none!important}
 .mc-solo-c,.mc-solo-m{display:contents}@media(max-width:860px){.mc-solo-c{display:none}}@media(min-width:861px){.mc-solo-m{display:none}}
 .mc .mc-solo-c img,.mc .mc-solo-m img,.mc .pan>picture img{width:100%;height:100%;object-fit:cover}
 .mc-capa{display:contents}
+/* Lo común a todas las páginas, también a las que no cargan otra hoja */
+html:has(.mc){scroll-padding-top:96px}
+.mc.mc{overflow-x:clip}.mc.mc [hidden]{display:none!important}
+.mc.mc .x{padding-inline:var(--margen)}
+.mc.mc .enc{position:sticky;top:0}
+.mc.mc .enc .cot{min-height:var(--toque);padding:0 var(--e4);background:var(--naranja);font-weight:600}
+.mc.mc .enc nav .cot:hover{background:var(--tinta);color:var(--papel);text-decoration:none}
+.mc.mc .salta{position:absolute;left:-999px}
+.mc.mc .salta:focus{left:var(--margen);top:8px;z-index:30;background:var(--tinta);color:var(--papel);padding:12px}
+.mc.mc #main:focus{outline:0}
+.mc.mc .pag{padding-block:clamp(32px,6vw,96px) var(--seccion)}
+.mc.mc .pag h1{font-size:var(--t-titulo);margin-bottom:var(--e6)}
+.mc.mc .pag p{font-size:var(--t-bajada);max-width:60ch}
+.mc.mc .pag-t{max-width:68ch}.mc.mc .pag-t :where(p,ul,ol,h2,h3){margin:0 0 var(--e4)}.mc.mc .pag-t img{max-width:100%;height:auto}
+.mc.mc .pag-b{display:flex;flex-wrap:wrap;gap:var(--e3);margin-top:var(--e6)}
 .mc-js .mc .sinjs{visibility:hidden;min-height:100svh}
 :root{--papel:#ffffff; --cemento:#ecebe7; --junta:#c9c7c0; --tinta:#17181a; --tinta-suave:#5b5d61; --naranja:#f39201; --madera:#c98a4e; --error:#b3261e; --exito:#1f6b3a; --sobre-naranja:var(--tinta); --fuente:"Familjen Grotesk",Helvetica,Arial,sans-serif; --t-portada:clamp(3.5rem,6.5vw,6.5rem); --t-titulo:clamp(2.625rem,5.4vw,5.25rem); --t-ficha:clamp(2.125rem,3.8vw,3.75rem); --t-subtitulo:clamp(1.625rem,2.6vw,2.25rem); --t-producto:1.375rem; --t-bajada:1.1875rem; --t-texto:1.0625rem; --t-dato:.9375rem; --peso-titulo:500; --peso-texto:400; --peso-fuerte:600; --tracking-titulo:-.045em; --e1:.25rem; --e2:.5rem; --e3:.75rem; --e4:1rem; --e6:1.5rem; --e8:2rem; --e12:3rem; --e16:4rem; --e21:5.25rem; --margen:clamp(1.125rem,2.8vw,2.5rem); --seccion:clamp(3.5rem,6vw,5.25rem); --junta-foto:10px; --piso:3px; --cota:1.5px; --radio:22px; --redondo:99px; --aviso:40px; --alto-boton:52px; --control:48px; --icono:20px; --toque:44px; --foto:4/5; --rapido:180ms; --viaje:240ms; --puerta:500ms; --entre:30ms; --curva:cubic-bezier(.3,.8,.3,1);}
 :root{--tinta:#12382b;--tinta-suave:#46604f;--cemento:#e9f0dc;--vivo:#cbe58e;--calido:#f6d3bb;--junta:#bccbb2}
